@@ -1,0 +1,32 @@
+% ---------- 本课专用记号（概率论与数理统计） ----------
+\usepackage{xltabular}
+% 节标题不落在页底：其后至少留出若干行正文的空间
+\AddToHook{cmd/subsection/before}{\needspace{7\baselineskip}}
+\newcommand{\dd}{\,\mathrm{d}}
+\renewcommand{\Pr}{P}
+\newcommand{\E}{\operatorname{E}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\Ind}{\mathbf{1}}
+\newcommand{\iid}{\overset{\text{i.i.d.}}{\sim}}
+\newcommand{\indep}{\perp\!\!\!\perp}
+\newcommand{\toP}{\xrightarrow{\;P\;}}
+\newcommand{\tod}{\xrightarrow{\;d\;}}
+\newcommand{\Xbar}{\overline{X}}
+\newcommand{\xbar}{\overline{x}}
+\newcommand{\Bin}{B}
+\newcommand{\Pois}{\mathrm{Pois}}
+\newcommand{\Geo}{\mathrm{Geo}}
+\newcommand{\Hyp}{\mathrm{H}}
+\newcommand{\Norm}{N}
+\newcommand{\Unif}{U}
+\newcommand{\Expo}{\mathrm{Exp}}
+\newcommand{\Gammadist}{\mathrm{Gamma}}
+\newcommand{\Betadist}{\mathrm{Beta}}
+\newcommand{\Betafn}{\mathrm{B}}
+\newcommand{\sigalg}{\mathscr{F}}
+\usepackage{mathrsfs}
+\DeclareFontFamily{U}{rsfs}{\skewchar\font127 }
+\DeclareFontShape{U}{rsfs}{m}{n}{<-6> rsfs5 <6-8> rsfs7 <8-> rsfs10}{}
+% 正态密度与标准正态分布函数（TikZ 作图用）
+\tikzset{declare function={gauss(\x,\m,\s)=exp(-((\x-\m)^2)/(2*\s*\s))/(\s*sqrt(2*pi));}}

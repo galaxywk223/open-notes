@@ -1,0 +1,159 @@
+
+%======================================================================
+\section{高斯消元、行最简形与四个基本子空间}
+%======================================================================
+
+\subsection{初等行变换、高斯消元与行最简形（RREF）}
+
+由矩阵乘法的行组合视角可知，在矩阵 $A$ 左侧乘以可逆矩阵 $E$ 等价于对 $A$ 的各行作线性组合，不改变线性方程组的解集（方程 $A\vb{x} = \vb{b}$ 与 $EA\vb{x} = E\vb{b}$ 同解）。
+
+\begin{definition}[\term{初等行变换}{Elementary row operations}与\term{行最简形}{RREF}]
+对矩阵施加的以下三种变换称为\termzh{初等行变换}，各自对应左乘一个可逆\term{初等矩阵}{Elementary matrix}：
+\begin{items}
+  \item \termzh{倍加（消元）}：第 $k$ 行加上第 $i$ 行的 $c$ 倍（$R_k \leftarrow R_k + c R_i$，几何上为剪切，行列式不变）；
+  \item \termzh{换行（置换）}：交换第 $i$ 行与第 $k$ 行（$R_i \leftrightarrow R_k$，对应置换矩阵 $P$）；
+  \item \termzh{倍乘}：第 $i$ 行同乘非零标量 $c \neq 0$（$R_i \leftarrow c R_i$）。
+\end{items}
+经有限次初等行变换后，若矩阵满足：(i) 全零行位于底部；(ii) 每个非零行的首个非零元（\term{主元}{Pivot}）严格位于上一行主元右侧，则称为\term{行阶梯形}{Row echelon form, REF}；若进一步满足：(iii) 所有主元均为 $1$；(iv) 各主元所在列的其余元素全为 $0$，则称为\term{行最简形}{Reduced row echelon form, RREF}，记作 $R$。任意矩阵的行最简形\textbf{唯一确定}。
+\end{definition}
+
+\begin{algorithm}[\term{高斯-约旦消元法}{Gauss--Jordan elimination}求解通解与逆矩阵]
+\begin{items}
+  \item \textbf{求解线性方程组 $A\vb{x} = \vb{b}$}：构造增广矩阵 $[A \mid \vb{b}]$，经初等行变换化为行最简形 $[R \mid \vb{d}]$。
+        \begin{subitems}
+          \item 若出现形如 $[0\ \cdots\ 0 \mid d_i]$ 且 $d_i \neq 0$ 的矛盾行，则 $\vb{b} \notin \Colop(A)$，方程组\textbf{无解}；
+          \item 否则有解：主元列对应\term{主元变量}{Pivot variables}，其余列对应\term{自由变量}{Free variables}。令全部自由变量取 $0$ 得一个\termzh{特解} $\vb{x}_p$；依次令单个自由变量取 $1$、其余自由变量取 $0$ 并求解 $R\vb{x}=\vb{0}$，得零空间 $\Nullop(A)$ 的一组基 $\{\vb{s}_1, \dots, \vb{s}_{n-r}\}$。通解结构为
+                $$\vb{x} = \vb{x}_p + c_1 \vb{s}_1 + \dots + c_{n-r} \vb{s}_{n-r} \qquad (c_1, \dots, c_{n-r} \in \mathbb{R}).$$
+        \end{subitems}
+  \item \textbf{求可逆方阵之逆 $A^{-1}$}：对增广矩阵 $[A \mid I]$ 施加初等行变换使左侧化为单位矩阵 $I$，右侧同步化为 $A^{-1}$，即 $[A \mid I] \longrightarrow [I \mid A^{-1}]$（因左乘 $E = A^{-1}$ 满足 $E[A \mid I] = [I \mid A^{-1}]$）。若左侧出现全零行，则 $A$ 不可逆。
+\end{items}
+\end{algorithm}
+
+\begin{example}[利用行最简形求秩、列空间基、零空间基与通解]
+设矩阵与右端向量为
+$$A = \begin{bmatrix} 1 & 2 & 2 & 2 \\ 2 & 4 & 6 & 8 \\ 3 & 6 & 8 & 10 \end{bmatrix},\qquad \vb{b} = \begin{bmatrix} 1 \\ 5 \\ 6 \end{bmatrix}.$$
+求 $\Rankop(A)$、$\Colop(A)$ 的一组基、$\Nullop(A)$ 的一组基及 $A\vb{x} = \vb{b}$ 的通解。
+\end{example}
+
+\begin{solbox}
+\begin{psteps}
+  \item \textbf{化增广矩阵为 RREF}：
+        $$\begin{aligned}
+        \left[\begin{array}{cccc|c}
+          1 & 2 & 2 & 2 & 1 \\
+          2 & 4 & 6 & 8 & 5 \\
+          3 & 6 & 8 & 10 & 6
+        \end{array}\right]
+        &\xrightarrow[\substack{R_2 - 2R_1 \\ R_3 - 3R_1}]{}
+        \left[\begin{array}{cccc|c}
+          1 & 2 & 2 & 2 & 1 \\
+          0 & 0 & 2 & 4 & 3 \\
+          0 & 0 & 2 & 4 & 3
+        \end{array}\right]
+        \xrightarrow[\substack{R_3 - R_2 \\ \frac{1}{2}R_2}]{}
+        \left[\begin{array}{cccc|c}
+          1 & 2 & 2 & 2 & 1 \\
+          0 & 0 & 1 & 2 & \frac{3}{2} \\
+          0 & 0 & 0 & 0 & 0
+        \end{array}\right] \\[6pt]
+        &\xrightarrow{R_1 - 2R_2}
+        \left[\begin{array}{cccc|c}
+          \mathbf{1} & 2 & 0 & -2 & -2 \\
+          0 & 0 & \mathbf{1} & 2 & \frac{3}{2} \\
+          0 & 0 & 0 & 0 & 0
+        \end{array}\right].
+        \end{aligned}$$
+  \item \textbf{确定秩与列空间基}：矩阵含 $r = 2$ 个主元（第 $1, 3$ 列），故 $\Rankop(A) = 2$。初等行变换不改变列向量之间的线性相关性，但会改变列空间本身，因此须取\textbf{原矩阵 $A$ 的主元列}（而非 $R$ 的列）作为 $\Colop(A)$ 的基：
+        $$\vb{a}_1 = \begin{bmatrix} 1 \\ 2 \\ 3 \end{bmatrix},\qquad \vb{a}_3 = \begin{bmatrix} 2 \\ 6 \\ 8 \end{bmatrix}.$$
+  \item \textbf{求零空间基}：自由变量为 $x_2, x_4$，齐次方程 $R\vb{x} = \vb{0}$ 等价于 $x_1 = -2x_2 + 2x_4$，$x_3 = -2x_4$。分别取 $(x_2, x_4) = (1, 0)$ 与 $(0, 1)$，得 $\Nullop(A)$ 的一组基：
+        $$\vb{s}_1 = \begin{bmatrix} -2 \\ 1 \\ 0 \\ 0 \end{bmatrix},\qquad \vb{s}_2 = \begin{bmatrix} 2 \\ 0 \\ -2 \\ 1 \end{bmatrix}.$$
+  \item \textbf{写出通解}：底行无矛盾；令 $x_2 = x_4 = 0$ 得特解 $\vb{x}_p = \bigl(-2,\ 0,\ \frac{3}{2},\ 0\bigr)^T$。全部解构成过 $\vb{x}_p$ 且平行于 $\Nullop(A)$ 的二维仿射子空间：
+        $$\vb{x} = \begin{bmatrix} -2 \\ 0 \\ \frac{3}{2} \\ 0 \end{bmatrix} + c_1 \begin{bmatrix} -2 \\ 1 \\ 0 \\ 0 \end{bmatrix} + c_2 \begin{bmatrix} 2 \\ 0 \\ -2 \\ 1 \end{bmatrix},$$
+        其中 $c_1, c_2 \in \mathbb{R}$ 为任意自由参数。\qedmark
+\end{psteps}
+\end{solbox}
+
+\begin{remark}[通解结构的几何意义]
+设 $\vb{x}_p$ 为 $A\vb{x}=\vb{b}$ 的特解。对任意 $\vb{x}_h \in \Nullop(A)$，由线性性有 $A(\vb{x}_p + \vb{x}_h) = A\vb{x}_p + A\vb{x}_h = \vb{b}$；反之任意两解之差均属于 $\Nullop(A)$。因此，非齐次方程组的解集是过原点的零空间沿特解 $\vb{x}_p$ 平移所得的仿射子空间。
+\end{remark}
+
+\subsection{矩阵的 $LU$ 分解}
+
+当系数矩阵 $A$ 固定而需对多个不同右端向量 $\vb{b}$ 求解 $A\vb{x} = \vb{b}$ 时，可将高斯消元的全部倍加步骤编码为下三角矩阵 $L$，从而避免重复消元。
+
+\begin{theorem}[\term{$LU$ 分解}{LU factorization}与 $PA = LU$]
+设 $n$ 阶方阵 $A$ 在无需换行时经前向消元化为上三角阵 $U$，即 $E_k \cdots E_2 E_1 A = U$，其中每个 $E_j$ 为单位下三角倍加初等矩阵。记 $L = (E_k \cdots E_1)^{-1} = E_1^{-1} \cdots E_k^{-1}$，则：
+\begin{items}
+  \item $A = LU$，其中 $L$ 为主对角元全为 $1$ 的\termzh{单位下三角矩阵}，$U$ 为\termzh{上三角矩阵}；
+  \item 消元中「第 $i$ 行减去 $\ell_{ij}$ 倍第 $j$ 行」所用的乘子 $\ell_{ij}$ 直接位于 $L$ 的第 $(i, j)$ 元素处（各步逆矩阵按序相乘不产生交叉项干扰）；
+  \item 当消元需行交换（或为数值稳定性选主元）时，引入置换矩阵 $P$ 后恒有 $PA = LU$。
+\end{items}
+\end{theorem}
+
+借助 $A = LU$，求解 $A\vb{x} = \vb{b}$ 化为两次三角回代：先由 $L\vb{c} = \vb{b}$ 前代求 $\vb{c}$，再由 $U\vb{x} = \vb{c}$ 回代求 $\vb{x}$；同时行列式直接给出 $\det(A) = \det(L)\det(U) = \prod_{i=1}^n u_{ii}$。
+
+\subsection{四个基本子空间与秩-零化度定理}
+
+任意 $m \times n$ 矩阵 $A$ 与其转置 $A^T$ 分别定义 $\mathbb{R}^n \to \mathbb{R}^m$ 与 $\mathbb{R}^m \to \mathbb{R}^n$ 的线性变换，两者各自的列空间与零空间共同构成矩阵的\textbf{四个基本子空间}。
+
+\begin{definition}[矩阵 $A \in \mathbb{R}^{m \times n}$ 的四个基本子空间]
+设 $\Rankop(A) = r$：
+\begin{items}
+  \item \term{列空间}{Column space} $\Colop(A) \subseteq \mathbb{R}^m$：各列张成的空间，维数为 $r$；
+  \item \term{零空间}{Null space} $\Nullop(A) = \{\vb{x} \in \mathbb{R}^n \mid A\vb{x} = \vb{0}\} \subseteq \mathbb{R}^n$：维数为 $n - r$；
+  \item \term{行空间}{Row space} $\Rowop(A) = \Colop(A^T) \subseteq \mathbb{R}^n$：各行张成的空间，维数为 $r$；
+  \item \term{左零空间}{Left null space} $\Nullop(A^T) = \{\vb{y} \in \mathbb{R}^m \mid A^T\vb{y} = \vb{0}\} \subseteq \mathbb{R}^m$（等价于 $\vb{y}^T A = \vb{0}^T$）：维数为 $m - r$。
+\end{items}
+\end{definition}
+
+\begin{theorem}[线性代数基本定理：维度守恒与正交补结构]
+设 $A \in \mathbb{R}^{m \times n}$ 且 $\Rankop(A) = r$，则：
+\begin{items}
+  \item \termzh{行秩等于列秩}：$\dim \Rowop(A) = \dim \Colop(A) = r$。
+  \item \term{秩-零化度定理}{Rank--nullity theorem}：输入空间维数等于像空间维数与核空间维数之和：
+        $$\dim \Colop(A) + \dim \Nullop(A) = n \quad\text{（即 } r + (n - r) = n\text{）},$$
+        同理对 $A^T$ 有 $\dim \Rowop(A) + \dim \Nullop(A^T) = m$（即 $r + (m - r) = m$）。
+  \item \termzh{正交补关系}：在输入空间 $\mathbb{R}^n$ 中，$\Rowop(A) \perp \Nullop(A)$ 且互为正交补；在输出空间 $\mathbb{R}^m$ 中，$\Colop(A) \perp \Nullop(A^T)$ 且互为正交补。
+  \item \termzh{行空间至列空间的双射}：将映射 $A$ 限制于 $\Rowop(A)$ 上时，$A$ 在 $\Rowop(A)$ 与 $\Colop(A)$ 之间构成\textbf{可逆双射}——任意输入向量可唯一正交分解为 $\vb{x} = \vb{x}_r + \vb{x}_n$（其中 $\vb{x}_r \in \Rowop(A)$ 且 $\vb{x}_n \in \Nullop(A)$），零空间分量映至零向量，行空间分量与像向量一一对应。
+\end{items}
+\end{theorem}
+
+% 图 4.1：四个基本子空间与正交补结构
+\begin{center}
+\begin{tikzpicture}[>=Stealth, scale=0.82, font=\footnotesize]
+  % 左侧：输入空间 R^n
+  \node[font=\small\heiti] at (1.8, 3.6) {输入空间 $\mathbb{R}^n$};
+  \draw[line width=0.7pt, rounded corners=2pt] (0, 1.4) rectangle (3.6, 3.1);
+  \node[align=center] at (1.8, 2.25) {{\heiti 行空间} $\Rowop(A)$\\{\scriptsize 维数 $r$}};
+  \draw[line width=0.7pt, rounded corners=2pt, pattern=north east lines, pattern color=black!10] (0, -0.5) rectangle (3.6, 1.2);
+  \node[align=center] at (1.8, 0.35) {{\heiti 零空间} $\Nullop(A)$\\{\scriptsize 维数 $n - r$}};
+  \node[right, font=\scriptsize] at (3.65, 1.3) {$\perp$};
+  \fill (1.8, 1.3) circle (1.6pt);
+  \node[below, font=\scriptsize] at (1.8, -0.65) {$\vb{x} = \vb{x}_r + \vb{x}_n$};
+
+  % 右侧：输出空间 R^m
+  \node[font=\small\heiti] at (10.4, 3.6) {输出空间 $\mathbb{R}^m$};
+  \draw[line width=0.7pt, rounded corners=2pt] (8.6, 1.45) rectangle (12.2, 3.1);
+  \node[align=center] at (10.4, 2.28) {{\heiti 列空间} $\Colop(A)$\\{\scriptsize 维数 $r$}};
+  \draw[line width=0.7pt, rounded corners=2pt, pattern=north east lines, pattern color=black!10] (8.6, -0.5) rectangle (12.2, 1.15);
+  \node[align=center] at (10.4, 0.33) {{\heiti 左零空间} $\Nullop(A^T)$\\{\scriptsize 维数 $m - r$}};
+  \node[left, font=\scriptsize] at (8.55, 1.3) {$\perp$};
+  \fill (10.4, 1.3) circle (1.6pt) node[right=2pt, font=\scriptsize] {$\vb{0}$};
+
+  % 中间映射箭头
+  \draw[<->, line width=0.95pt] (3.8, 2.28) -- (8.4, 2.28)
+    node[midway, above] {$A$：一一对应（可逆）}
+    node[midway, below, font=\scriptsize] {$A\vb{x}_r = \vb{b}$};
+  \draw[->, line width=0.8pt, dashed] (3.8, 0.35) .. controls (6.4, 0.35) and (7.4, 1.3) .. (10.22, 1.3);
+  \node[font=\scriptsize] at (6.1, 0.08) {$A\vb{x}_n = \vb{0}$（映至零向量）};
+\end{tikzpicture}
+\par\vspace{3pt}{\small\heiti 图 4.1\quad 线性代数基本定理：四个基本子空间的维度守恒、正交补与双射结构}
+\end{center}
+
+\begin{proofbox}
+\begin{psteps}
+  \item \textbf{证维度守恒}：将 $A$ 化为行最简形 $R$。设 $R$ 含 $r$ 个非零行（即 $r$ 个主元），此 $r$ 个非零行线性无关且张成 $\Rowop(A)$（初等行变换不改变行空间），故 $\dim \Rowop(A) = r$。同时 $R$ 含 $r$ 个主元列，原矩阵 $A$ 对应的 $r$ 列线性无关且其余 $n-r$ 列可由其线性表出，故 $\dim \Colop(A) = r$。此外，齐次方程 $R\vb{x}=\vb{0}$ 恰有 $n-r$ 个自由变量，导出 $n-r$ 个线性无关的基础解系，故 $\dim \Nullop(A) = n - r$，从而 $\dim \Colop(A) + \dim \Nullop(A) = n$。
+  \item \textbf{证正交补}：若 $\vb{x} \in \Nullop(A)$，则 $A\vb{x} = \vb{0}$ 表明 $A$ 的每一行与 $\vb{x}$ 的点积均为 $0$，从而 $A$ 各行的任意线性组合均与 $\vb{x}$ 正交，即 $\Rowop(A) \perp \Nullop(A)$。又因两子空间维数之和为 $r + (n-r) = n = \dim \mathbb{R}^n$，故互为正交补。将 $A$ 换为 $A^T$ 即得 $\Colop(A) \perp \Nullop(A^T)$。
+  \item \textbf{证双射}：对任意 $\vb{b} = A\vb{x} \in \Colop(A)$，将 $\vb{x}$ 正交分解为 $\vb{x} = \vb{x}_r + \vb{x}_n$，则 $A\vb{x}_r = A\vb{x} = \vb{b}$（满射）；若 $A\vb{x}_r = A\vb{x}_r'$，则 $\vb{x}_r - \vb{x}_r' \in \Rowop(A) \cap \Nullop(A) = \{\vb{0}\}$，即 $\vb{x}_r = \vb{x}_r'$（单射）。\qedmark
+\end{psteps}
+\end{proofbox}

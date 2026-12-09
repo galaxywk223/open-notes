@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: 查阅课程目录与本地编译说明
+    url: https://github.com/galaxywk223/open-notes#readme
+    about: 提交问题前可先查看根目录 README 中的编译环境与字体说明
+  - name: 阅读贡献指南
+    url: https://github.com/galaxywk223/open-notes/blob/main/CONTRIBUTING.md
+    about: 了解讲义文风规范、符号约定与 Pull Request 流程

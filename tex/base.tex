@@ -1,0 +1,15 @@
+\ifdefined\notesfontset
+  \edef\notespassfontset{\noexpand\PassOptionsToClass{fontset=\notesfontset}{ctexart}}
+  \notespassfontset
+\fi
+\documentclass[a4paper,zihao=-4]{ctexart}
+\usepackage[top=2.5cm,bottom=2.2cm,left=2.3cm,right=2.3cm,headheight=16pt,headsep=10pt]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{array,booktabs,tabularx,multirow}
+\usepackage[most]{tcolorbox}
+\usepackage{needspace,enumitem,lastpage,fancyhdr}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc,patterns,positioning}
+
+\newif\ifnotesalgorithm
+\newif\ifnotessolutions

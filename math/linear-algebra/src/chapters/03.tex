@@ -1,0 +1,180 @@
+
+%======================================================================
+\section{行列式、逆矩阵与线性方程组的几何意义}
+%======================================================================
+
+\subsection{行列式：有向面积与体积缩放因子}
+
+线性变换保持网格线平行且等距，因而空间中任意网格单元经变换后的面积（或体积）缩放比例恒定；由于任意可测区域均可由细密网格逼近，\textbf{标准基张成的单位正方形（或单位立方体）的缩放比例即决定整个空间任意区域的缩放因子}。
+
+\begin{definition}[\term{行列式}{Determinant}的几何定义]
+设 $A$ 为 $n \times n$ 方阵，对应线性变换 $T: \mathbb{R}^n \to \mathbb{R}^n$。$A$ 的\termzh{行列式} $\det(A)$ 定义为该变换对 $n$ 维有向体积的缩放因子：
+\begin{items}
+  \item \termzh{绝对值 $|\det(A)|$}：单位超立方体经变换后形成的平行多面体的面积（$n=2$）或体积（$n=3$）。
+  \item \termzh{符号与定向（Orientation）}：若变换保持空间定向不变（二维中 $T(\jvec)$ 仍位于 $T(\ivec)$ 左侧；三维中 $T(\ivec), T(\jvec), T(\kvec)$ 仍符合右手定则），则 $\det(A) > 0$；若定向翻转（二维翻面或三维转为左手系），则 $\det(A) < 0$。
+  \item \termzh{零行列式}：$\det(A) = 0$ 当且仅当变换将整个 $n$ 维空间压缩至低维子空间（有向体积退化为 $0$），即 $A$ 的列向量线性相关。
+\end{items}
+\end{definition}
+
+% 图 3.1：行列式的几何意义（缩放、负定向翻转、乘积法则）
+\begin{center}
+\begin{tikzpicture}[>=Stealth, scale=0.60, font=\scriptsize]
+  % (a) 单位正方形 -> 平行四边形 (det > 0)
+  \begin{scope}[shift={(0,0)}]
+    \draw[black!15, thin] (-0.5,-0.5) grid (3.5,2.5);
+    \draw[->, black!70] (-0.5,0) -- (3.7,0);
+    \draw[->, black!70] (0,-0.5) -- (0,2.7);
+    \draw[dashed, black!55] (0,0) rectangle (1,1);
+    \fill[pattern=north east lines, pattern color=black!16] (0,0) -- (3,0) -- (3,2) -- (0,2) -- cycle;
+    \draw[line width=0.7pt] (0,0) -- (3,0) -- (3,2) -- (0,2) -- cycle;
+    \draw[->, line width=1.1pt] (0,0) -- (3,0) node[below] {$T(\ivec)$};
+    \draw[->, line width=1.1pt] (0,0) -- (0,2) node[left] {$T(\jvec)$};
+    \node[fill=white, inner sep=1pt] at (1.5,1.0) {面积 $=6$};
+    \node at (1.5,-1.55) {(a) $\det\begin{bmatrix}3&0\\0&2\end{bmatrix}=+6$};
+  \end{scope}
+
+  % (b) 定向翻转 det = -3: col1=(1,1), col2=(2,-1)
+  \begin{scope}[shift={(7.5,0.8)}]
+    \draw[black!15, thin] (-0.5,-1.5) grid (3.5,1.5);
+    \draw[->, black!70] (-0.5,0) -- (3.7,0);
+    \draw[->, black!70] (0,-1.5) -- (0,1.7);
+    \fill[pattern=north west lines, pattern color=black!16] (0,0) -- (1,1) -- (3,0) -- (2,-1) -- cycle;
+    \draw[line width=0.7pt] (0,0) -- (1,1) -- (3,0) -- (2,-1) -- cycle;
+    \draw[->, line width=1.1pt] (0,0) -- (1,1) node[above] {$T(\ivec)$};
+    \draw[->, line width=1.1pt] (0,0) -- (2,-1) node[right] {$T(\jvec)$};
+    \draw[->, black!75] (0.55,0.55) arc (45:-26:0.78);
+    \node[right, font=\tiny, fill=white, inner sep=0.5pt] at (0.88,0.12) {定向翻转};
+    \node at (1.5,-2.35) {(b) 定向翻转 $\det\begin{bmatrix}1&2\\1&-1\end{bmatrix}=-3$};
+  \end{scope}
+
+  % (c) det(AB) = det(A)det(B) 两步缩放
+  \begin{scope}[shift={(15.2,0.8)}]
+    \node[draw=black, rounded corners=2pt, inner sep=3.5pt, align=center] (u1) at (0.3,1.05) {单位区域\\面积 $1$};
+    \node[draw=black, rounded corners=2pt, inner sep=3.5pt, align=center] (u2) at (0.3,-0.95) {经 $B$ 缩放\\$\det(B)$};
+    \node[draw=black, rounded corners=2pt, inner sep=3.5pt, align=center] (u3) at (4.4,0.05) {再经 $A$ 缩放\\$\det(A)\det(B)$};
+    \draw[->, line width=0.75pt] (u1) -- (u2) node[midway, left] {$B$};
+    \draw[->, line width=0.75pt] (u2.east) -- (u3.south west) node[midway, below right=-2pt] {$A$};
+    \draw[->, dashed, line width=0.75pt] (u1.east) -- (u3.north west) node[midway, above right=-2pt] {$AB$};
+    \node at (2.2,-2.35) {(c) $\det(AB)=\det(A)\det(B)$};
+  \end{scope}
+\end{tikzpicture}
+\par\vspace{3pt}{\small\heiti 图 3.1\quad 行列式的面积缩放、定向翻转及乘积法则几何意义}
+\end{center}
+
+\begin{property}[二阶、三阶行列式计算公式与基本性质]
+\begin{items}
+  \item \textbf{二阶公式}：$\det\begin{bmatrix} a & b \\ c & d \end{bmatrix} = ad - bc$。当 $b=0$ 或 $c=0$ 时，平行四边形底为 $a$、高为 $d$，面积为 $ad$；当 $b, c$ 均非零时，$-bc$ 修正对角方向形变对面积的贡献。
+  \item \textbf{三阶按首行余子式展开}：
+        $$\det\begin{bmatrix} a & b & c \\ d & e & f \\ g & h & i \end{bmatrix} = a(ei - fh) - b(di - fg) + c(dh - eg).$$
+  \item \textbf{乘积法则}：对任意同阶方阵 $A, B$，恒有
+        $$\det(AB) = \det(A)\det(B).$$
+        几何上，依次施加变换 $B$ 与 $A$ 时，任意区域的有向体积先缩放 $\det(B)$ 倍，再缩放 $\det(A)$ 倍，总缩放因子为 $\det(A)\det(B)$。
+  \item \textbf{转置与逆的行列式}：$\det(A^T) = \det(A)$；若 $A$ 可逆，则 $\det(A^{-1}) = 1/\det(A)$（由 $A^{-1}A = I$ 直接推出）。
+  \item \textbf{初等行变换的影响}：将某行加另一行的倍数（剪切），行列式不变；交换两行，行列式变号（定向翻转）；某行乘标量 $c$，行列式乘 $c$。
+\end{items}
+\end{property}
+
+\begin{example}[剪切矩阵与三角矩阵的行列式]
+水平剪切矩阵 $S = \begin{bmatrix} 1 & 1 \\ 0 & 1 \end{bmatrix}$ 将单位正方形映为底为 $1$、高为 $1$ 的平行四边形，面积不变，对应 $\det(S) = 1 \cdot 1 - 1 \cdot 0 = 1$。更一般地，任意上三角或下三角矩阵的行列式等于其主对角元素之积。
+\end{example}
+
+\subsection{逆矩阵与线性方程组的几何解释}
+
+含 $n$ 个未知数、$m$ 个方程的\term{线性方程组}{Linear system of equations}可写为矩阵方程：
+$$A\vb{x} = \vb{b}.$$
+从线性变换角度审视，求解 $A\vb{x} = \vb{b}$ 等价于已知变换 $A$ 与目标向量 $\vb{b}$，确定经变换 $A$ 后映至 $\vb{b}$ 的全部输入向量 $\vb{x}$。
+
+\begin{definition}[\term{逆矩阵}{Inverse matrix}与\term{单位矩阵}{Identity matrix}]
+保持空间所有向量不变的恒等变换由主对角元全为 $1$、其余为 $0$ 的\termzh{单位矩阵} $I$ 表示。对 $n$ 阶方阵 $A$，若存在唯一方阵 $A^{-1}$ 满足
+$$A^{-1} A = A A^{-1} = I,$$
+则称 $A$ \termzh{可逆}（或\term{非奇异}{Nonsingular}），$A^{-1}$ 称为 $A$ 的\termzh{逆矩阵}，几何上对应将变换 $A$ 逆向还原的线性变换。
+\end{definition}
+
+\begin{theorem}[方阵方程组解的几何二分]
+设 $A$ 为 $n \times n$ 方阵，$\vb{b} \in \mathbb{R}^n$：
+\begin{items}
+  \item \textbf{非奇异情形（$\det(A) \neq 0$）}：空间未降维，$A$ 存在唯一逆矩阵 $A^{-1}$。对任意 $\vb{b} \in \mathbb{R}^n$，方程组 $A\vb{x} = \vb{b}$ 存在\textbf{唯一解} $\vb{x} = A^{-1}\vb{b}$。
+  \item \textbf{奇异情形（$\det(A) = 0$）}：空间被压缩至低维子空间，映射非单射，故 $A$ 不存在逆映射（低维像上的单点对应高维原像集合，无法单值还原）。此时若 $\vb{b}$ 位于该低维像空间内，方程组有\textbf{无穷多解}；若 $\vb{b}$ 位于像空间之外，方程组\textbf{无解}。
+\end{items}
+\end{theorem}
+
+\subsection{列空间、秩、零空间与非方阵变换}
+
+对于奇异方阵与非方阵，仅判定可逆性不足以刻画映射结构，需进一步描述像空间的维数以及映射到零向量的原像子空间。
+
+\begin{definition}[\term{列空间}{Column space}、\term{秩}{Rank}与\term{零空间}{Null space}]
+设 $A \in \mathbb{R}^{m \times n}$ 表示线性变换 $T: \mathbb{R}^n \to \mathbb{R}^m$，其各列为 $\vb{a}_1, \dots, \vb{a}_n \in \mathbb{R}^m$。
+\begin{items}
+  \item \termzh{列空间}（像空间 $\Imop A$）：$A$ 全部可能输出向量组成的集合，等价于 $A$ 各列的张成空间：
+        $$\Colop(A) = \{ A\vb{x} \mid \vb{x} \in \mathbb{R}^n \} = \Spanop(\vb{a}_1, \dots, \vb{a}_n) \subseteq \mathbb{R}^m.$$
+        方程 $A\vb{x} = \vb{b}$ 有解当且仅当 $\vb{b} \in \Colop(A)$。
+  \item \termzh{秩}：列空间的维数，记作 $\Rankop(A) = \dim \Colop(A)$。当 $\Rankop(A) = \min(m, n)$ 时称 $A$ 为\term{满秩}{Full rank}（分列满秩 $\Rankop(A)=n$ 与行满秩 $\Rankop(A)=m$）。
+  \item \termzh{零空间}（\term{核}{Kernel}，$\Kerop A$）：经变换 $A$ 映至零向量的全体输入向量构成的集合：
+        $$\Nullop(A) = \{ \vb{x} \in \mathbb{R}^n \mid A\vb{x} = \vb{0} \} \subseteq \mathbb{R}^n,$$
+        即齐次方程组 $A\vb{x} = \vb{0}$ 的解空间。对列满秩矩阵，有 $\Nullop(A) = \{\vb{0}\}$。
+\end{items}
+\end{definition}
+
+\begin{remark}[非方阵作为跨维度线性变换]
+对 $m \times n$ 非方阵，$n$ 列对应输入空间 $\mathbb{R}^n$ 的 $n$ 个基向量，每列含 $m$ 个分量表示各基向量在输出空间 $\mathbb{R}^m$ 中的像，故\textbf{$m \times n$ 矩阵对应 $\mathbb{R}^n \to \mathbb{R}^m$ 的跨维度线性变换}：
+\begin{items}
+  \item \textbf{$3 \times 2$ 矩阵（升维嵌入）}：如 $A = \begin{bmatrix} 2 & 0 \\ -1 & 1 \\ -2 & 1 \end{bmatrix}$ 将二维平面映为三维空间中过原点的二维平面，列满秩（$\Rankop(A)=2$）。
+  \item \textbf{$2 \times 3$ 矩阵（降维投影）}：将三维空间映入二维平面，零空间维数至少为 $1$。
+  \item \textbf{$1 \times n$ 矩阵（实值线性泛函）}：将 $n$ 维向量映至实数轴；线性性体现为任意等距共线点列映至数轴后仍保持等距。
+\end{items}
+\end{remark}
+
+\subsection{克拉默法则的几何推导}
+
+设 $A$ 为可逆 $n$ 阶方阵（$\det(A) \neq 0$），求解 $A\vb{x} = \vb{b}$。若 $A$ 为正交矩阵（保持点积不变），则未知坐标可直接由点积给出：$x_j = \vb{e}_j \cdot \vb{x} = (A\vb{e}_j) \cdot (A\vb{x}) = \vb{a}_j \cdot \vb{b}$。一般线性变换不保持点积，但以固定比例 $\det(A)$ 缩放一切有向面积（或体积）；借此构造坐标的有向面积表达，即可导出\term{克拉默法则}{Cramer's rule}。
+
+\begin{theorem}[\term{克拉默法则}{Cramer's rule}]
+设 $n$ 阶方阵 $A = [\vb{a}_1, \dots, \vb{a}_n]$ 满足 $\det(A) \neq 0$。对任意 $\vb{b} \in \mathbb{R}^n$，线性方程组 $A\vb{x} = \vb{b}$ 的唯一解的第 $j$ 个分量为
+$$x_j = \frac{\det(A_j)}{\det(A)} \qquad (j = 1, 2, \dots, n),$$
+其中 $A_j$ 是将 $A$ 的第 $j$ 列替换为 $\vb{b}$ 所得矩阵。
+\end{theorem}
+
+% 图 3.2：克拉默法则的二维面积比几何解释
+\begin{center}
+\begin{tikzpicture}[>=Stealth, scale=0.63, font=\scriptsize]
+  \begin{scope}[shift={(0,0)}]
+    \draw[black!15, thin] (-0.5,-0.5) grid (3.8,2.8);
+    \draw[->, black!70] (-0.5,0) -- (4.0,0) node[right] {$x$};
+    \draw[->, black!70] (0,-0.5) -- (0,3.0) node[above] {$y$};
+    \fill[pattern=north east lines, pattern color=black!16] (0,0) -- (1,0) -- (3.2,2.0) -- (2.2,2.0) -- cycle;
+    \draw[line width=0.65pt] (0,0) -- (1,0) -- (3.2,2.0) -- (2.2,2.0) -- cycle;
+    \draw[->, line width=1.1pt] (0,0) -- (1,0) node[below] {$\ivec$};
+    \draw[->, line width=1.1pt] (0,0) -- (2.2,2.0) node[above left=-1pt] {$\vb{x}=(x,y)^T$};
+    \draw[dashed, black!75] (2.2,2.0) -- (2.2,0) node[midway, right=-1pt, fill=white, inner sep=0.5pt] {高 $=y$};
+    \node at (1.7,-1.1) {(a) 输入空间：有向面积 $= 1\cdot y = y$};
+  \end{scope}
+
+  \draw[->, line width=0.9pt] (4.7,1.2) -- (7.5,1.2) node[midway, above] {施加变换 $A$} node[midway, below] {面积缩放 $\det(A)$ 倍};
+
+  \begin{scope}[shift={(8.8,0)}]
+    \draw[black!15, thin] (-0.5,-0.5) grid (4.2,2.8);
+    \draw[->, black!70] (-0.5,0) -- (4.4,0);
+    \draw[->, black!70] (0,-0.5) -- (0,3.0);
+    \fill[pattern=north east lines, pattern color=black!16] (0,0) -- (1.8,0.6) -- (3.8,2.5) -- (2.0,1.9) -- cycle;
+    \draw[line width=0.65pt] (0,0) -- (1.8,0.6) -- (3.8,2.5) -- (2.0,1.9) -- cycle;
+    \draw[->, line width=1.1pt] (0,0) -- (1.8,0.6) node[below right=-1pt] {$\vb{a}_1=A\ivec$};
+    \draw[->, line width=1.1pt] (0,0) -- (2.0,1.9) node[above left=-1pt] {$\vb{b}=A\vb{x}$};
+    \node[fill=white, inner sep=1pt] at (2.1,1.25) {$\det[\vb{a}_1,\vb{b}]$};
+    \node at (1.9,-1.1) {(b) 输出空间：面积 $=\det(A)\cdot y$};
+  \end{scope}
+\end{tikzpicture}
+\par\vspace{3pt}{\small\heiti 图 3.2\quad 克拉默法则的几何意义：利用有向面积在变换下的等比例缩放求未知坐标}
+\end{center}
+
+\begin{proofbox}
+以二维情形为例（高维将平行四边形替换为平行多面体同理可得）：
+\begin{psteps}
+  \item 在输入空间中，由 $\ivec$ 与未知向量 $\vb{x} = \begin{bmatrix} x \\ y \end{bmatrix}$ 张成的平行四边形底为 $1$、高为 $y$，其有向面积等于 $y$（同理，$[\vb{x}, \jvec]$ 的有向面积等于 $x$）。
+  \item 施加变换 $A$ 后，$\ivec \mapsto \vb{a}_1$、$\vb{x} \mapsto A\vb{x} = \vb{b}$，该平行四边形变为由 $\vb{a}_1, \vb{b}$ 张成的新平行四边形。其有向面积一方面等于 $\det[\vb{a}_1, \vb{b}] = \det(A_2)$，另一方面因所有面积统一缩放 $\det(A)$ 倍，必等于 $\det(A) \cdot y$。
+  \item 联立得 $\det(A) \cdot y = \det[\vb{a}_1, \vb{b}]$，除以非零的 $\det(A)$ 得 $y = \dfrac{\det(A_2)}{\det(A)}$。同理将 $A$ 第一列替换为 $\vb{b}$ 得 $x = \dfrac{\det(A_1)}{\det(A)}$。\qedmark
+\end{psteps}
+\end{proofbox}
+
+\begin{remark}[克拉默法则的适用范围]
+克拉默法则需计算 $n+1$ 个 $n$ 阶行列式，在大规模数值计算中复杂度远高于高斯消元法，但作为显式解析公式，在伴随矩阵、逆矩阵元素表达、微分方程及低阶符号推导中具有重要理论价值。
+\end{remark}

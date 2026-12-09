@@ -1,0 +1,306 @@
+
+%======================================================================
+\newpage
+\section{置换、陪集、正规子群与群同态}
+%======================================================================
+
+\subsection{置换群与陪集}
+
+\begin{definition}[\term{置换}{Permutation}与\term{对称群}{Symmetric group}]
+有限集合 $\{1, 2, \dots, n\}$ 到自身的双射称为一个 $n$ 元\termzh{置换}。全体 $n$ 元置换关于映射的合成（从右向左作用）构成一个 $n!$ 阶群，称为 $n$ 次\termzh{对称群}，记作 $S_n$。
+
+置换常用\textbf{两行表示}与\term{轮换}{Cycle}表示。轮换记号 $(i_1\ i_2\ \dots\ i_r)$ 表示轮换映射
+$$i_1 \mapsto i_2 \mapsto \dots \mapsto i_r \mapsto i_1,$$
+且\textbf{未在括号中出现的数字保持不变}；恒等置换（单位元）记为 $(1)$ 或 $e$。例如，在 $S_3$ 中：
+\begin{items}
+  \item $(1\ 2)$ 表示 $1 \mapsto 2,\ 2 \mapsto 1,\ 3 \mapsto 3$；$(1\ 2\ 3)$ 表示 $1 \mapsto 2,\ 2 \mapsto 3,\ 3 \mapsto 1$；
+  \item $S_3$ 的全部 $3! = 6$ 个元素为
+        $$S_3 = \{ (1),\ (1\ 2),\ (1\ 3),\ (2\ 3),\ (1\ 2\ 3),\ (1\ 3\ 2) \}.$$
+\end{items}
+\end{definition}
+
+\begin{property}[\term{逆置换}{Inverse permutation}]
+置换 $\sigma$ 在 $S_n$ 中的逆元 $\sigma^{-1}$ 即其逆映射：$\sigma\sigma^{-1} = \sigma^{-1}\sigma = (1)$，且 $\sigma(i) = j \iff \sigma^{-1}(j) = i$。
+\begin{items}
+  \item \textbf{两行表示}：交换上下两行，再按第一行 $1, 2, \dots, n$ 的顺序重排各列。
+  \item \textbf{轮换表示}：将轮换中的数字倒序书写，即 $(i_1\ i_2\ \dots\ i_r)^{-1} = (i_r\ \dots\ i_2\ i_1)$；特别地，对换满足 $(i\ j)^{-1} = (i\ j)$。
+  \item \textbf{轮换之积}：按 $(ab)^{-1} = b^{-1}a^{-1}$ 逆序逐个求逆。
+\end{items}
+\end{property}
+
+\begin{property}[置换的阶]
+任一置换均可写成若干\termzh{不相交轮换}（所含数字互不相同的轮换）之积，且不相交轮换的乘法可交换。
+\begin{items}
+  \item $r$-轮换 $(i_1\ i_2\ \dots\ i_r)$ 的阶为 $r$；特别地，对换的阶为 $2$，恒等置换 $(1)$ 的阶为 $1$。
+  \item 长度依次为 $r_1, \dots, r_m$ 的不相交轮换之积 $\sigma$ 的阶为 $|\sigma| = \operatorname{lcm}(r_1, \dots, r_m)$。这是因为各轮换互不干扰，由定理 2.2(1)，$\sigma^k = (1)$ 当且仅当 $r_1, \dots, r_m$ 均整除 $k$。例如 $|(1\ 2)(3\ 4\ 5)| = \operatorname{lcm}(2, 3) = 6$。
+\end{items}
+该公式只适用于不相交轮换；例如 $(1\ 2)(1\ 3) = (1\ 3\ 2)$ 的阶为 $3$，而非 $\operatorname{lcm}(2, 2) = 2$。
+\end{property}
+
+\begin{definition}[\term{左陪集}{Left coset}与\term{右陪集}{Right coset}]
+设 $H$ 为群 $G$ 的子群，$a \in G$。分别称集合
+$$aH = \{ ah \mid h \in H \},\qquad Ha = \{ ha \mid h \in H \}$$
+为子群 $H$ 在 $G$ 中关于 $a$ 的\termzh{左陪集}与\termzh{右陪集}（加法群中写作 $a + H$ 与 $H + a$）。
+\end{definition}
+
+\begin{theorem}[左陪集的基本性质]
+设 $H$ 为群 $G$ 的子群，$a, b \in G$，则：
+\begin{items}
+  \item \textbf{相等充要条件}：$aH = bH \iff a^{-1}b \in H$；特别地，$aH = H \iff a \in H$；
+  \item \textbf{等势性}：对任意 $a \in G$，存在双射 $H \to aH$；当 $H$ 有限时，$|aH| = |H|$；
+  \item \textbf{划分性质}：任意两个左陪集 $aH$ 与 $bH$ 要么相等，要么不相交；全体左陪集构成 $G$ 的一个划分。
+\end{items}
+右陪集具有完全平行的性质（其中 $Ha = Hb \iff ab^{-1} \in H$）。
+\end{theorem}
+
+\begin{proofbox}
+\begin{psteps}
+  \item 证 $aH = bH \iff a^{-1}b \in H$：
+        \begin{subitems}
+          \item 必要性（$\Rightarrow$）：若 $aH = bH$，因 $e \in H$，有 $b = be \in bH = aH$，故存在 $h \in H$ 使 $b = ah$，两边左乘 $a^{-1}$ 得 $a^{-1}b = h \in H$。
+          \item 充分性（$\Leftarrow$）：若 $a^{-1}b = h_0 \in H$，则 $b = ah_0$。对任意 $h \in H$，由子群封闭性有 $h_0 h \in H$，故 $bh = a(h_0 h) \in aH$，即 $bH \subseteq aH$；另一方面，由 $h_0^{-1} \in H$ 得 $a = bh_0^{-1}$，同理有 $aH \subseteq bH$，从而 $aH = bH$。
+        \end{subitems}
+        取 $b = e$（并利用 $a^{-1} \in H \iff a \in H$）即得 $aH = H \iff a \in H$。
+  \item 证等势性：定义映射 $\psi: H \to aH$ 为 $\psi(h) = ah$。由左陪集定义知 $\psi$ 为满射；若 $\psi(h_1) = \psi(h_2)$，即 $ah_1 = ah_2$，由群的左消去律得 $h_1 = h_2$，故 $\psi$ 为单射。因此 $\psi$ 是双射；当 $H$ 有限时，$|aH| = |H|$。
+  \item 证划分性质：首先，对任意 $a \in G$，因 $e \in H$ 故 $a = ae \in aH$，说明每个左陪集非空且全体左陪集之并等于 $G$。其次，若 $aH \cap bH \neq \varnothing$，则存在公共元素 $x \in aH \cap bH$，可写为 $x = ah_1 = bh_2$（$h_1, h_2 \in H$），于是 $a^{-1}b = h_1 h_2^{-1} \in H$。由第 (1) 条立得 $aH = bH$。因此全体左陪集构成 $G$ 的一个划分。\qedmark
+\end{psteps}
+\end{proofbox}
+
+\begin{example}[加法群中的陪集]
+在整数加法群 $(\mathbb{Z}, +)$ 中，取子群 $H = 3\mathbb{Z} = \{\dots, -3, 0, 3, 6, \dots\}$。则左陪集
+$$1 + H = \{\dots, -2, 1, 4, 7, \dots\},\qquad 4 + H = \{\dots, -2, 1, 4, 7, \dots\}$$
+是同一个集合（全体模 $3$ 余 $1$ 的整数）。验证定理 3.1(1) 的加法形式：$(-1) + 4 = 3 \in 3\mathbb{Z} = H$，故 $1 + H = 4 + H$。全体左陪集恰为 $3\mathbb{Z},\ 1 + 3\mathbb{Z},\ 2 + 3\mathbb{Z}$，将 $\mathbb{Z}$ 划分为 $3$ 个两两不相交的集合。
+\end{example}
+
+\begin{theorem}[Lagrange 定理]
+设 $G$ 为有限群，$H$ 为 $G$ 的子群，则子群的阶整除群的阶，即 $|H| \mid |G|$，且 $H$ 在 $G$ 中不同左陪集的个数（称为 $H$ 在 $G$ 中的\term{指数}{Index}，记作 $[G:H]$）满足
+$$[G:H] = \frac{|G|}{|H|}.$$
+\end{theorem}
+
+\begin{proofbox}
+设 $H$ 在 $G$ 中共有 $k = [G:H]$ 个互不相同的左陪集 $a_1 H, a_2 H, \dots, a_k H$。由定理 3.1(3)，这些左陪集两两不相交且并集等于 $G$；又由定理 3.1(2)，每个左陪集的元素个数均等于 $|H|$。于是
+$$|G| = |a_1 H| + |a_2 H| + \dots + |a_k H| = k \cdot |H|,$$
+故 $|H| \mid |G|$，且 $k = |G| / |H|$。\qedmark
+\end{proofbox}
+
+\begin{corollary}
+设 $G$ 为有限群，则对任意 $a \in G$，元素的阶整除群的阶，即 $|a| \mid |G|$。
+\end{corollary}
+
+\begin{proofbox}
+取由 $a$ 生成的循环子群 $H = \langle a \rangle = \{ e, a, \dots, a^{|a|-1} \}$。则 $H \le G$ 且 $|H| = |a|$。由定理 3.2 得 $|a| = |\langle a \rangle| \mid |G|$。\qedmark
+\end{proofbox}
+
+\begin{example}[$S_3$ 中置换的合成]
+在对称群 $S_3$ 中，设 $\sigma = (1\ 2\ 3) = \binom{1\ 2\ 3}{2\ 3\ 1}$，$\tau = (1\ 2) = \binom{1\ 2\ 3}{2\ 1\ 3}$，计算 $\sigma\tau$ 与 $\tau\sigma$。
+
+{\heiti 解}\quad 置换乘法按映射合成从右向左依次作用，未出现的数字保持不变。
+\begin{items}
+  \item 计算 $\sigma\tau = (1\ 2\ 3)(1\ 2)$：先施以 $(1\ 2)$，再施以 $(1\ 2\ 3)$，逐个追踪元素 $1, 2, 3$：
+        $$1 \xrightarrow{(1\ 2)} 2 \xrightarrow{(1\ 2\ 3)} 3,\qquad 2 \xrightarrow{(1\ 2)} 1 \xrightarrow{(1\ 2\ 3)} 2,\qquad 3 \xrightarrow{(1\ 2)} 3 \xrightarrow{(1\ 2\ 3)} 1.$$
+        故 $1 \leftrightarrow 3$ 且 $2$ 不变，即 $\sigma\tau = (1\ 3)$。
+  \item 计算 $\tau\sigma = (1\ 2)(1\ 2\ 3)$：先施以 $(1\ 2\ 3)$，再施以 $(1\ 2)$，逐个追踪元素 $1, 2, 3$：
+        $$1 \xrightarrow{(1\ 2\ 3)} 2 \xrightarrow{(1\ 2)} 1,\qquad 2 \xrightarrow{(1\ 2\ 3)} 3 \xrightarrow{(1\ 2)} 3,\qquad 3 \xrightarrow{(1\ 2\ 3)} 1 \xrightarrow{(1\ 2)} 2.$$
+        故 $2 \leftrightarrow 3$ 且 $1$ 不变，即 $\tau\sigma = (2\ 3)$。
+\end{items}
+由此可见 $\sigma\tau \neq \tau\sigma$，说明 $S_3$ 是非交换群。
+\end{example}
+
+\begin{example}[求逆置换与置换的阶]
+在 $S_4$ 中，设 $\sigma = \begin{pmatrix} 1 & 2 & 3 & 4 \\ 3 & 1 & 4 & 2 \end{pmatrix}$，求 $\sigma^{-1}$ 与 $|\sigma|$。
+
+{\heiti 解}\quad 分别用两行表示与轮换表示求逆，再由性质 3.2 求阶。
+\begin{items}
+  \item 两行表示：交换上下两行，再按第一行重排各列，
+        $$\begin{pmatrix} 1 & 2 & 3 & 4 \\ 3 & 1 & 4 & 2 \end{pmatrix} \xrightarrow{\text{交换两行}} \begin{pmatrix} 3 & 1 & 4 & 2 \\ 1 & 2 & 3 & 4 \end{pmatrix} \xrightarrow{\text{按第一行重排}} \begin{pmatrix} 1 & 2 & 3 & 4 \\ 2 & 4 & 1 & 3 \end{pmatrix} = \sigma^{-1}.$$
+  \item 轮换表示：由 $1 \mapsto 3 \mapsto 4 \mapsto 2 \mapsto 1$ 知 $\sigma = (1\ 3\ 4\ 2)$，倒序得 $\sigma^{-1} = (2\ 4\ 3\ 1) = (1\ 2\ 4\ 3)$，与两行表示的结果一致。
+  \item 轮换之积：上例中 $(1\ 2\ 3)(1\ 2)$ 的逆为 $(1\ 2)^{-1}(1\ 2\ 3)^{-1} = (1\ 2)(1\ 3\ 2) = (1\ 3)$，与 $(1\ 2\ 3)(1\ 2) = (1\ 3)$ 相同，符合对换自逆。
+  \item 置换的阶：$\sigma = (1\ 3\ 4\ 2)$ 为 $4$-轮换，故 $|\sigma| = |\sigma^{-1}| = 4$。
+\end{items}
+\end{example}
+
+\begin{example}[求子群 $H = \{(1), (1\ 2)\}$ 在 $S_3$ 中的全部左、右陪集]
+设 $H = \{ (1),\ (1\ 2) \} \le S_3$，求 $H$ 在 $S_3$ 中的全部左陪集与右陪集，并判断左、右陪集是否一致。
+
+{\heiti 解}\quad 由 Lagrange 定理，$|S_3| = 6,\ |H| = 2$，故左陪集与右陪集各有 $[S_3 : H] = 6 / 2 = 3$ 个，且每个陪集恰含 $2$ 个元素。依次选取尚未出现在已有陪集中的元素作为代表元进行计算：
+\begin{items}
+  \item \textbf{全部左陪集 $aH$}：
+        \begin{subitems}
+          \item 取代表元 $(1)$：$(1)H = H = \{ (1),\ (1\ 2) \}$。
+          \item 选取尚未出现的元素 $(1\ 3)$：$(1\ 3)(1) = (1\ 3)$；计算 $(1\ 3)(1\ 2)$（先 $(1\ 2)$ 后 $(1\ 3)$）：$1 \mapsto 2 \mapsto 2$，$2 \mapsto 1 \mapsto 3$，$3 \mapsto 3 \mapsto 1$，得 $(1\ 3)(1\ 2) = (1\ 2\ 3)$。故 $(1\ 3)H = \{ (1\ 3),\ (1\ 2\ 3) \}$。
+          \item 选取剩余尚未出现的元素 $(2\ 3)$：$(2\ 3)(1) = (2\ 3)$；计算 $(2\ 3)(1\ 2)$（先 $(1\ 2)$ 后 $(2\ 3)$）：$1 \mapsto 2 \mapsto 3$，$3 \mapsto 3 \mapsto 2$，$2 \mapsto 1 \mapsto 1$，得 $(2\ 3)(1\ 2) = (1\ 3\ 2)$。故 $(2\ 3)H = \{ (2\ 3),\ (1\ 3\ 2) \}$。
+        \end{subitems}
+        至此 $S_3$ 的 $6$ 个元素已全部覆盖，三个左陪集计算完毕。
+  \item \textbf{全部右陪集 $Ha$}（将代表元置于右侧相乘，复合顺序仍为从右向左）：
+        \begin{subitems}
+          \item 取代表元 $(1)$：$H(1) = H = \{ (1),\ (1\ 2) \}$。
+          \item 选取尚未出现的元素 $(1\ 3)$：$(1)(1\ 3) = (1\ 3)$；计算 $(1\ 2)(1\ 3)$（先 $(1\ 3)$ 后 $(1\ 2)$）：$1 \mapsto 3 \mapsto 3$，$3 \mapsto 1 \mapsto 2$，$2 \mapsto 2 \mapsto 1$，得 $(1\ 2)(1\ 3) = (1\ 3\ 2)$。故 $H(1\ 3) = \{ (1\ 3),\ (1\ 3\ 2) \}$。
+          \item 选取剩余尚未出现的元素 $(2\ 3)$：$(1)(2\ 3) = (2\ 3)$；计算 $(1\ 2)(2\ 3)$（先 $(2\ 3)$ 后 $(1\ 2)$）：$1 \mapsto 1 \mapsto 2$，$2 \mapsto 3 \mapsto 3$，$3 \mapsto 2 \mapsto 1$，得 $(1\ 2)(2\ 3) = (1\ 2\ 3)$。故 $H(2\ 3) = \{ (2\ 3),\ (1\ 2\ 3) \}$。
+        \end{subitems}
+\end{items}
+比较可知，$(1\ 3)H = \{ (1\ 3), (1\ 2\ 3) \} \neq \{ (1\ 3), (1\ 3\ 2) \} = H(1\ 3)$，故 $H$ 在 $S_3$ 中的左、右陪集不一致。
+\end{example}
+
+\subsection{正规子群与商群}
+
+\begin{definition}[\term{正规子群}{Normal subgroup}、\term{商群}{Quotient group}与子群的积]
+\begin{items}
+  \item 设 $N$ 为群 $G$ 的子群。若对任意 $g \in G$ 均有 $gN = Ng$（左陪集等于右陪集），则称 $N$ 为 $G$ 的\termzh{正规子群}，记作 $N \trianglelefteq G$。
+  \item 当 $N \trianglelefteq G$ 时，全体左陪集构成的集合 $G/N = \{ aN \mid a \in G \}$ 关于陪集乘法
+        $$(aN)(bN) = (ab)N$$
+        构成一个群，称为 $G$ 对 $N$ 的\termzh{商群}（其单位元为 $eN = N$，元素 $aN$ 的逆元为 $(aN)^{-1} = a^{-1}N$）。
+  \item 设 $H, N$ 为群 $G$ 的子集，定义它们的\termzh{积}为 $HN = \{ hn \mid h \in H,\ n \in N \}$。
+\end{items}
+\end{definition}
+
+\begin{theorem}[正规子群的共轭判定法]
+群 $G$ 的子群 $N$ 是正规子群（$N \trianglelefteq G$），当且仅当对任意 $g \in G$ 与任意 $n \in N$，均有
+$$gng^{-1} \in N \qquad \text{（等价记为 } gNg^{-1} \subseteq N\text{）}.$$
+\end{theorem}
+
+\begin{proofbox}
+\begin{psteps}
+  \item 必要性（$\Rightarrow$）：若 $N \trianglelefteq G$，则对任意 $g \in G$ 有 $gN = Ng$。于是对任意 $n \in N$，存在 $n' \in N$ 使 $gn = n'g$，两边右乘 $g^{-1}$ 得 $gng^{-1} = n' \in N$。
+  \item 充分性（$\Leftarrow$）：设对任意 $g \in G$ 均有 $gNg^{-1} \subseteq N$。两边右乘 $g$ 得 $gN \subseteq Ng$。将条件中的 $g$ 替换为 $g^{-1} \in G$，得 $g^{-1}Ng \subseteq N$，两边左乘 $g$ 得 $Ng \subseteq gN$。因此对任意 $g \in G$ 均有 $gN = Ng$，即 $N \trianglelefteq G$。\qedmark
+\end{psteps}
+\end{proofbox}
+
+\begin{corollary}
+交换群的任意子群都是正规子群。
+\end{corollary}
+
+\begin{proofbox}
+设 $G$ 为交换群，$N \le G$。对任意 $g \in G$ 及 $n \in N$，有 $gng^{-1} = gg^{-1}n = en = n \in N$。由定理 3.3 知 $N \trianglelefteq G$。\qedmark
+\end{proofbox}
+
+\begin{proposition}[子群与正规子群之积仍为子群]
+设 $H \le G$，$N \trianglelefteq G$，则 $HN$ 是 $G$ 的子群。
+\end{proposition}
+
+\begin{proofbox}
+\begin{psteps}
+  \item 非空性：因 $e \in H$ 且 $e \in N$，故 $e = ee \in HN$，从而 $HN \neq \varnothing$。
+  \item 任取 $x, y \in HN$，可设 $x = h_1 n_1,\ y = h_2 n_2$，其中 $h_1, h_2 \in H$，$n_1, n_2 \in N$。
+  \item 展开 $xy^{-1}$ 并在 $h_1$ 后插入 $h_2^{-1}h_2 = e$，得
+        $$xy^{-1} = (h_1 n_1)(h_2 n_2)^{-1} = h_1 n_1 n_2^{-1} h_2^{-1} = (h_1 h_2^{-1})\bigl(h_2 (n_1 n_2^{-1}) h_2^{-1}\bigr).$$
+  \item 因 $H \le G$，故 $h_1 h_2^{-1} \in H$；因 $N \le G$，故 $n_1 n_2^{-1} \in N$；又因 $N \trianglelefteq G$ 且 $h_2 \in G$，由定理 3.3 得 $h_2(n_1 n_2^{-1})h_2^{-1} \in N$。
+  \item 因此 $xy^{-1} \in HN$。由定理 2.1，故 $HN \le G$。\qedmark
+\end{psteps}
+\end{proofbox}
+
+\begin{proposition}[两个正规子群之积仍为正规子群]
+设 $N_1 \trianglelefteq G$，$N_2 \trianglelefteq G$，则 $N_1 N_2$ 是 $G$ 的正规子群。
+\end{proposition}
+
+\begin{proofbox}
+\begin{psteps}
+  \item 证子群：因 $N_1 \le G$ 且 $N_2 \trianglelefteq G$，由命题 3.1 得 $N_1 N_2 \le G$。
+  \item 证正规性：任取 $g \in G$ 及 $x = n_1 n_2 \in N_1 N_2$（$n_1 \in N_1,\ n_2 \in N_2$），在中间插入 $g^{-1}g = e$ 得
+        $$gxg^{-1} = g(n_1 n_2)g^{-1} = (g n_1 g^{-1})(g n_2 g^{-1}).$$
+  \item 由 $N_1 \trianglelefteq G$ 得 $g n_1 g^{-1} \in N_1$，由 $N_2 \trianglelefteq G$ 得 $g n_2 g^{-1} \in N_2$，故 $gxg^{-1} \in N_1 N_2$。
+  \item 由定理 3.3，故 $N_1 N_2 \trianglelefteq G$。\qedmark
+\end{psteps}
+\end{proofbox}
+
+\subsection{群同态、群同构与基本定理}
+
+\begin{definition}[\term{群同态}{Group homomorphism}、\term{核}{Kernel}、\term{像}{Image}与\term{群同构}{Group isomorphism}]
+设 $(G, \cdot)$ 与 $(H, \circ)$ 为两个群，$f: G \to H$ 为映射。
+\begin{items}
+  \item 若对任意 $a, b \in G$ 均有 $f(ab) = f(a) \circ f(b)$（保持群运算），则称 $f$ 为\termzh{群同态}。
+  \item 若群同态 $f$ 还是双射（既单且满），则称 $f$ 为\termzh{群同构}，称 $G$ 与 $H$ 同构，记作 $G \cong H$。
+  \item 设 $e'$ 为 $H$ 的单位元，称集合
+        $$\Imop f = \{ f(a) \mid a \in G \} \subseteq H,\qquad \Kerop f = \{ x \in G \mid f(x) = e' \} \subseteq G$$
+        分别为同态 $f$ 的\termzh{像}与\termzh{核}。
+\end{items}
+\end{definition}
+
+\begin{remark}
+两个群同构意味着它们在代数结构上完全相同，差异仅在于元素的记号；群同态则允许将多个元素映至同一像元，而同态核 $\Kerop f$ 刻画了所有映至单位元 $e'$ 的元素，特别地，群同态 $f$ 是单射当且仅当 $\Kerop f = \{e\}$。
+\end{remark}
+
+\begin{theorem}[Cayley 定理]
+任意一个群 $G$ 都同构于集合 $G$ 上的一个双射变换群。特别地，$n$ 阶有限群同构于 $n$ 元对称群 $S_n$ 的一个子群（即一个 $n$ 元置换群）。
+\end{theorem}
+
+\begin{proofbox}
+\begin{psteps}
+  \item 构造变换：对每个 $a \in G$，定义左乘映射 $\lambda_a: G \to G$ 为 $\lambda_a(x) = ax$（$\forall\, x \in G$）。
+  \item 证 $\lambda_a$ 为 $G$ 上的双射：
+        \begin{subitems}
+          \item 单射性：若 $\lambda_a(x) = \lambda_a(y)$，即 $ax = ay$，由左消去律得 $x = y$；
+          \item 满射性：对任意 $y \in G$，取 $x = a^{-1}y \in G$，有 $\lambda_a(a^{-1}y) = a(a^{-1}y) = y$。
+        \end{subitems}
+        故 $\lambda_a$ 是 $G$ 上的双射变换。
+  \item 构造映射 $\varphi$：令 $L = \{ \lambda_a \mid a \in G \}$，定义 $\varphi: G \to L$ 为 $\varphi(a) = \lambda_a$。
+  \item 证保运算并说明 $L$ 成群：对任意 $a, b, x \in G$，有
+        $$(\lambda_a \lambda_b)(x) = \lambda_a(\lambda_b(x)) = a(bx) = (ab)x = \lambda_{ab}(x),$$
+        故 $\lambda_a \lambda_b = \lambda_{ab}$，即 $\varphi(ab) = \varphi(a)\varphi(b)$。由此知 $L$ 对变换合成封闭，且 $\lambda_e$ 为恒等变换、$(\lambda_a)^{-1} = \lambda_{a^{-1}} \in L$，从而 $L$ 构成 $G$ 上的变换群。
+  \item 证 $\varphi$ 为双射：由 $L$ 的定义显然 $\varphi$ 为满射；若 $\varphi(a) = \varphi(b)$，即 $\lambda_a = \lambda_b$，则作用在单位元 $e$ 上得 $a = ae = \lambda_a(e) = \lambda_b(e) = be = b$，故 $\varphi$ 为单射。
+  \item 综上，$\varphi: G \to L$ 是群同构，即 $G \cong L$。当 $|G| = n$ 时，将 $G$ 的元素依次编号为 $1, 2, \dots, n$，则 $G$ 上的全体双射变换构成的群与 $S_n$ 同构，从而 $G \cong L$ 同构于 $S_n$ 的一个子群。\qedmark
+\end{psteps}
+\end{proofbox}
+
+\begin{theorem}[群同态的基本性质]
+设 $f: G \to H$ 为群同态，$e, e'$ 分别为 $G, H$ 的单位元，则：
+\begin{items}
+  \item $f(e) = e'$；
+  \item 对任意 $a \in G$，$f(a^{-1}) = f(a)^{-1}$；
+  \item $\Imop f$ 是 $H$ 的子群（$\Imop f \le H$）。
+\end{items}
+\end{theorem}
+
+\begin{proofbox}
+\begin{psteps}
+  \item 由 $e = ee$ 得 $f(e) = f(ee) = f(e)f(e)$，两边左乘 $f(e)^{-1}$ 即得 $e' = f(e)$。
+  \item 对任意 $a \in G$，有 $f(a)f(a^{-1}) = f(aa^{-1}) = f(e) = e'$，同理 $f(a^{-1})f(a) = e'$，由逆元唯一性得 $f(a^{-1}) = f(a)^{-1}$。
+  \item 证 $\Imop f \le H$：因 $e' = f(e) \in \Imop f$，故 $\Imop f \neq \varnothing$。任取 $y_1 = f(a),\ y_2 = f(b) \in \Imop f$（$a, b \in G$），有
+        $$y_1 y_2^{-1} = f(a)f(b)^{-1} = f(a)f(b^{-1}) = f(ab^{-1}) \in \Imop f.$$
+        由定理 2.1 得 $\Imop f \le H$。\qedmark
+\end{psteps}
+\end{proofbox}
+
+\begin{theorem}[同态核为正规子群]
+设 $f: G \to H$ 为群同态，$e'$ 为 $H$ 的单位元，则同态核 $\Kerop f = \{ x \in G \mid f(x) = e' \}$ 是 $G$ 的正规子群（$\Kerop f \trianglelefteq G$）。
+\end{theorem}
+
+\begin{proofbox}
+\begin{psteps}
+  \item 非空性：设 $e$ 为 $G$ 的单位元，由定理 3.5(1) 得 $f(e) = e'$，故 $e \in \Kerop f$，从而 $\Kerop f \neq \varnothing$。
+  \item 证子群：任取 $a, b \in \Kerop f$，则 $f(a) = e',\ f(b) = e'$。于是
+        $$f(ab^{-1}) = f(a)f(b)^{-1} = e'(e')^{-1} = e',$$
+        故 $ab^{-1} \in \Kerop f$，由定理 2.1 得 $\Kerop f \le G$。
+  \item 证正规性：任取 $g \in G$ 与 $k \in \Kerop f$，则 $f(k) = e'$，于是
+        $$f(gkg^{-1}) = f(g)f(k)f(g^{-1}) = f(g) e' f(g)^{-1} = f(g)f(g)^{-1} = e',$$
+        故 $gkg^{-1} \in \Kerop f$。由定理 3.3 得 $\Kerop f \trianglelefteq G$。\qedmark
+\end{psteps}
+\end{proofbox}
+
+\begin{theorem}[群的第一同构定理]
+设 $f: G \to H$ 为群同态，令 $K = \Kerop f$。则商群 $G/K$ 到 $\Imop f$ 的映射
+$$\varphi: G/K \to \Imop f,\qquad \varphi(aK) = f(a)$$
+是一个群同构，即
+$$G / \Kerop f \cong \Imop f.$$
+特别地，若 $f$ 为满同态，则 $G / \Kerop f \cong H$。
+\end{theorem}
+
+\begin{proofbox}
+\begin{psteps}
+  \item 由定理 3.6 知 $K = \Kerop f \trianglelefteq G$，故商群 $G/K$ 有定义，其运算为 $(aK)(bK) = (ab)K$。
+  \item 对任意 $a, b \in G$，由定理 3.1(1) 与同态性质建立等价链：
+        $$aK = bK \iff a^{-1}b \in K \iff f(a^{-1}b) = e' \iff f(a)^{-1}f(b) = e' \iff f(a) = f(b).$$
+  \item 良定义性（Well-defined）：由上述等价链（$\Rightarrow$），若 $aK = bK$，则 $f(a) = f(b)$，表明 $\varphi(aK)$ 的取值与代表元 $a$ 的选取无关，故 $\varphi$ 为良定义映射。
+  \item 单射性：由上述等价链（$\Leftarrow$），若 $\varphi(aK) = \varphi(bK)$，即 $f(a) = f(b)$，则 $aK = bK$，故 $\varphi$ 为单射。
+  \item 满射性：任取 $y \in \Imop f$，由像的定义存在 $a \in G$ 使得 $y = f(a) = \varphi(aK)$，故 $\varphi$ 为满射。
+  \item 同态性：对任意 $aK, bK \in G/K$，有
+        $$\varphi\bigl((aK)(bK)\bigr) = \varphi(abK) = f(ab) = f(a)f(b) = \varphi(aK)\varphi(bK).$$
+  \item 综上，$\varphi$ 为群同构，即 $G / \Kerop f \cong \Imop f$。\qedmark
+\end{psteps}
+\end{proofbox}
+
+\begin{example}[第一同构定理的典型应用]
+\begin{items}
+  \item \textbf{矩阵行列式}：映射 $\det: GL_n(\mathbb{R}) \to \mathbb{R}^*$ 满足 $\det(AB) = \det A \det B$，是满同态；其核 $\Kerop(\det) = \{ A \in GL_n(\mathbb{R}) \mid \det A = 1 \} = SL_n(\mathbb{R})$（特殊线性群），由定理 3.7 得 $GL_n(\mathbb{R}) / SL_n(\mathbb{R}) \cong \mathbb{R}^*$。
+  \item \textbf{剩余类映射}：映射 $f: (\mathbb{Z}, +) \to (\mathbb{Z}_n, +)$ 定义为 $f(k) = [k]$，它是满同态；其核满足 $\Kerop f = \{ k \in \mathbb{Z} \mid [k] = [0] \} = n\mathbb{Z}$，由定理 3.7 得 $\mathbb{Z} / n\mathbb{Z} \cong \mathbb{Z}_n$。
+\end{items}
+\end{example}

@@ -1,0 +1,129 @@
+\providecommand{\notesremarkskip}{5pt}
+
+% ---------- 出版级统一编号数学环境（按章自动计数，零跳号） ----------
+\newcounter{defncnt}[section]
+\newcounter{thmcnt}[section]
+\newcounter{propcnt}[section]
+\newcounter{corcnt}[section]
+\newcounter{prpcnt}[section]
+\ifnotesalgorithm
+\newcounter{algcnt}[section]
+\fi
+\newcounter{exmcnt}[section]
+
+\newenvironment{definition}[1][]{%
+  \par\addvspace{9pt}\needspace{4\baselineskip}%
+  \refstepcounter{defncnt}%
+  \noindent{\heiti 定义 \thesection.\thedefncnt%
+    \if\relax\detokenize{#1}\relax\else\quad #1\fi}%
+  \par\nopagebreak\vspace{2.5pt}%
+  \begingroup\setlength{\parskip}{3pt}\ignorespaces}%
+  {\par\endgroup\addvspace{4pt}}
+
+\newenvironment{theorem}[1][]{%
+  \par\addvspace{9pt}\needspace{4\baselineskip}%
+  \refstepcounter{thmcnt}%
+  \noindent{\heiti 定理 \thesection.\thethmcnt%
+    \if\relax\detokenize{#1}\relax\else\quad #1\fi}%
+  \par\nopagebreak\vspace{2.5pt}%
+  \begingroup\setlength{\parskip}{3pt}\ignorespaces}%
+  {\par\endgroup\addvspace{3pt}}
+
+\newenvironment{proposition}[1][]{%
+  \par\addvspace{9pt}\needspace{4\baselineskip}%
+  \refstepcounter{propcnt}%
+  \noindent{\heiti 命题 \thesection.\thepropcnt%
+    \if\relax\detokenize{#1}\relax\else\quad #1\fi}%
+  \par\nopagebreak\vspace{2.5pt}%
+  \begingroup\setlength{\parskip}{3pt}\ignorespaces}%
+  {\par\endgroup\addvspace{3pt}}
+
+\newenvironment{corollary}[1][]{%
+  \par\addvspace{8pt}\needspace{3\baselineskip}%
+  \refstepcounter{corcnt}%
+  \noindent{\heiti 推论 \thesection.\thecorcnt%
+    \if\relax\detokenize{#1}\relax\else\quad #1\fi}%
+  \par\nopagebreak\vspace{2.5pt}%
+  \begingroup\setlength{\parskip}{3pt}\ignorespaces}%
+  {\par\endgroup\addvspace{3pt}}
+
+\newenvironment{property}[1][]{%
+  \par\addvspace{9pt}\needspace{4\baselineskip}%
+  \refstepcounter{prpcnt}%
+  \noindent{\heiti 性质 \thesection.\theprpcnt%
+    \if\relax\detokenize{#1}\relax\else\quad #1\fi}%
+  \par\nopagebreak\vspace{2.5pt}%
+  \begingroup\setlength{\parskip}{3pt}\ignorespaces}%
+  {\par\endgroup\addvspace{3pt}}
+
+\ifnotesalgorithm
+\newenvironment{algorithm}[1][]{%
+  \par\addvspace{9pt}\needspace{4\baselineskip}%
+  \refstepcounter{algcnt}%
+  \noindent{\heiti 算法 \thesection.\thealgcnt%
+    \if\relax\detokenize{#1}\relax\else\quad #1\fi}%
+  \par\nopagebreak\vspace{2.5pt}%
+  \begingroup\setlength{\parskip}{3pt}\ignorespaces}%
+  {\par\endgroup\addvspace{4pt}}
+\fi
+
+\newenvironment{example}[1][]{%
+  \par\addvspace{9pt}\needspace{4\baselineskip}%
+  \refstepcounter{exmcnt}%
+  \noindent{\heiti 例 \thesection.\theexmcnt%
+    \if\relax\detokenize{#1}\relax\else（#1）\fi}%
+  \par\nopagebreak\vspace{2.5pt}%
+  \begingroup\setlength{\parskip}{3pt}\ignorespaces}%
+  {\par\endgroup\addvspace{3pt}}
+
+\newenvironment{remark}[1][]{%
+  \par\addvspace{7pt}\needspace{3\baselineskip}%
+  \noindent{\heiti 注\if\relax\detokenize{#1}\relax\else（#1）\fi}\quad%
+  \begingroup\setlength{\parskip}{3pt}\ignorespaces}%
+  {\par\endgroup\addvspace{\notesremarkskip}}
+
+% 规范列表环境（全书统一，层级严格 ≤ 2）
+\newenvironment{items}{\begin{enumerate}[label=(\arabic*),leftmargin=2.2em,nosep,itemsep=2.5pt,topsep=2pt]}{\end{enumerate}}
+\newenvironment{subitems}{\begin{itemize}[label=\textbullet,leftmargin=1.5em,nosep,itemsep=1.5pt,topsep=1.5pt]}{\end{itemize}}
+\newenvironment{psteps}{\begin{enumerate}[label=(\arabic*),leftmargin=2.1em,nosep,itemsep=2pt,topsep=2pt]}{\end{enumerate}}
+
+% 独立证明区与解答区（纯黑白素版左细竖线 + 五号楷体，支持跨页断行）
+\newtcolorbox{proofbox}[1][证明]{%
+  blanker,
+  breakable,
+  left=1.15em,
+  right=0.2em,
+  top=2pt,
+  bottom=2pt,
+  before={\par\addvspace{3pt}\needspace{4\baselineskip}},
+  after skip=8pt,
+  borderline west={1.1pt}{0.15em}{black!55},
+  fontupper=\small\kaishu\linespread{1.28}\selectfont,
+  before upper={\noindent{\heiti #1}\par\nopagebreak\vspace{2pt}}
+}
+% 证明区与解答区为楷体（无粗体字形），其中的 \textbf 改用黑体强调
+\newcommand{\boxbf}[1]{{\heiti #1}}
+\AddToHook{env/proofbox/begin}{\let\textbf\boxbf}
+\ifnotessolutions
+\newtcolorbox{solbox}[1][解]{%
+  blanker,
+  breakable,
+  left=1.15em,
+  right=0.2em,
+  top=2pt,
+  bottom=2pt,
+  before={\par\addvspace{3pt}\needspace{4\baselineskip}},
+  after skip=8pt,
+  borderline west={1.1pt}{0.15em}{black!55},
+  fontupper=\small\kaishu\linespread{1.28}\selectfont,
+  before upper={\noindent{\heiti #1}\par\nopagebreak\vspace{2pt}}
+}
+\AddToHook{env/solbox/begin}{\let\textbf\boxbf}
+\fi
+\newcommand{\qedmark}{\unskip\nobreak\quad\hfill$\blacksquare$}
+
+% ---------- 记号与表格列型 ----------
+\renewcommand{\ge}{\geqslant}\renewcommand{\geq}{\geqslant}
+\renewcommand{\le}{\leqslant}\renewcommand{\leq}{\leqslant}
+\newcolumntype{C}{>{\centering\arraybackslash}X}
+\newcolumntype{L}{>{\raggedright\arraybackslash}X}

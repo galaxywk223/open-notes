@@ -1,0 +1,178 @@
+
+%======================================================================
+\section{参数估计}
+%======================================================================
+
+许多实际问题中，总体分布的类型已知，只有其中的参数未知：网店真实的好评率 $s$，某产品寿命的指数分布参数 $\lambda$，测量误差的方差 $\sigma^2$。参数估计用样本给出未知参数的估计值（点估计），或给出一个以指定概率覆盖真值的区间（区间估计）。本章介绍矩估计与最大似然估计两种构造方法，讨论评价估计量优劣的标准，并在正态总体下构造常用的置信区间。
+
+\subsection{矩估计}
+
+\begin{definition}[\term{估计量}{Estimator}]
+设总体分布含未知参数 $\theta$（可以是向量），$\theta$ 的可能取值范围 $\Theta$ 称为参数空间。用于估计 $\theta$ 的统计量 $\hat\theta=\hat\theta(X_1,\dots,X_n)$ 称为 $\theta$ 的估计量，其观测值 $\hat\theta(x_1,\dots,x_n)$ 称为估计值。
+\end{definition}
+
+\begin{definition}[\term{矩估计法}{Method of moments}]
+设总体的前 $k$ 阶矩 $\mu_j=\E X^j$ 是参数 $\theta_1,\dots,\theta_k$ 的函数。以样本矩 $A_j=\frac1n\sum_iX_i^j$ 代替总体矩 $\mu_j$，解方程组 $\mu_j(\theta_1,\dots,\theta_k)=A_j$（$j=1,\dots,k$），所得的解称为矩估计量。
+\end{definition}
+
+矩估计的依据是大数定律：样本矩依概率收敛于总体矩。它不需要知道总体分布的完整形式，计算简单，但未必能充分利用样本中的信息。
+
+\begin{example}[均匀分布的矩估计]
+设总体 $X\sim\Unif(0,\theta)$，$\theta>0$ 未知，求 $\theta$ 的矩估计。
+\end{example}
+
+\begin{solbox}
+$\E X=\frac\theta2$，令 $\frac\theta2=\Xbar$，得 $\hat\theta_{\text{M}}=2\Xbar$。注意该估计可能小于样本最大值：例如样本值为 $1,2,9$ 时 $\hat\theta_{\text{M}}=8$，而观测值 $9$ 已表明 $\theta\ge9$。这暴露了矩估计没有充分利用样本信息的缺点。
+\end{solbox}
+
+\begin{example}[正态总体的矩估计]
+设总体 $X\sim\Norm(\mu,\sigma^2)$，由 $\E X=\mu$，$\E X^2=\sigma^2+\mu^2$，令其分别等于 $A_1,A_2$，解得
+$$\hat\mu=\Xbar,\qquad\hat\sigma^2=A_2-\Xbar^2=\frac1n\sum_{i=1}^n(X_i-\Xbar)^2=B_2.$$
+对任意方差存在的总体，均值与方差的矩估计都是 $\Xbar$ 与 $B_2$。
+\end{example}
+
+\subsection{似然函数与最大似然估计}
+
+第三章已经指出，二项分布律 $\binom nks^k(1-s)^{n-k}$ 固定数据 $k$ 而视为 $s$ 的函数时，衡量的是各参数值对已观察数据的解释能力。最大似然估计选取使已观察数据出现的概率（或密度）最大的参数值。
+
+\begin{definition}[\term{似然函数}{Likelihood function}与\term{最大似然估计}{Maximum likelihood estimation}]
+设总体的分布律或密度为 $f(x;\theta)$，样本值为 $x_1,\dots,x_n$，称
+$$L(\theta)=\prod_{i=1}^nf(x_i;\theta)$$
+为似然函数，$\ell(\theta)=\ln L(\theta)$ 为对数似然函数。若 $\hat\theta\in\Theta$ 使 $L(\hat\theta)=\max_{\theta\in\Theta}L(\theta)$，则称 $\hat\theta$ 为 $\theta$ 的最大似然估计值，相应的统计量称为最大似然估计量（MLE）。
+\end{definition}
+
+求解步骤通常为：写出 $L(\theta)$ 并取对数，把乘积化为求和；若 $\ell$ 可微，解似然方程 $\frac{\partial\ell}{\partial\theta}=0$；检验所得驻点为最大值点。若似然函数在参数空间边界取最大，或不可微，则须直接分析其单调性。
+
+\begin{example}[两点分布：好评率的估计]
+设每条评价独立地以概率 $s$ 为好评，$n$ 条评价中有 $k$ 条好评，求 $s$ 的最大似然估计。
+\end{example}
+
+\begin{solbox}
+$L(s)=s^k(1-s)^{n-k}$（组合数不含 $s$，不影响最大值点），$\ell(s)=k\ln s+(n-k)\ln(1-s)$。令
+$$\ell'(s)=\frac ks-\frac{n-k}{1-s}=0\implies\hat s=\frac kn.$$
+当 $0<k<n$ 时 $\ell''(s)<0$，驻点为最大值点。$48/50$ 时 $\hat s=0.96$，即图 3.1(b) 中曲线的峰值位置。$k=n$ 时 $L(s)=s^n$ 在 $[0,1]$ 上递增，$\hat s=1$：$10$ 条全是好评，最大似然估计便断定好评率为 $100\%$。样本量很小时，这一结论显然过于自信；第十章将以贝叶斯方法给出更稳健的答案。
+\end{solbox}
+
+\begin{example}[正态总体的最大似然估计]
+设 $X\sim\Norm(\mu,\sigma^2)$，$\mu,\sigma^2$ 均未知。
+\end{example}
+
+\begin{solbox}
+$$\ell(\mu,\sigma^2)=-\frac n2\ln(2\pi)-\frac n2\ln\sigma^2-\frac{1}{2\sigma^2}\sum_{i=1}^n(x_i-\mu)^2.$$
+令偏导数为零：
+$$\frac{\partial\ell}{\partial\mu}=\frac1{\sigma^2}\sum_i(x_i-\mu)=0,\qquad\frac{\partial\ell}{\partial\sigma^2}=-\frac{n}{2\sigma^2}+\frac{1}{2\sigma^4}\sum_i(x_i-\mu)^2=0,$$
+解得 $\hat\mu=\xbar$，$\hat\sigma^2=\frac1n\sum_i(x_i-\xbar)^2$，与矩估计相同。注意 $\sigma^2$ 的最大似然估计除以 $n$ 而不是 $n-1$，是有偏的。
+\end{solbox}
+
+\begin{example}[均匀分布的最大似然估计]
+设 $X\sim\Unif(0,\theta)$，求 $\theta$ 的最大似然估计。
+\end{example}
+
+\begin{solbox}
+$L(\theta)=\theta^{-n}$ 当 $\theta\ge\max_ix_i$，否则 $L(\theta)=0$（某个观测值落在 $(0,\theta)$ 之外是不可能的）。$\theta^{-n}$ 关于 $\theta$ 递减，故在允许范围的左端点取最大：$\hat\theta_{\text{L}}=X_{(n)}=\max_iX_i$。此处似然函数在最大值点不可导，不能用似然方程求解。$\hat\theta_{\text{L}}$ 不会小于任何观测值，避免了矩估计 $2\Xbar$ 的缺陷。
+\end{solbox}
+
+\begin{property}[最大似然估计的不变性]
+若 $\hat\theta$ 是 $\theta$ 的最大似然估计，$g$ 为参数的函数，则 $g(\hat\theta)$ 是 $g(\theta)$ 的最大似然估计。例如正态总体中标准差 $\sigma$ 的最大似然估计为 $\sqrt{\hat\sigma^2}$。
+\end{property}
+
+\begin{remark}[最大似然与机器学习中的损失函数]
+最大化对数似然等价于最小化平均负对数似然 $-\frac1n\sum_i\ln f(x_i;\theta)$，机器学习中训练模型的损失函数大多由此而来。
+\begin{items}
+  \item 若假定观测 $y_i=g(x_i;\theta)+\varepsilon_i$，误差 $\varepsilon_i\iid\Norm(0,\sigma^2)$，则负对数似然除常数外为 $\frac{1}{2\sigma^2}\sum_i(y_i-g(x_i;\theta))^2$，最大似然即最小二乘。
+  \item 若 $y_i\in\{0,1\}$ 服从参数为 $p_i=g(x_i;\theta)$ 的两点分布，则负对数似然为
+  $$-\sum_i\big[y_i\ln p_i+(1-y_i)\ln(1-p_i)\big],$$
+  即二分类的交叉熵损失；多分类情形同理。
+\end{items}
+因此，「选择什么损失函数」在统计上等价于「对数据的噪声作何种分布假定」。
+\end{remark}
+
+\subsection{估计量的评价标准}
+
+\begin{definition}[\term{无偏性}{Unbiasedness}]
+若 $\E\hat\theta=\theta$ 对一切 $\theta\in\Theta$ 成立，则称 $\hat\theta$ 为 $\theta$ 的无偏估计。$b(\theta)=\E\hat\theta-\theta$ 称为偏差。
+\end{definition}
+
+例如：$\Xbar$ 是 $\mu$ 的无偏估计；$S^2$ 是 $\sigma^2$ 的无偏估计，而 $B_2=\frac{n-1}nS^2$ 有偏，$\E B_2=\frac{n-1}{n}\sigma^2$。无偏性是「平均意义上不偏不倚」，单次估计仍可能偏离很远。还须注意，无偏性在非线性变换下一般不保持：$S^2$ 无偏不意味着 $S$ 是 $\sigma$ 的无偏估计。
+
+\begin{example}[均匀分布参数的两个估计]
+设 $X\sim\Unif(0,\theta)$。$X_{(n)}$ 的分布函数为 $\big(\frac x\theta\big)^n$（$0<x<\theta$），密度 $\frac{nx^{n-1}}{\theta^n}$，故 $\E X_{(n)}=\frac{n}{n+1}\theta$，$X_{(n)}$ 有偏；修正后 $\hat\theta_1=\frac{n+1}{n}X_{(n)}$ 无偏。矩估计 $\hat\theta_2=2\Xbar$ 也无偏。二者方差分别为
+$$\Var\hat\theta_1=\frac{\theta^2}{n(n+2)},\qquad\Var\hat\theta_2=4\cdot\frac{\theta^2}{12n}=\frac{\theta^2}{3n}.$$
+$n\ge2$ 时 $\hat\theta_1$ 的方差更小，且以 $\frac{1}{n^2}$ 的速度减小，远快于 $\hat\theta_2$ 的 $\frac1n$。
+\end{example}
+
+\begin{definition}[\term{有效性}{Efficiency}与\term{均方误差}{Mean squared error}]
+若 $\hat\theta_1,\hat\theta_2$ 都是 $\theta$ 的无偏估计，且 $\Var\hat\theta_1\le\Var\hat\theta_2$ 对一切 $\theta$ 成立（至少对某个 $\theta$ 严格成立），则称 $\hat\theta_1$ 比 $\hat\theta_2$ 有效。对一般估计量，以均方误差
+$$\mathrm{MSE}(\hat\theta)=\E(\hat\theta-\theta)^2=\Var\hat\theta+b(\theta)^2$$
+衡量其精度。
+\end{definition}
+
+均方误差分解为方差与偏差平方之和。有时有偏估计的均方误差反而更小：允许少量偏差以换取方差的大幅降低，这种「偏差--方差权衡」是机器学习中正则化的统计含义。
+
+\begin{theorem}[克拉默--拉奥不等式]
+在一定的正则条件下，$\theta$ 的任一无偏估计 $\hat\theta$ 满足
+$$\Var\hat\theta\ge\frac{1}{nI(\theta)},\qquad I(\theta)=\E\Big[\Big(\frac{\partial}{\partial\theta}\ln f(X;\theta)\Big)^2\Big],$$
+$I(\theta)$ 称为单个观测的\term{费希尔信息量}{Fisher information}。达到下界的无偏估计称为有效估计。
+\end{theorem}
+
+例如正态总体（$\sigma^2$ 已知）中，$\frac{\partial}{\partial\mu}\ln f=\frac{X-\mu}{\sigma^2}$，$I(\mu)=\frac{1}{\sigma^2}$，下界为 $\frac{\sigma^2}{n}=\Var\Xbar$，故 $\Xbar$ 是 $\mu$ 的有效估计。在正则条件下，最大似然估计具有渐近正态性：$\hat\theta_{\text{L}}\ \dot\sim\ \Norm\big(\theta,\frac{1}{nI(\theta)}\big)$，即大样本时渐近无偏且渐近达到下界。这是最大似然估计被广泛采用的主要理论依据。
+
+\begin{definition}[\term{相合性}{Consistency}]
+若 $\hat\theta_n\toP\theta$ 对一切 $\theta\in\Theta$ 成立，则称 $\hat\theta_n$ 为 $\theta$ 的相合估计（一致估计）。
+\end{definition}
+
+相合性是对估计量的最基本要求：样本量无限增大时，估计应当趋于真值。由大数定律，样本矩是总体矩的相合估计，从而矩估计一般是相合的；$S^2$ 与 $B_2$ 都是 $\sigma^2$ 的相合估计。一个便于验证的充分条件是：$\E\hat\theta_n\to\theta$ 且 $\Var\hat\theta_n\to0$，证明只需对均方误差使用切比雪夫型的马尔可夫不等式。
+
+\subsection{区间估计}
+
+点估计给出一个数，却不说明它有多可靠。区间估计给出一个随机区间，并保证它以指定的概率覆盖未知参数。
+
+\begin{definition}[\term{置信区间}{Confidence interval}]
+设 $\theta$ 为未知参数，$\hat\theta_L,\hat\theta_U$ 为两个统计量，$\hat\theta_L<\hat\theta_U$。若对给定的 $0<\alpha<1$ 及一切 $\theta\in\Theta$，
+$$P\big(\hat\theta_L<\theta<\hat\theta_U\big)\ge1-\alpha,$$
+则称随机区间 $(\hat\theta_L,\hat\theta_U)$ 为 $\theta$ 的置信水平为 $1-\alpha$ 的置信区间。
+\end{definition}
+
+\begin{remark}[置信水平的含义]
+概率陈述的对象是随机区间，而不是参数：$\theta$ 是一个固定的未知数，在抽样之前，区间端点随机。代入样本值得到具体区间（例如 $(500.4,507.1)$）之后，它或者包含 $\theta$，或者不包含，不再有概率可言。$95\%$ 的含义是：若反复抽样并按同一方法构造区间，长远来看约有 $95\%$ 的区间覆盖真值。若要对参数本身作概率陈述，须采用第十章的贝叶斯框架。
+\end{remark}
+
+构造置信区间的一般方法是\termzh{枢轴量法}：寻找样本与 $\theta$ 的函数 $G(X_1,\dots,X_n;\theta)$，使其分布已知且不依赖于任何未知参数；取常数 $a<b$ 使 $P(a<G<b)=1-\alpha$，再把不等式 $a<G<b$ 解成关于 $\theta$ 的形式。第八章的抽样分布定理正好提供了正态总体下的各种枢轴量，汇总于表 9.1。
+
+\begin{center}
+{\small\heiti 表 9.1\quad 单个正态总体参数的置信区间（置信水平 $1-\alpha$）}\par\vspace{4pt}
+\small
+\begin{tabularx}{\linewidth}{@{}l l l L@{}}
+\toprule
+\textbf{待估参数} & \textbf{条件} & \textbf{枢轴量及其分布} & \textbf{置信区间} \\
+\midrule
+$\mu$ & $\sigma^2$ 已知 & $\dfrac{\Xbar-\mu}{\sigma/\sqrt n}\sim\Norm(0,1)$ & $\Xbar\pm z_{\alpha/2}\dfrac{\sigma}{\sqrt n}$ \\[10pt]
+$\mu$ & $\sigma^2$ 未知 & $\dfrac{\Xbar-\mu}{S/\sqrt n}\sim t(n-1)$ & $\Xbar\pm t_{\alpha/2}(n-1)\dfrac{S}{\sqrt n}$ \\[10pt]
+$\sigma^2$ & $\mu$ 未知 & $\dfrac{(n-1)S^2}{\sigma^2}\sim\chi^2(n-1)$ & $\Big(\dfrac{(n-1)S^2}{\chi^2_{\alpha/2}(n-1)},\ \dfrac{(n-1)S^2}{\chi^2_{1-\alpha/2}(n-1)}\Big)$ \\[8pt]
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\begin{proofbox}[推导（以第二行为例）]
+由第八章，$T=\frac{\Xbar-\mu}{S/\sqrt n}\sim t(n-1)$，其分布不含未知参数。由 $t$ 分布的对称性，$P\big(|T|<t_{\alpha/2}(n-1)\big)=1-\alpha$。解不等式 $-t_{\alpha/2}<\frac{\Xbar-\mu}{S/\sqrt n}<t_{\alpha/2}$ 得 $\Xbar-t_{\alpha/2}\frac{S}{\sqrt n}<\mu<\Xbar+t_{\alpha/2}\frac{S}{\sqrt n}$。第三行同理：由 $P\big(\chi^2_{1-\alpha/2}<\frac{(n-1)S^2}{\sigma^2}<\chi^2_{\alpha/2}\big)=1-\alpha$ 解出 $\sigma^2$。\qedmark
+\end{proofbox}
+
+\begin{example}[灌装量的区间估计]
+某灌装机灌装量服从正态分布。随机抽取 $16$ 瓶，测得 $\xbar=503.75$ 毫升，$s=6.20$ 毫升。求均值 $\mu$ 与标准差 $\sigma$ 的置信水平为 $0.95$ 的置信区间。
+\end{example}
+
+\begin{solbox}
+$\sigma$ 未知，用 $t$ 枢轴量。$n-1=15$，$t_{0.025}(15)\approx2.1314$，半宽 $2.1314\times\frac{6.20}{4}\approx3.30$，故 $\mu$ 的置信区间为 $(500.45,\ 507.05)$。
+
+方差：$(n-1)s^2=15\times6.20^2=576.6$，$\chi^2_{0.025}(15)\approx27.488$，$\chi^2_{0.975}(15)\approx6.262$，故 $\sigma^2$ 的置信区间为 $\big(\frac{576.6}{27.488},\frac{576.6}{6.262}\big)\approx(20.98,\ 92.08)$，开方得 $\sigma$ 的置信区间约为 $(4.58,\ 9.60)$。$\chi^2$ 分布不对称，所以区间也不以点估计 $6.20$ 为中心。
+\end{solbox}
+
+\begin{remark}[区间宽度与样本量]
+$\sigma$ 已知时均值区间的宽度为 $2z_{\alpha/2}\frac{\sigma}{\sqrt n}$：置信水平越高，区间越宽；样本量越大，区间越窄，但只按 $\frac1{\sqrt n}$ 缩小。在样本量固定时，精度与可靠程度不可兼得。第七章确定民意调查样本量的例子，正是把要求的半宽 $0.03$ 反解为 $n$。
+\end{remark}
+
+\begin{example}[比例的大样本置信区间]
+对两点分布总体，由中心极限定理，$\hat p=\frac kn$ 近似服从 $\Norm\big(p,\frac{p(1-p)}n\big)$，以 $\hat p$ 代替方差中的 $p$，得近似置信区间
+$$\hat p\pm z_{\alpha/2}\sqrt{\frac{\hat p(1-\hat p)}{n}}.$$
+对 $48/50$ 好评，$\hat p=0.96$，$95\%$ 区间约为 $0.96\pm0.054$，上端超过 $1$；对 $10/10$ 好评，区间退化为单点 $\{1\}$。当 $\hat p$ 接近 $0$ 或 $1$、样本又不大时，这种基于正态近似的区间并不可靠。改进的方法有威尔逊区间，以及第十章的贝叶斯可信区间。
+\end{example}

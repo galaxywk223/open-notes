@@ -1,0 +1,47 @@
+%======================================================================
+% 图 1：全书体系（B 版式）
+%======================================================================
+\begin{overview}{线性代数知识体系概览}
+\begin{tikzpicture}
+% 主干
+\node[ovspine] (vs)  at (8.2,  0.0) {\ovspine{向量与线性变换}{矩阵即线性变换}{第一、二章}};
+\node[ovspine] (eq)  at (8.2, -2.9) {\ovspine{行列式与方程组}{体积缩放、可逆性与解的结构}{第三、四章}};
+\node[ovspine] (ort) at (8.2, -7.8) {\ovspine{点积、正交与投影}{长度、角度与最佳逼近}{第五章}};
+\node[ovspine] (eig) at (8.2,-10.7) {\ovspine{特征值与奇异值}{选取适合变换的基}{第六、七章}};
+\node[ovspine] (abs) at (8.2,-15.5) {\ovspine{抽象向量空间}{由 $\mathbb{R}^n$ 推广到一般空间}{第八章}};
+\draw[ovarrow] (vs)  -- (eq)  node[ovnote,midway,right=2pt] {体积与可逆性};
+\draw[ovarrow] (eq)  -- (ort) node[ovnote,midway,right=2pt] {引入长度与角度};
+\draw[ovarrow] (ort) -- (eig) node[ovnote,midway,right=2pt] {换用适合的基};
+\draw[ovarrow] (eig) -- (abs) node[ovnote,midway,right=2pt] {公理化推广};
+% 第一、二章
+\node[ovbranch] (span) at (2.45, 0.0)  {\ovbranch{向量、张成空间与基}{第一章}{线性组合与张成空间；线性相关与线性无关；基与维数}};
+\node[ovbranch] (lt)   at (13.95,0.0)  {\ovbranch{线性变换与矩阵}{第二章}{列向量即基向量的像；矩阵乘法即变换复合；转置与分块}};
+\draw[ovlink] (vs) -- (span); \draw[ovlink] (vs) -- (lt);
+% 第三、四章
+\node[ovbranch] (det)  at (2.45,-2.9)  {\ovbranch{行列式与逆矩阵}{3.1--3.2 节}{有向面积与体积缩放因子；$\det(AB)=\det A\det B$；逆变换与 $A\boldsymbol{x}=\boldsymbol{b}$}};
+\node[ovbranch] (rank) at (2.45,-5.3)  {\ovbranch{秩与克拉默法则}{3.3--3.4 节}{列空间与零空间；非方阵变换；克拉默法则的几何推导}};
+\node[ovbranch] (gs)   at (13.95,-2.9) {\ovbranch{消元与 $LU$ 分解}{4.1--4.2 节}{初等行变换与行最简形；通解结构；$PA=LU$}};
+\node[ovbranch] (four) at (13.95,-5.3) {\ovbranch{四个基本子空间}{4.3 节}{列空间、零空间、行空间与左零空间；秩-零化度定理}};
+\draw[ovlink] (eq.west) -- (det.east);
+\draw[ovlink] ($(det.east)!0.5!(eq.west)$) |- (rank.east);
+\draw[ovlink] (eq.east) -- (gs.west);
+\draw[ovlink] ($(eq.east)!0.5!(gs.west)$) |- (four.west);
+% 第五章
+\node[ovbranch] (dot)  at (2.45,-7.8)  {\ovbranch{点积、对偶与叉积}{5.1--5.2 节}{点积的投影意义；线性泛函与对偶向量；叉积的对偶推导}};
+\node[ovbranch] (ls)   at (13.95,-7.8) {\ovbranch{正交化与最小二乘}{5.3--5.4 节}{正交矩阵；Gram--Schmidt 与 $QR$ 分解；投影矩阵与正规方程}};
+\draw[ovlink] (ort) -- (dot); \draw[ovlink] (ort) -- (ls);
+% 第六、七章
+\node[ovbranch] (sim)  at (2.45,-10.7)  {\ovbranch{基变换与相似矩阵}{6.1 节}{坐标变换；同一变换在不同基下的矩阵 $P^{-1}AP$}};
+\node[ovbranch] (ev)   at (2.45,-12.8)  {\ovbranch{特征值与对角化}{6.2--6.4 节}{特征方程；迹-行列式公式；特征基与对角化}};
+\node[ovbranch] (spec) at (13.95,-10.7) {\ovbranch{谱定理与二次型}{7.1--7.2 节}{实对称矩阵 $A=Q\Lambda Q^{\mathsf T}$；正定矩阵的判定}};
+\node[ovbranch] (svd)  at (13.95,-12.8) {\ovbranch{奇异值分解}{7.3--7.4 节}{$A=U\Sigma V^{\mathsf T}$；低秩近似、PCA 与广义逆}};
+\draw[ovlink] (eig.west) -- (sim.east);
+\draw[ovlink] ($(sim.east)!0.5!(eig.west)$) |- (ev.east);
+\draw[ovlink] (eig.east) -- (spec.west);
+\draw[ovlink] ($(eig.east)!0.5!(spec.west)$) |- (svd.west);
+% 第八章
+\node[ovbranch] (fs)   at (2.45,-15.5)  {\ovbranch{函数空间与微分算子}{8.1 节}{多项式与函数作为向量；求导是线性算子}};
+\node[ovbranch] (ax)   at (13.95,-15.5) {\ovbranch{公理化定义与同构}{8.2--8.3 节}{向量空间的八条公理；有限维空间同构于 $\mathbb{R}^n$}};
+\draw[ovlink] (abs) -- (fs); \draw[ovlink] (abs) -- (ax);
+\end{tikzpicture}
+\end{overview}

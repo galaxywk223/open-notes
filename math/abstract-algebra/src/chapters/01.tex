@@ -1,0 +1,101 @@
+
+%======================================================================
+\section{映射、二元运算与等价关系}
+%======================================================================
+
+\subsection{映射与二元运算}
+
+\begin{definition}[\term{映射}{Mapping}与\term{双射}{Bijection}]
+设 $X, Y$ 为非空集合。若按某一法则 $f$ 对每个 $x \in X$ 都唯一确定一个元素 $y = f(x) \in Y$，则称 $f: X \to Y$ 为由 $X$ 到 $Y$ 的\term{映射}{Mapping}。称 $X$ 为 $f$ 的\term{定义域}{Domain}，称集合 $\Imop f = \{ f(x) \mid x \in X \}$ 为 $f$ 的\term{像}{Image}（或值域）。
+\begin{items}
+  \item \term{单射}{Injection / one-to-one}：对任意 $x_1, x_2 \in X$，若 $f(x_1) = f(x_2)$，则 $x_1 = x_2$。
+  \item \term{满射}{Surjection / onto}：对任意 $y \in Y$，存在 $x \in X$ 使得 $f(x) = y$，即 $\Imop f = Y$。
+  \item \term{双射}{Bijection}：既是单射又是满射的映射（亦称一一对应）。
+\end{items}
+设映射 $f: X \to Y$ 与 $g: Y \to Z$，定义它们的\term{合成}{Composition} $gf: X \to Z$ 为 $(gf)(x) = g(f(x))$（即先施以右侧映射 $f$，再施以左侧映射 $g$）。映射的合成满足结合律。
+\end{definition}
+
+\begin{remark}
+映射合成统一采用自右向左作用，后续置换群中的置换乘积亦沿用此约定；部分文献采用自左向右的右作用约定，所得乘积顺序相反。
+\end{remark}
+
+\begin{definition}[\term{二元运算}{Binary operation}与常见运算律]
+设 $A$ 为非空集合。映射 $\circ: A \times A \to A$ 称为 $A$ 上的一个\term{二元运算}{Binary operation}，并将 $(a, b)$ 的像记为 $a \circ b$。常用运算律如下：
+\begin{items}
+  \item \term{封闭性}{Closure}：对任意 $a, b \in A$，均有 $a \circ b \in A$（二元运算的固有前提）。
+  \item \term{结合律}{Associative law}：对任意 $a, b, c \in A$，均有 $(a \circ b) \circ c = a \circ (b \circ c)$。
+  \item \term{交换律}{Commutative law}：对任意 $a, b \in A$，均有 $a \circ b = b \circ a$。
+  \item \term{单位元}{Identity}：存在 $e \in A$，使得对任意 $a \in A$，均有 $a \circ e = e \circ a = a$。
+  \item \term{逆元}{Inverse}：设 $e$ 为单位元。对 $a \in A$，若存在 $b \in A$ 使得 $a \circ b = b \circ a = e$，则称 $b$ 为 $a$ 的逆元，记作 $a^{-1}$。
+  \item \term{分配律}{Distributive law}：设 $A$ 上定义了加法 $+$ 与乘法 $\cdot$ 两种二元运算。若对任意 $a, b, c \in A$，有 $a(b+c) = ab + ac$，则称乘法对加法满足\termzh{左分配律}；若有 $(b+c)a = ba + ca$，则称满足\termzh{右分配律}。
+\end{items}
+\end{definition}
+
+\subsection{等价关系与模 $n$ 同余}
+
+\begin{definition}[\term{等价关系}{Equivalence relation}与\term{划分}{Partition}]
+设 $A$ 为非空集合，$R$ 是 $A$ 上的一个\term{二元关系}{Relation}（即 $R \subseteq A \times A$，$(a,b) \in R$ 记作 $aRb$ 或 $a \sim b$）。若对任意 $a, b, c \in A$，满足：
+\begin{items}
+  \item \term{自反性}{Reflexive}：$aRa$；
+  \item \term{对称性}{Symmetric}：若 $aRb$，则 $bRa$；
+  \item \term{传递性}{Transitive}：若 $aRb$ 且 $bRc$，则 $aRc$，
+\end{items}
+则称 $R$ 为集合 $A$ 上的\termzh{等价关系}。对每个 $a \in A$，称集合 $[a] = \{ x \in A \mid xRa \}$ 为元素 $a$ 所在的\term{等价类}{Equivalence class}。全体等价类构成 $A$ 的一组两两不相交的非空子集族，其并等于 $A$，称为 $A$ 的一个\term{划分}{Partition}。
+\end{definition}
+
+\begin{remark}
+表述等价关系定义时，应明确前提「$A$ 为非空集合」以及全称量词「对任意 $a, b, c \in A$」；对称性应写作蕴涵式「若 $aRb$，则 $bRa$」，不可误记为等式 $aRb = bRa$。判定某二元关系不是等价关系时，只需指明失效的性质并给出具体反例。
+\end{remark}
+
+\begin{example}[等价关系的正例与反例]
+判定实数集 $\mathbb{R}$ 上的下列二元关系是否为等价关系：
+\begin{items}
+  \item 定义 $a \sim b \iff a - b \in \mathbb{Z}$。因对任意 $a, b, c \in \mathbb{R}$，有 $a - a = 0 \in \mathbb{Z}$（自反性）；若 $a - b \in \mathbb{Z}$，则 $b - a = -(a - b) \in \mathbb{Z}$（对称性）；若 $a - b \in \mathbb{Z}$ 且 $b - c \in \mathbb{Z}$，则 $a - c = (a - b) + (b - c) \in \mathbb{Z}$（传递性）。故 $\sim$ 为 $\mathbb{R}$ 上的等价关系。
+  \item 定义 $aRb \iff a \le b$。因 $1 \le 2$ 但 $2 \nleqslant 1$，不满足对称性，故不是等价关系。
+  \item 定义 $aRb \iff ab \ge 0$。因 $1 \cdot 0 = 0 \ge 0$ 且 $0 \cdot (-1) = 0 \ge 0$，但 $1 \cdot (-1) = -1 < 0$，不满足传递性，故不是等价关系。
+\end{items}
+\end{example}
+
+\begin{definition}[\term{模 $n$ 同余}{Congruence modulo $n$}与\term{剩余类}{Residue class}]
+设 $n$ 为正整数。对任意整数 $a, b \in \mathbb{Z}$，若 $n \mid (a - b)$（即存在整数 $k \in \mathbb{Z}$ 使得 $a - b = nk$），则称 $a$ 与 $b$ \termzh{模 $n$ 同余}，记作
+$$a \equiv b \pmod n.$$
+模 $n$ 同余关系下的等价类称为\termzh{同余类}（或\termzh{剩余类}）。全体剩余类的集合记为
+$$\mathbb{Z}_n = \{ [0], [1], \dots, [n-1] \},\qquad [r] = \{ r + kn \mid k \in \mathbb{Z} \}.$$
+例如 $\mathbb{Z}_4 = \{ [0], [1], [2], [3] \}$。
+\end{definition}
+
+\begin{theorem}[模 $n$ 同余的基本性质]
+设 $n$ 为正整数，则：
+\begin{items}
+  \item 模 $n$ 同余关系是整数集 $\mathbb{Z}$ 上的等价关系；
+  \item 同余关系与整数加法、乘法相容：若 $a \equiv b \pmod n$ 且 $c \equiv d \pmod n$，则
+        $$a + c \equiv b + d \pmod n,\qquad ac \equiv bd \pmod n.$$
+\end{items}
+\end{theorem}
+
+\begin{proofbox}
+\begin{psteps}
+  \item 证模 $n$ 同余是 $\mathbb{Z}$ 上的等价关系。任取 $a, b, c \in \mathbb{Z}$：
+        \begin{subitems}
+          \item 自反性：$a - a = 0 = n \cdot 0$，故 $n \mid (a - a)$，即 $a \equiv a \pmod n$；
+          \item 对称性：若 $a \equiv b \pmod n$，则存在 $k \in \mathbb{Z}$ 使 $a - b = nk$，从而 $b - a = n(-k)$，由 $-k \in \mathbb{Z}$ 得 $b \equiv a \pmod n$；
+          \item 传递性：若 $a \equiv b \pmod n$ 且 $b \equiv c \pmod n$，则存在 $k, l \in \mathbb{Z}$ 使 $a - b = nk$、$b - c = nl$，两式相加得 $a - c = n(k + l)$，由 $k + l \in \mathbb{Z}$ 得 $a \equiv c \pmod n$。
+        \end{subitems}
+        因此模 $n$ 同余是 $\mathbb{Z}$ 上的等价关系。
+  \item 证加、乘法相容性。由条件存在 $k, l \in \mathbb{Z}$ 使得 $a - b = nk$，$c - d = nl$：
+        \begin{subitems}
+          \item 加法：$(a + c) - (b + d) = (a - b) + (c - d) = n(k + l)$，故 $a + c \equiv b + d \pmod n$；
+          \item 乘法：插入中间项 $bc$，得
+                $$ac - bd = ac - bc + bc - bd = (a - b)c + b(c - d) = nkc + bnl = n(kc + bl).$$
+                因 $kc + bl \in \mathbb{Z}$，故 $ac \equiv bd \pmod n$。\qedmark
+        \end{subitems}
+\end{psteps}
+\end{proofbox}
+
+\begin{remark}[同余式的消去律]
+由定义可知，$ca \equiv cb \pmod n$ 等价于 $n \mid c(a - b)$。
+\begin{items}
+  \item 一般情形下，同余式两边不能直接消去公因子 $c$。例如 $2 \cdot 3 \equiv 2 \cdot 0 \pmod 6$ 成立（因 $6 \mid 2(3 - 0)$），但 $3 \not\equiv 0 \pmod 6$。原因在于 $\gcd(2, 6) = 2 > 1$，模数 $6 = 2 \cdot 3$ 的因子 $2$ 与 $3$ 分别整除 $c = 2$ 与 $a - b = 3$，从而不能推出 $6 \mid (3 - 0)$。
+  \item 当且仅当 $\gcd(c, n) = 1$（即 $c$ 与 $n$ 互素）时，由整除性质，条件 $n \mid c(a - b)$ 与 $\gcd(c, n) = 1$ 必推出 $n \mid (a - b)$，从而可安全消去 $c$ 得到 $a \equiv b \pmod n$。例如，由 $5a \equiv 5 \cdot 1 \pmod 6$ 及 $\gcd(5, 6) = 1$，可直接推出 $a \equiv 1 \pmod 6$。反之，若 $d = \gcd(c, n) > 1$，取 $a = n/d$，$b = 0$，则 $n \mid c(a - b)$ 但 $n \nmid (a - b)$，消去失败。
+\end{items}
+\end{remark}

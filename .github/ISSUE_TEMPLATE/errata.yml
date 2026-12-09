@@ -1,0 +1,47 @@
+name: 勘误报告 / Errata Report
+description: 报告讲义中的公式笔误、证明漏洞、术语错误或排版问题
+title: "[勘误] "
+labels: ["errata"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        感谢你仔细阅读并反馈问题！请尽量填写课程与具体位置，方便快速定位并修正。
+
+  - type: dropdown
+    id: course
+    attributes:
+      label: 所属课程
+      options:
+        - 线性代数（math/linear-algebra）
+        - 概率论与数理统计（math/probability）
+        - 近世代数（math/abstract-algebra）
+        - 实变函数（math/real-analysis）
+        - 共用模板 / 构建脚本（tex / build）
+    validations:
+      required: true
+
+  - type: input
+    id: location
+    attributes:
+      label: 具体位置
+      description: 请注明页码、章节、定理/定义/例题编号，或源码文件路径与行号
+      placeholder: 例如：第 3 章 定理 3.4 / PDF 第 18 页 / src/chapters/03.tex L120
+    validations:
+      required: true
+
+  - type: textarea
+    id: original
+    attributes:
+      label: 原文内容或问题描述
+      description: 请摘录有误的文字/公式，或直接粘贴截图
+    validations:
+      required: true
+
+  - type: textarea
+    id: suggestion
+    attributes:
+      label: 修改建议（可选）
+      description: 如有明确的修正写法、推导补充或参考依据，请填写于此
+    validations:
+      required: false

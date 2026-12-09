@@ -1,0 +1,85 @@
+
+%======================================================================
+\section{抽象向量空间与线性算子}
+%======================================================================
+
+行列式、秩、特征值等概念均与坐标基的选取无关，表明向量空间的本质在于其上的加法与标量乘法结构，而非具体的箭头或数组表示形式。本节将有限维欧氏空间的线性理论抽象推广至一般向量空间与函数空间。
+
+\subsection{函数空间与微分线性算子}
+
+设区间 $I \subseteq \mathbb{R}$ 上定义全体实值函数。对任意函数 $f, g$ 与标量 $c \in \mathbb{R}$，定义逐点加法与逐点数乘：
+$$(f + g)(x) = f(x) + g(x),\qquad (cf)(x) = c\,f(x).$$
+在函数空间中，将函数映至函数的线性映射常称为\term{线性算子}{Linear operator}。例如，微分算子 $D = \dfrac{\dd}{\dd x}$ 满足可加性与齐次性：
+$$\frac{\dd}{\dd x}(f + g) = \frac{\dd f}{\dd x} + \frac{\dd g}{\dd x},\qquad \frac{\dd}{\dd x}(cf) = c\frac{\dd f}{\dd x},$$
+因而是可微函数空间上的线性算子。
+
+\begin{example}[多项式空间中微分算子的矩阵表示]
+考察全体实系数多项式构成的向量空间 $\mathcal{P}$，取幂函数族作为自然基：
+$$b_0(x) = 1,\quad b_1(x) = x,\quad b_2(x) = x^2,\quad b_3(x) = x^3,\quad \dots$$
+任一多项式具有含有限个非零分量的坐标表示，例如 $p(x) = x^3 + 5x^2 + 4x + 5$ 对应 $[p] = (5, 4, 5, 1, 0, \dots)^T$。计算各基函数的导数作为列向量：$D(1) = 0$，$D(x) = 1$，$D(x^2) = 2x$，$D(x^3) = 3x^2, \dots$，得微分算子的矩阵表示（上副对角线依次为正整数 $1, 2, 3, \dots$，其余全零）：
+$$[D] = \begin{bmatrix}
+  0 & 1 & 0 & 0 & \cdots \\
+  0 & 0 & 2 & 0 & \cdots \\
+  0 & 0 & 0 & 3 & \cdots \\
+  0 & 0 & 0 & 0 & \cdots \\
+  \vdots & \vdots & \vdots & \vdots & \ddots
+\end{bmatrix}.$$
+计算矩阵-向量乘积：
+$$[D][p] = \begin{bmatrix}
+  0 & 1 & 0 & 0 & \cdots \\
+  0 & 0 & 2 & 0 & \cdots \\
+  0 & 0 & 0 & 3 & \cdots \\
+  0 & 0 & 0 & 0 & \cdots \\
+  \vdots & \vdots & \vdots & \vdots & \ddots
+\end{bmatrix}
+\begin{bmatrix} 5 \\ 4 \\ 5 \\ 1 \\ 0 \\ \vdots \end{bmatrix}
+= \begin{bmatrix} 1 \cdot 4 \\ 2 \cdot 5 \\ 3 \cdot 1 \\ 0 \\ 0 \\ \vdots \end{bmatrix}
+= \begin{bmatrix} 4 \\ 10 \\ 3 \\ 0 \\ 0 \\ \vdots \end{bmatrix},$$
+恰对应导函数 $p'(x) = 3x^2 + 10x + 4$。由此可见，微分运算与矩阵乘法属同一线性结构的具体实现。
+\end{example}
+
+\subsection{向量空间的公理化定义}
+
+\begin{definition}[\term{向量空间}{Vector space}的八条公理]
+设 $V$ 为非空集合，配备封闭的向量加法 $+: V \times V \to V$ 与数域 $F$（通常取 $\mathbb{R}$ 或 $\mathbb{C}$）上的标量乘法 $\cdot: F \times V \to V$。若对任意 $\vb{u}, \vb{v}, \vb{w} \in V$ 及标量 $a, b \in F$，满足下列八条公理，则称 $V$ 为域 $F$ 上的\termzh{向量空间}：
+\begin{items}
+  \item \textbf{加法结合律}：$\vb{u} + (\vb{v} + \vb{w}) = (\vb{u} + \vb{v}) + \vb{w}$；
+  \item \textbf{加法交换律}：$\vb{u} + \vb{v} = \vb{v} + \vb{u}$；
+  \item \textbf{加法零元}：存在 $\vb{0} \in V$，使对任意 $\vb{v} \in V$ 有 $\vb{0} + \vb{v} = \vb{v}$；
+  \item \textbf{加法逆元}：对每个 $\vb{v} \in V$，存在 $-\vb{v} \in V$ 使 $\vb{v} + (-\vb{v}) = \vb{0}$；
+  \item \textbf{数乘结合律}：$a(b\vb{v}) = (ab)\vb{v}$；
+  \item \textbf{数乘单位元}：$1\vb{v} = \vb{v}$；
+  \item \textbf{数乘对向量加法分配律}：$a(\vb{u} + \vb{v}) = a\vb{u} + a\vb{v}$；
+  \item \textbf{数乘对标量加法分配律}：$(a + b)\vb{v} = a\vb{v} + b\vb{v}$。
+\end{items}
+\end{definition}
+
+\begin{remark}[公理化体系的作用]
+上述八条公理构成抽象理论与具体实例之间的通用接口：凡基于公理证明的线性代数结论（线性无关、基、维数、秩-零化度定理、特征分解等），无需针对特定对象重复证明，只需验证所研究集合及其运算满足八条公理，即可直接适用同一理论体系。这也是现代线性代数以可加性与齐次性（而非欧氏网格性质）定义线性变换的根本原因。
+\end{remark}
+
+\subsection{有限维同构与函数空间概念对应}
+
+\begin{theorem}[有限维向量空间的同构定理]
+设 $V$ 为 $n$ 维实向量空间。任选一组基 $\mathcal{B} = \{\vb{b}_1, \dots, \vb{b}_n\}$，坐标映射 $\Phi: V \to \mathbb{R}^n$（将 $\sum_{i=1}^n c_i \vb{b}_i$ 映至 $(c_1, \dots, c_n)^T$）是保持加法与数乘的双射（\term{线性同构}{Linear isomorphism}），即
+$$V \cong \mathbb{R}^n.$$
+\end{theorem}
+
+由此可知，一切 $n$ 维实向量空间在代数结构上均与 $\mathbb{R}^n$ 同构；而在无穷维函数空间中，欧氏空间的各核心概念仍具有一一对应的推广：
+
+\begin{center}
+{\small\heiti 表 8.1\quad 有限维欧氏空间 $\mathbb{R}^n$ 与函数空间的线性代数概念对照}\par\vspace{5pt}
+\small
+\begin{tabularx}{\linewidth}{@{}l L L@{}}
+\toprule
+\textbf{核心概念} & \textbf{有限维 $\mathbb{R}^n$（数组 / 几何向量）} & \textbf{函数空间（如 $L^2([a,b])$）} \\
+\midrule
+向量 & 列向量 $\vb{v} = (v_1, \dots, v_n)^T$ & 函数 $f(x)$ \\
+点积 / 内积 & $\vb{v} \cdot \vb{w} = \sum_{i=1}^n v_i w_i$ & $\langle f, g \rangle = \int_a^b f(x) g(x) \dd x$ \\
+正交性 & $\vb{v} \cdot \vb{w} = 0$ & $\int_a^b f(x) g(x) \dd x = 0$（如 $\sin nx$ 与 $\cos mx$） \\
+标准正交基展开 & 坐标分解 $\vb{v} = \sum (\vb{q}_i \cdot \vb{v})\vb{q}_i$ & 傅里叶级数展开（三角函数正交基） \\
+线性变换 & 矩阵乘法 $A\vb{v}$ & 线性算子（微分 $\frac{\dd}{\dd x}$、积分、卷积） \\
+特征向量 / 特征值 & $A\vb{v} = \lambda \vb{v}$ & \termzh{特征函数}：如 $\frac{\dd}{\dd x} e^{\lambda x} = \lambda e^{\lambda x}$ \\
+\bottomrule
+\end{tabularx}
+\end{center}

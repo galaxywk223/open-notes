@@ -1,0 +1,63 @@
+
+%======================================================================
+%======================================================================
+\newpage
+\appendixchaptrue
+\phantomsection
+\section*{附录\quad 核心概念与求解思路汇总}
+\addcontentsline{toc}{section}{\protect\numberline{附录}核心概念与求解思路汇总}
+\markboth{附录\quad 核心概念与求解思路汇总}{附录\quad 核心概念与求解思路汇总}
+%======================================================================
+
+{\centering\small\heiti 表 1\quad 线性代数核心概念中英对照与几何意义汇总\par}\vspace{5pt}
+{\small\linespread{1.12}\selectfont
+\begin{xltabular}{\linewidth}{@{}l l L L@{}}
+\toprule
+\textbf{中文术语} & \textbf{英文术语} & \textbf{代数定义要点} & \textbf{核心几何意义} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{中文术语} & \textbf{英文术语} & \textbf{代数定义要点} & \textbf{核心几何意义} \\
+\midrule
+\endhead
+\textbf{张成空间} & Span & 向量组全部线性组合之集合 & 仅由加法与数乘生成的过原点子空间（线/面/空间） \\
+\textbf{线性无关} & Linearly independent & $\sum c_i \vb{v}_i = \vb{0} \Rightarrow$ 全 $c_i = 0$ & 无冗余向量，每个向量使张成维数严格增加 \\
+\textbf{基} & Basis & 线性无关且张成全空间 & 唯一确定空间坐标系的极小生成向量组 \\
+\textbf{线性变换} & Linear transformation & 满足可加性与齐次性 & 原点不动，网格线保持平行且等距 \\
+\textbf{矩阵} & Matrix & $m \times n$ 实数阵列 & $\mathbb{R}^n \to \mathbb{R}^m$ 变换，各列即标准基的像 \\
+\textbf{矩阵乘法} & Matrix multiplication & $(BA)\vb{v} = B(A\vb{v})$ & 变换复合，自右向左先施 $A$ 再施 $B$ \\
+\textbf{行列式} & Determinant & 二阶 $ad-bc$；高阶展开 & 单位超立方体的有向体积缩放因子；$0$ 表降维退化 \\
+\textbf{秩} & Rank & $\dim \Colop(A) = $ 主元个数 & 变换像空间的维数 \\
+\textbf{零空间 / 核} & Null space / Kernel & $\{\vb{x} \mid A\vb{x} = \vb{0}\}$ & 经变换映射至零向量的原像子空间 \\
+\textbf{对偶性} & Duality & 线性泛函 $L(\vb{x}) = \vb{u}^T\vb{x}$ & $\mathbb{R}^n \to \mathbb{R}$ 线性泛函唯一对应对偶向量 $\vb{u}$ \\
+\textbf{正交矩阵} & Orthogonal matrix & 方阵满足 $Q^T Q = Q Q^T = I$ & 保距保角的刚体旋转或镜面反射，逆即转置 \\
+\textbf{相似矩阵} & Similar matrices & $B = P^{-1} A P$ & 同一线性变换在不同基下的矩阵表示 \\
+\textbf{特征向量/值} & Eigenvector / value & $A\vb{v} = \lambda \vb{v}\ (\vb{v} \neq \vb{0})$ & 变换后仍留在原张成直线上的不变方向及缩放因子 \\
+\textbf{谱定理} & Spectral theorem & 实对称阵 $A = Q\Lambda Q^T$ & 沿两两正交的特征主轴纯标量伸缩 \\
+\textbf{奇异值分解} & SVD & 任意阵 $A = U\Sigma V^T$ & 单位球经「正交旋转 $V^T \to$ 轴向拉伸 $\Sigma \to$ 正交旋转 $U$」化为椭球 \\
+\bottomrule
+\end{xltabular}}
+
+\newpage
+
+\begin{center}
+{\small\heiti 表 2\quad 常用矩阵分解、计算与论证思路汇总}\par\vspace{5pt}
+\small
+\begin{tabularx}{\linewidth}{@{}l L l@{}}
+\toprule
+\textbf{问题类型} & \textbf{标准求解或论证步骤} & \textbf{参考位置} \\
+\midrule
+构造变换与复合矩阵 & 将标准基的像按列排列；算 $BA$ 即依次求 $B\vb{a}_1, \dots, B\vb{a}_p$ 并拼为各列 & 定理 2.1 / 例 2.2 \\
+判定方阵可逆性与方程解 & 计算 $\det(A)$：非零则有唯一解 $\vb{x} = A^{-1}\vb{b}$；为零则视 $\vb{b} \in \Colop(A)$ 判无穷解或无解 & 定理 3.1 \\
+求秩、四子空间基与通解 & 化 $[A\mid \vb{b}]$ 为 RREF $[R\mid \vb{d}]$：主元数即秩；取\textbf{原阵 $A$} 主元列为列空间基；自由变量轮流取 $1$ 得零空间基；自由变量取 $0$ 得特解 $\vb{x}_p$ & 算法 4.1 / 例 4.1 \\
+重复求解多组 $A\vb{x}=\vb{b}_k$ & 消元乘子填入 $L$ 得 $PA = LU$，再依次前代 $L\vb{c} = P\vb{b}$ 与回代 $U\vb{x} = \vb{c}$ & 定理 4.1 \\
+构造标准正交基与 $QR$ 分解 & Gram--Schmidt 逐列减去已有正交基投影并单位化，系数入上三角阵 $R$ & 算法 5.1 \\
+无解超定方程最小二乘拟合 & 由 $\vb{e} = \vb{b} - A\hat{\vb{x}} \perp \Colop(A)$ 列正规方程 $A^T A\hat{\vb{x}} = A^T\vb{b}$（或用 $QR$ 解 $R\hat{\vb{x}} = Q^T\vb{b}$） & 定理 5.3 / 例 5.1 \\
+计算二阶矩阵特征值 & 计算均值 $m = \frac{1}{2}\Trop(A)$ 与积 $p = \det(A)$，直接代入 $\lambda = m \pm \sqrt{m^2 - p}$ & 命题 6.1 / 例 6.3 \\
+计算一般特征值与对角化 & 解 $\det(A-\lambda I)=0$ 得特征值，逐一求 $\Nullop(A-\lambda I)$ 基；由 $n$ 个线性无关特征向量构成 $P$ 得 $A = P\Lambda P^{-1}$ & 定理 6.2 / 定理 6.3 \\
+判别实对称阵正定性 & 检验全部特征值 $>0$、各阶顺序主子式 $>0$ 或能否分解为列满秩 $B^T B$ & 定理 7.2 \\
+计算任意矩阵的 SVD & 对对称阵 $A^T A$ 正交对角化得右奇异基 $V$ 与 $\sigma_i = \sqrt{\lambda_i}$；算 $\vb{u}_i = \frac{1}{\sigma_i}A\vb{v}_i$ 并扩充为 $\mathbb{R}^m$ 正交基得 $U$ & 算法 7.1 / 例 7.1 \\
+证明抽象集合构成向量空间 & 核验加法与数乘封闭性及八条公理；证明算子线性核验可加性与齐次性 & 定义 8.1 / 例 8.1 \\
+\bottomrule
+\end{tabularx}
+\end{center}

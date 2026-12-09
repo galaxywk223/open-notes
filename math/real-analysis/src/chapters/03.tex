@@ -1,0 +1,115 @@
+
+%======================================================================
+\newpage
+\section{测度论}
+%======================================================================
+
+\subsection{Lebesgue 外测度与可测集}
+
+\begin{definition}[\termzh{Lebesgue 外测度}]
+设 $E \subseteq \mathbb{R}^n$。用可数个开矩体（一维情形为开区间）$I_k$ 覆盖 $E$（$E \subseteq \bigcup_{k=1}^{\infty} I_k$），记 $|I_k|$ 为 $I_k$ 的体积（长度），定义 $E$ 的\termzh{外测度}为
+$$m^*(E) = \inf\left\{ \sum_{k=1}^{\infty} |I_k| \;\middle|\; E \subseteq \bigcup_{k=1}^{\infty} I_k,\ I_k \text{ 为开矩体} \right\}.$$
+\end{definition}
+
+\begin{property}[外测度的基本性质]
+\begin{items}
+  \item \textbf{非负性与规范性}：$m^*(E) \ge 0$，$m^*(\varnothing) = 0$；
+  \item \textbf{单调性}：若 $A \subseteq B$，则 $m^*(A) \le m^*(B)$；
+  \item \textbf{次可数可加性}：对任意集合列 $\{E_k\}_{k=1}^{\infty}$，恒有 $m^*\Bigl(\bigcup_{k=1}^{\infty} E_k\Bigr) \le \sum_{k=1}^{\infty} m^*(E_k)$；
+  \item \textbf{可数集零测性}：单点集的外测度为 $0$，由此及次可数可加性，任意可数集（如 $\mathbb{Q}$）的外测度均为 $0$。
+\end{items}
+\end{property}
+
+\begin{definition}[\termzh{Carath\'{e}odory 可测集}]
+设 $E \subseteq \mathbb{R}^n$。若对任意集合 $T \subseteq \mathbb{R}^n$（称为测试集），均满足
+$$m^*(T) = m^*(T \cap E) + m^*(T \cap E^c),$$
+则称 $E$ 为\termzh{Lebesgue 可测集}，简称\termzh{可测集}，并将其外测度 $m^*(E)$ 称为 $E$ 的\termzh{Lebesgue 测度}，记作 $m(E)$（亦简记作 $mE$）。
+\end{definition}
+
+\begin{remark}
+由外测度的次可加性，不等式 $m^*(T) \le m^*(T \cap E) + m^*(T \cap E^c)$ 恒成立；故验证 $E$ 可测时只需证明反向不等式 $m^*(T) \ge m^*(T \cap E) + m^*(T \cap E^c)$（且只需对 $m^*(T) < +\infty$ 的测试集验证）。
+\end{remark}
+
+\begin{theorem}[零测集均可测]
+外测度为零的集合（即 $m^*(E) = 0$ 的\termzh{零测集}）必为可测集。
+\end{theorem}
+
+\begin{proofbox}
+设 $m^*(E) = 0$，任取测试集 $T \subseteq \mathbb{R}^n$。因 $T \cap E \subseteq E$ 且 $T \cap E^c \subseteq T$，由外测度单调性得
+$$m^*(T \cap E) \le m^*(E) = 0 \implies m^*(T \cap E) = 0,\qquad m^*(T \cap E^c) \le m^*(T).$$
+两式相加得 $m^*(T \cap E) + m^*(T \cap E^c) \le m^*(T)$。再结合次可加性 $m^*(T) \le m^*(T \cap E) + m^*(T \cap E^c)$，即得 $m^*(T) = m^*(T \cap E) + m^*(T \cap E^c)$，故 $E$ 可测。\qedmark
+\end{proofbox}
+
+\begin{proposition}[零测集的并集不变性刻画]
+设 $A \subseteq \mathbb{R}^n$，则 $m^*(A) = 0$ 的充分必要条件是：对任意 $B \subseteq \mathbb{R}^n$，均有 $m^*(A \cup B) = m^*(B)$。
+\end{proposition}
+
+\begin{proofbox}
+\begin{psteps}
+  \item 充分性（$\Leftarrow$）：在条件 $m^*(A \cup B) = m^*(B)$ 中取 $B = \varnothing$，立得 $m^*(A) = m^*(A \cup \varnothing) = m^*(\varnothing) = 0$。
+  \item 必要性（$\Rightarrow$）：设 $m^*(A) = 0$。对任意 $B \subseteq \mathbb{R}^n$，一方面由单调性有 $m^*(B) \le m^*(A \cup B)$；另一方面由次可加性有 $m^*(A \cup B) \le m^*(A) + m^*(B) = 0 + m^*(B) = m^*(B)$。故 $m^*(A \cup B) = m^*(B)$。\qedmark
+\end{psteps}
+\end{proofbox}
+
+\subsection{可测集类、测度的连续性与正则性}
+
+\begin{theorem}[可测集类与测度的基本性质]
+记 $\mathcal{M}$ 为 $\mathbb{R}^n$ 中全体可测集构成的集类，则：
+\begin{items}
+  \item \textbf{$\sigma$-代数结构}：$\varnothing, \mathbb{R}^n \in \mathcal{M}$；$\mathcal{M}$ 对补、差、可数并、可数交均封闭（但对不可数并一般不封闭）；包含全体开集的最小 $\sigma$-代数（即 \termzh{Borel 集类}）中的集合均属于 $\mathcal{M}$，特别地一切开集、闭集、$G_\delta$ 集与 $F_\sigma$ 集均可测。
+  \item \textbf{可数可加性}：若 $\{E_k\}_{k=1}^{\infty}$ 为两两互不相交的可测集列，则
+        $$m\Bigl(\bigcup_{k=1}^{\infty} E_k\Bigr) = \sum_{k=1}^{\infty} m(E_k).$$
+  \item \textbf{递增连续性（下连续性）}：若 $E_1 \subseteq E_2 \subseteq \cdots$ 为递增可测集列，则
+        $$m\Bigl(\bigcup_{n=1}^{\infty} E_n\Bigr) = \lim_{n \to \infty} m(E_n).$$
+  \item \textbf{递减连续性（上连续性）}：若 $E_1 \supseteq E_2 \supseteq \cdots$ 为递减可测集列，且满足\textbf{有限测度条件} $m(E_1) < +\infty$，则
+        $$m\Bigl(\bigcap_{n=1}^{\infty} E_n\Bigr) = \lim_{n \to \infty} m(E_n).$$
+\end{items}
+\end{theorem}
+
+\begin{remark}
+递减连续性中的有限测度条件 $m(E_1) < +\infty$ 不可省略。例如取 $E_n = [n, +\infty)$，则 $E_1 \supseteq E_2 \supseteq \cdots$ 且 $\bigcap_{n=1}^{\infty} E_n = \varnothing$，此时 $m\bigl(\bigcap_{n=1}^{\infty} E_n\bigr) = 0$，但 $\lim_{n \to \infty} m(E_n) = +\infty$，两者不相等。
+\end{remark}
+
+\begin{proposition}[测度的容斥等式]
+设 $A, B \subseteq \mathbb{R}^n$ 为可测集，且 $m(B) < +\infty$（特别地，$A, B$ 为有界可测集），则
+$$m(A \cup B) + m(A \cap B) = m(A) + m(B).$$
+\end{proposition}
+
+\begin{proofbox}
+将 $A \cup B$ 与 $B$ 均分解为两两不相交的可测集之并：
+$$A \cup B = A \cup \bigl(B \setminus (A \cap B)\bigr),\qquad B = (A \cap B) \cup \bigl(B \setminus (A \cap B)\bigr).$$
+由可测集的有限可加性，得
+$$m(A \cup B) = m(A) + m\bigl(B \setminus (A \cap B)\bigr),\qquad m(B) = m(A \cap B) + m\bigl(B \setminus (A \cap B)\bigr).$$
+因 $m(B) < +\infty$，故 $m(A \cap B) \le m(B) < +\infty$ 且 $m\bigl(B \setminus (A \cap B)\bigr) = m(B) - m(A \cap B)$。将其代入第一式即得 $m(A \cup B) + m(A \cap B) = m(A) + m(B)$。\qedmark
+\end{proofbox}
+
+\begin{remark}
+等式 $m(A \cup B) + m(A \cap B) = m(A) + m(B)$ 本身不需要 $m(B) < +\infty$：两端按互不相交的 $A \setminus B$、$A \cap B$、$B \setminus A$ 拆分后均等于 $m(A \setminus B) + m(B \setminus A) + 2m(A \cap B)$。有限测度条件仅用于证明中的移项相减。
+\end{remark}
+
+\begin{proposition}[测度的外正则性]
+设 $E \subseteq \mathbb{R}^n$ 为可测集且 $m(E) < +\infty$，则对任意 $\varepsilon > 0$，存在开集 $G \supseteq E$，使得 $m(G \setminus E) < \varepsilon$。
+\end{proposition}
+
+\begin{proofbox}
+由外测度定义及 $m^*(E) = m(E) < +\infty$，对任意 $\varepsilon > 0$，存在可数个开矩体（或开区间）$\{I_k\}_{k=1}^{\infty}$ 覆盖 $E$（即 $E \subseteq \bigcup_{k=1}^{\infty} I_k$），使得
+$$\sum_{k=1}^{\infty} |I_k| < m(E) + \varepsilon.$$
+令 $G = \bigcup_{k=1}^{\infty} I_k$，则 $G$ 作为开集之并仍是开集，且 $G \supseteq E$。由外测度的次可数可加性得
+$$m(G) = m^*(G) \le \sum_{k=1}^{\infty} |I_k| < m(E) + \varepsilon.$$
+又因 $m(E) < +\infty$，由 $m(G) = m(E) + m(G \setminus E)$ 移项得 $m(G \setminus E) = m(G) - m(E) < \varepsilon$。\qedmark
+\end{proofbox}
+
+\begin{proposition}[测度的介值性]
+设 $E \subseteq \mathbb{R}$ 为可测集且 $0 < m(E) = c < +\infty$，则对任意 $\alpha \in (0, c)$，存在可测子集 $A \subseteq E$ 使得 $m(A) = \alpha$。
+\end{proposition}
+
+\begin{proofbox}
+在 $\mathbb{R}$ 上定义函数 $g(t) = m\bigl(E \cap (-\infty, t]\bigr)$（$t \in \mathbb{R}$）。
+\begin{psteps}
+  \item \textbf{连续性}：对任意 $t_1 < t_2$，有 $E \cap (-\infty, t_2] = \bigl(E \cap (-\infty, t_1]\bigr) \cup \bigl(E \cap (t_1, t_2]\bigr)$（不相交并），于是
+        $$0 \le g(t_2) - g(t_1) = m\bigl(E \cap (t_1, t_2]\bigr) \le m\bigl((t_1, t_2]\bigr) = t_2 - t_1.$$
+        故 $|g(t_2) - g(t_1)| \le |t_2 - t_1|$，函数 $g(t)$ 在 $\mathbb{R}$ 上连续（且单调递增）。
+  \item \textbf{两端极限}：因 $\bigcup_{n=1}^{\infty}\bigl(E \cap (-\infty, n]\bigr) = E$，由递增连续性得 $\lim_{t \to +\infty} g(t) = m(E) = c$；因 $\bigcap_{n=1}^{\infty}\bigl(E \cap (-\infty, -n]\bigr) = \varnothing$ 且 $m(E) < +\infty$，由递减连续性得 $\lim_{t \to -\infty} g(t) = m(\varnothing) = 0$。
+  \item \textbf{介值定理}：因 $0 < \alpha < c$，由连续函数介值定理，存在 $t_0 \in \mathbb{R}$ 使得 $g(t_0) = \alpha$。取 $A = E \cap (-\infty, t_0]$，则 $A$ 为 $E$ 的可测子集且 $m(A) = \alpha$。\qedmark
+\end{psteps}
+\end{proofbox}

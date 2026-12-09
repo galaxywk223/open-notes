@@ -1,0 +1,168 @@
+\section{基变换、相似矩阵与特征值分解}
+%======================================================================
+
+\subsection{基变换与相似矩阵}
+
+向量空间本身不依赖于特定坐标系；同一几何向量及同一线性变换在不同基下对应不同的坐标表示与矩阵表示。
+
+\begin{definition}[\term{基变换矩阵}{Change of basis matrix}]
+设 $\mathcal{E} = \{\ivec, \jvec\}$ 为标准基，$\mathcal{B} = \{\vb{b}_1, \vb{b}_2\}$ 为另一组基（在基 $\mathcal{B}$ 下 $\vb{b}_1, \vb{b}_2$ 的坐标分别为 $(1,0)^T$ 与 $(0,1)^T$）。以 $\vb{b}_1, \vb{b}_2$ 在标准基 $\mathcal{E}$ 下的坐标为列构成可逆矩阵 $P = [\vb{b}_1, \vb{b}_2]$，称为由 $\mathcal{E}$ 到 $\mathcal{B}$ 的\termzh{过渡矩阵（基变换矩阵）}。
+\begin{items}
+  \item \textbf{新基坐标 $\to$ 标准基坐标}：若向量 $\vb{v}$ 在基 $\mathcal{B}$ 下坐标为 $[\vb{v}]_{\mathcal{B}} = \begin{bmatrix} c_1 \\ c_2 \end{bmatrix}$，则其在标准基 $\mathcal{E}$ 下的坐标为
+        $$\vb{v} = c_1 \vb{b}_1 + c_2 \vb{b}_2 = P\,[\vb{v}]_{\mathcal{B}}.$$
+  \item \textbf{标准基坐标 $\to$ 新基坐标}：反向转换由逆矩阵给出：
+        $$[\vb{v}]_{\mathcal{B}} = P^{-1}\vb{v}.$$
+\end{items}
+\end{definition}
+
+\begin{remark}[过渡矩阵的几何与代数方向辨析]
+几何上，矩阵 $P$ 将标准基网格映射为基 $\mathcal{B}$ 的网格；代数上，左乘 $P$ 将新基坐标 $[\vb{v}]_{\mathcal{B}}$ 转换为标准基坐标 $\vb{v}$。二者统一于：将数值坐标 $(c_1, c_2)^T$ 先按标准基理解为 $c_1\ivec + c_2\jvec$，经变换 $P$ 后恰好映射为目标向量 $c_1\vb{b}_1 + c_2\vb{b}_2$。
+\end{remark}
+
+\begin{theorem}[\term{相似变换}{Similarity transformation}]
+设线性变换 $T$ 在标准基 $\mathcal{E}$ 下的矩阵为 $A$，$P = [\vb{b}_1, \dots, \vb{b}_n]$ 为新基 $\mathcal{B}$ 的基变换矩阵。则同一线性变换 $T$ 在基 $\mathcal{B}$ 下的矩阵表示为
+$$B = P^{-1} A P.$$
+称满足 $B = P^{-1} A P$ 的方阵 $A$ 与 $B$ 互为\term{相似矩阵}{Similar matrices}。
+\end{theorem}
+
+\begin{proofbox}
+对任意以基 $\mathcal{B}$ 表示的坐标向量 $[\vb{v}]_{\mathcal{B}}$，按自右向左三步复合追踪其像坐标（见图 6.1(a)）：
+\begin{psteps}
+  \item 左乘 $P$：将基 $\mathcal{B}$ 坐标转换为标准基坐标 $\vb{v} = P[\vb{v}]_{\mathcal{B}}$；
+  \item 左乘 $A$：在标准基下施加变换 $T$，得像的标准基坐标 $A(P[\vb{v}]_{\mathcal{B}})$；
+  \item 左乘 $P^{-1}$：将像的标准基坐标转换回基 $\mathcal{B}$ 坐标 $P^{-1} A P [\vb{v}]_{\mathcal{B}}$。
+\end{psteps}
+由此可见，$P^{-1}AP$ 接收基 $\mathcal{B}$ 下的输入坐标并输出基 $\mathcal{B}$ 下的像坐标，即 $T$ 在基 $\mathcal{B}$ 下的矩阵表示。\qedmark
+\end{proofbox}
+
+\begin{remark}[相似不变量]
+相似矩阵 $A$ 与 $P^{-1}AP$ 描述同一几何线性变换在不同基下的坐标表示，因此所有仅依赖于线性变换本身的固有量均为相似不变量，包括行列式、秩、迹与特征多项式（及特征值）：
+$$\det(P^{-1}AP) = \det(A),\qquad \Trop(P^{-1}AP) = \Trop(A),\qquad \Rankop(P^{-1}AP) = \Rankop(A).$$
+\end{remark}
+
+% 图 6.1：基变换交换图 + 特征向量不变方向图示
+\begin{center}
+\begin{tikzpicture}[>=Stealth, scale=0.67, font=\scriptsize]
+  \begin{scope}[shift={(0,0)}]
+    \node[draw=black, rounded corners=2pt, inner sep=4pt, align=center] (b1) at (0,2.4) {基 $\mathcal{B}$ 坐标\\$[\vb{v}]_{\mathcal{B}}$};
+    \node[draw=black, rounded corners=2pt, inner sep=4pt, align=center] (b2) at (4.6,2.4) {基 $\mathcal{B}$ 坐标\\$[T(\vb{v})]_{\mathcal{B}}$};
+    \node[draw=black, rounded corners=2pt, inner sep=4pt, align=center] (s1) at (0,0) {标准基坐标\\$\vb{v}$};
+    \node[draw=black, rounded corners=2pt, inner sep=4pt, align=center] (s2) at (4.6,0) {标准基坐标\\$A\vb{v}$};
+
+    \draw[->, line width=0.95pt] (b1) -- (b2) node[midway, above] {$B = P^{-1}AP$};
+    \draw[->, line width=0.8pt] (b1) -- (s1) node[midway, left] {左乘 $P$};
+    \draw[->, line width=0.8pt] (s1) -- (s2) node[midway, below] {左乘 $A$};
+    \draw[->, line width=0.8pt] (s2) -- (b2) node[midway, right] {左乘 $P^{-1}$};
+    \node at (2.3,-1.25) {(a) 相似变换 $P^{-1}AP$ 的交换图};
+  \end{scope}
+
+  \begin{scope}[shift={(11.2,0.2)}]
+    \draw[black!15, thin] (-2.2,-0.5) grid (3.5,2.5);
+    \draw[->, black!70] (-2.2,0) -- (3.7,0) node[right] {$x$};
+    \draw[->, black!70] (0,-0.5) -- (0,2.7) node[above] {$y$};
+    \draw[line width=0.65pt, dashed, black!65] (-2.0,0) -- (3.4,0);
+    \draw[->, line width=1.15pt] (0,0) -- (1,0) node[below] {$\vb{v}_1$};
+    \draw[->, line width=1.0pt, black!70] (0,0.08) -- (3,0.08) node[above] {$A\vb{v}_1 = 3\vb{v}_1$};
+    \draw[line width=0.65pt, dashed, black!65] (-2.2,2.2) -- (0.4,-0.4);
+    \draw[->, line width=1.15pt] (0,0) -- (-1,1) node[below left=-2pt] {$\vb{v}_2$};
+    \draw[->, line width=1.0pt, black!70] (0,0) -- (-2,2) node[above] {$A\vb{v}_2 = 2\vb{v}_2$};
+    \draw[->, line width=0.8pt, dotted] (0,0) -- (0,1) node[right=-1pt] {$\jvec$};
+    \draw[->, line width=0.8pt, dotted] (0,0) -- (1,2) node[right] {$A\jvec$（偏离）};
+    \node at (0.7,-1.45) {(b) $A=\begin{bmatrix}3&1\\0&2\end{bmatrix}$ 的不变特征方向};
+  \end{scope}
+\end{tikzpicture}
+\par\vspace{3pt}{\small\heiti 图 6.1\quad 相似变换的坐标转换交换图与特征向量的不变张成直线}
+\end{center}
+
+\begin{example}[基变换与 $90^\circ$ 旋转在新基下的矩阵表示]
+设新基 $\mathcal{B}$ 由 $\vb{b}_1 = \begin{bmatrix} 2 \\ 1 \end{bmatrix},\ \vb{b}_2 = \begin{bmatrix} -1 \\ 1 \end{bmatrix}$ 构成，过渡矩阵 $P = \begin{bmatrix} 2 & -1 \\ 1 & 1 \end{bmatrix}$。
+\begin{items}
+  \item 将基 $\mathcal{B}$ 坐标 $(-1, 2)^T$ 化为标准基坐标，并将标准基坐标 $(3, 2)^T$ 化为基 $\mathcal{B}$ 坐标；
+  \item 求逆时针旋转 $90^\circ$ 变换 $R = \begin{bmatrix} 0 & -1 \\ 1 & 0 \end{bmatrix}$ 在基 $\mathcal{B}$ 下的矩阵表示。
+\end{items}
+\end{example}
+
+\begin{solbox}
+\begin{psteps}
+  \item 计算 $\det(P) = 2 - (-1) = 3$，得 $P^{-1} = \dfrac{1}{3}\begin{bmatrix} 1 & 1 \\ -1 & 2 \end{bmatrix}$。于是
+        $$P\begin{bmatrix} -1 \\ 2 \end{bmatrix} = \begin{bmatrix} 2 & -1 \\ 1 & 1 \end{bmatrix}\begin{bmatrix} -1 \\ 2 \end{bmatrix} = \begin{bmatrix} -4 \\ 1 \end{bmatrix},\qquad
+          P^{-1}\begin{bmatrix} 3 \\ 2 \end{bmatrix} = \frac{1}{3}\begin{bmatrix} 1 & 1 \\ -1 & 2 \end{bmatrix}\begin{bmatrix} 3 \\ 2 \end{bmatrix} = \begin{bmatrix} 5/3 \\ 1/3 \end{bmatrix}.$$
+  \item 按相似变换公式计算：
+        $$P^{-1} R P = \frac{1}{3}\begin{bmatrix} 1 & 1 \\ -1 & 2 \end{bmatrix} \begin{bmatrix} 0 & -1 \\ 1 & 0 \end{bmatrix} \begin{bmatrix} 2 & -1 \\ 1 & 1 \end{bmatrix}
+          = \frac{1}{3}\begin{bmatrix} 1 & -1 \\ 2 & 1 \end{bmatrix} \begin{bmatrix} 2 & -1 \\ 1 & 1 \end{bmatrix}
+          = \begin{bmatrix} 1/3 & -2/3 \\ 5/3 & -1/3 \end{bmatrix}.$$
+        此即 $R$ 在基 $\mathcal{B}$ 下的矩阵表示。\qedmark
+\end{psteps}
+\end{solbox}
+
+\subsection{特征向量与特征值}
+
+在一般线性变换下，多数向量会偏离其原张成直线；仅某些特定非零向量在变换后仍保留于原张成直线上，变换对它们的作用简化为标量缩放。
+
+\begin{definition}[\term{特征向量}{Eigenvector}与\term{特征值}{Eigenvalue}]
+设 $A$ 为 $n \times n$ 方阵。若存在\textbf{非零向量} $\vb{v} \neq \vb{0}$ 与标量 $\lambda$ 满足
+$$A\vb{v} = \lambda \vb{v},$$
+则称 $\vb{v}$ 为 $A$ 的\termzh{特征向量}，$\lambda$ 为对应的\termzh{特征值}（缩放因子；$\lambda < 0$ 表示反向，$\lambda = 0$ 表示 $\vb{v} \in \Nullop(A)$）。集合 $E_\lambda = \Nullop(A - \lambda I)$ 称为对应于 $\lambda$ 的\term{特征子空间}{Eigenspace}。
+\end{definition}
+
+例如，三维刚体旋转变换中，$\lambda = 1$ 的特征向量方向即该旋转的旋转轴；相较于 $9$ 个矩阵元素，旋转轴与旋转角以与基无关的方式刻画了旋转的几何本质。
+
+\begin{theorem}[\term{特征方程}{Characteristic equation}]
+标量 $\lambda$ 为 $n$ 阶方阵 $A$ 的特征值，当且仅当矩阵 $A - \lambda I$ 奇异（将空间压缩至低维子空间），即
+$$\det(A - \lambda I) = 0.$$
+\end{theorem}
+
+\begin{proofbox}
+将 $A\vb{v} = \lambda \vb{v}$ 改写为齐次方程 $(A - \lambda I)\vb{v} = \vb{0}$。该方程存在非零解 $\vb{v} \neq \vb{0}$，当且仅当 $\Nullop(A - \lambda I) \neq \{\vb{0}\}$，即方阵 $A - \lambda I$ 不可逆，等价于 $\det(A - \lambda I) = 0$。\qedmark
+\end{proofbox}
+
+\begin{example}[实特征值、复特征值与亏损剪切矩阵对比]
+\begin{items}
+  \item \textbf{相异实特征值}：对 $A = \begin{bmatrix} 3 & 1 \\ 0 & 2 \end{bmatrix}$，$\det(A - \lambda I) = (3-\lambda)(2-\lambda) = 0$，得 $\lambda_1 = 3,\ \lambda_2 = 2$。分别解 $(A - 3I)\vb{v} = \vb{0}$ 与 $(A - 2I)\vb{v} = \vb{0}$，得特征向量 $\vb{v}_1 = (1, 0)^T$ 与 $\vb{v}_2 = (-1, 1)^T$（见图 6.1(b)）。
+  \item \textbf{共轭复特征值（旋转）}：$90^\circ$ 旋转 $R = \begin{bmatrix} 0 & -1 \\ 1 & 0 \end{bmatrix}$ 使平面上任意非零向量均偏离原直线；其特征方程 $\lambda^2 + 1 = 0$ 仅有复根 $\lambda = \pm i$。一般地，实矩阵的共轭复特征值 $a \pm bi$ 对应不变二维平面上的旋转与缩放复合。
+  \item \textbf{重特征值与亏损矩阵}：剪切矩阵 $S = \begin{bmatrix} 1 & 1 \\ 0 & 1 \end{bmatrix}$ 满足 $\det(S - \lambda I) = (1-\lambda)^2 = 0$（代数重数为 $2$），但解 $(S - I)\vb{v} = \vb{0}$ 仅得一维特征空间 $\Spanop(\ivec)$（几何重数为 $1$）。相较之下，标量矩阵 $2I$ 虽仅有重特征值 $\lambda = 2$，但整个 $\mathbb{R}^2$ 均为特征子空间（几何重数为 $2$）。
+\end{items}
+\end{example}
+
+\subsection{二阶矩阵特征值的迹-行列式公式}
+
+对一般 $n$ 阶方阵，展开特征多项式 $\det(A - \lambda I)$ 可得两条全局不变量关系（计入代数重数与复根）：迹等于特征值之和，行列式等于特征值之积，即
+$$\sum_{i=1}^{n} \lambda_i = \Trop(A) = \sum_{i=1}^{n} a_{ii},\qquad \prod_{i=1}^{n} \lambda_i = \det(A).$$
+对于二阶矩阵，利用这两条关系可直接由矩阵元素写出特征值，无需展开特征多项式。
+
+\begin{proposition}[二阶特征值的均值-乘积公式]
+设 $A = \begin{bmatrix} a & b \\ c & d \end{bmatrix}$。记特征值均值 $m = \dfrac{a + d}{2} = \dfrac{\Trop(A)}{2}$，特征值乘积 $p = \det(A) = ad - bc$，则 $A$ 的两个特征值为
+$$\lambda_{1,2} = m \pm \sqrt{m^2 - p}.$$
+\end{proposition}
+
+\begin{proofbox}
+两个特征值以均值 $m$ 为中心对称分布，设其为 $m + \delta$ 与 $m - \delta$。由乘积关系得 $(m + \delta)(m - \delta) = m^2 - \delta^2 = p$，解得 $\delta = \sqrt{m^2 - p}$。\qedmark
+\end{proofbox}
+
+\begin{example}[利用均值-乘积公式求二阶矩阵与 Pauli 矩阵特征值]
+\begin{items}
+  \item $A_1 = \begin{bmatrix} 8 & 4 \\ 2 & 6 \end{bmatrix}$：$m = \frac{8+6}{2} = 7$，$p = 48 - 8 = 40$，$\lambda = 7 \pm \sqrt{49 - 40} = 7 \pm 3$，即 $\lambda_1 = 10,\ \lambda_2 = 4$。
+  \item $A_2 = \begin{bmatrix} 3 & 1 \\ 4 & 1 \end{bmatrix}$：$m = 2$，$p = 3 - 4 = -1$，$\lambda = 2 \pm \sqrt{4 - (-1)} = 2 \pm \sqrt{5}$。
+  \item \textbf{Pauli 自旋矩阵的单位线性组合}：对满足 $a^2 + b^2 + c^2 = 1$ 的实数 $a, b, c$，
+        $$M = a\begin{bmatrix} 0 & 1 \\ 1 & 0 \end{bmatrix} + b\begin{bmatrix} 0 & -i \\ i & 0 \end{bmatrix} + c\begin{bmatrix} 1 & 0 \\ 0 & -1 \end{bmatrix} = \begin{bmatrix} c & a - bi \\ a + bi & -c \end{bmatrix}.$$
+        直接得均值 $m = 0$，行列式 $p = -c^2 - (a^2 + b^2) = -1$，故特征值为 $\lambda = 0 \pm \sqrt{1} = \pm 1$（量子力学中对应任意方向自旋观测量仅取 $+1$ 与 $-1$ 两离散本征值）。
+\end{items}
+\end{example}
+
+\subsection{特征基与矩阵对角化}
+
+若能选取线性变换的特征向量构成空间的一组基（\term{特征基}{Eigenbasis}），则该变换在特征基下仅沿各基轴伸缩，其矩阵化为\term{对角矩阵}{Diagonal matrix}。
+
+\begin{theorem}[\term{矩阵对角化}{Diagonalization}]
+$n$ 阶方阵 $A$ 可相似对角化（存在可逆矩阵 $P$ 与对角阵 $\Lambda = \diagop(\lambda_1, \dots, \lambda_n)$ 使 $P^{-1} A P = \Lambda$，等价地 $A = P \Lambda P^{-1}$），当且仅当 $A$ 具有 $n$ 个\textbf{线性无关}的特征向量 $\vb{v}_1, \dots, \vb{v}_n$。此时 $P = [\vb{v}_1, \dots, \vb{v}_n]$，$\Lambda$ 对角元为对应特征值。
+\begin{items}
+  \item \textbf{充分条件}：若 $A$ 有 $n$ 个互异特征值，则对应特征向量必线性无关，$A$ 必可对角化。
+  \item \textbf{矩阵高次幂计算}：若 $A = P\Lambda P^{-1}$，则对任意正整数 $k$，
+        $$A^k = (P\Lambda P^{-1})^k = P \Lambda^k P^{-1} = P\,\diagop(\lambda_1^k, \dots, \lambda_n^k)\,P^{-1}.$$
+        该结构广泛用于离散动力系统（如马尔可夫链稳态、递推数列通项）及线性微分方程组 $\vb{y}' = A\vb{y}$ 的解析求解。
+\end{items}
+\end{theorem}
+
+\begin{remark}[可对角化的局限与推广]
+剪切矩阵 $S = \begin{bmatrix} 1 & 1 \\ 0 & 1 \end{bmatrix}$ 的线性无关特征向量个数不足 $2$，故不可对角化。第七章表明：所有\textbf{实对称矩阵}必可在实数域内正交对角化；借助奇异值分解，\textbf{任意 $m \times n$ 实矩阵}均可在输入与输出空间分别选取标准正交基实现广义对角化。
+\end{remark}

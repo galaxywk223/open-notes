@@ -1,0 +1,212 @@
+
+%======================================================================
+\section{条件概率、独立性与贝叶斯公式}
+%======================================================================
+
+获得新信息之后，原有的概率判断应当随之修正。条件概率给出修正的规则：已知事件 $B$ 发生，等于把样本空间缩小为 $B$，再在其中重新度量。本章由此导出乘法公式、全概率公式与贝叶斯公式，并以「可能性空间被证据切割」的面积图说明贝叶斯公式的几何含义，最后讨论事件的独立性。
+
+\subsection{条件概率与乘法公式}
+
+\begin{definition}[\term{条件概率}{Conditional probability}]
+设 $A,B$ 为事件且 $P(B)>0$，称
+$$P(A\mid B)=\frac{P(AB)}{P(B)}$$
+为在事件 $B$ 发生的条件下事件 $A$ 发生的条件概率。
+\end{definition}
+
+在古典概型中，$P(A\mid B)=\frac{|AB|}{|B|}$，即以 $B$ 为新的样本空间，计算其中属于 $A$ 的样本点比例。一般情形下，条件概率把概率质量限制在 $B$ 上，并按 $P(B)$ 重新归一化。可以验证，固定 $B$ 后 $P(\cdot\mid B)$ 满足概率的三条公理，因而概率的一切性质对条件概率同样成立，例如 $P(\overline A\mid B)=1-P(A\mid B)$。
+
+\begin{theorem}[\term{乘法公式}{Multiplication rule}]
+若 $P(B)>0$，则 $P(AB)=P(B)P(A\mid B)$。一般地，若 $P(A_1A_2\cdots A_{n-1})>0$，则
+$$P(A_1A_2\cdots A_n)=P(A_1)\,P(A_2\mid A_1)\,P(A_3\mid A_1A_2)\cdots P(A_n\mid A_1\cdots A_{n-1}).$$
+\end{theorem}
+
+\begin{proofbox}
+$n=2$ 时即条件概率定义的变形。设 $n-1$ 时成立，记 $B=A_1\cdots A_{n-1}$，由 $P(B)>0$ 得 $P(A_1\cdots A_n)=P(B)P(A_n\mid B)$，再对 $P(B)$ 用归纳假设即可。由 $A_1\supset A_1A_2\supset\cdots$ 知各条件事件的概率均为正，各条件概率有定义。\qedmark
+\end{proofbox}
+
+\begin{example}[抽签与顺序无关]
+袋中有 $a$ 个红球、$b$ 个白球，$n$ 人依次不放回各取一球（$n\le a+b$）。求第 $k$ 人取到红球的概率。
+\end{example}
+
+\begin{solbox}
+把 $a+b$ 个球视为可区分，全部取出的排列共 $(a+b)!$ 种且等可能。第 $k$ 个位置是红球的排列：先从 $a$ 个红球中选一个放在第 $k$ 位，其余 $a+b-1$ 个球任意排列，共 $a\cdot(a+b-1)!$ 种。故
+$$P(\text{第 } k \text{ 人取到红球})=\frac{a\,(a+b-1)!}{(a+b)!}=\frac{a}{a+b},$$
+与 $k$ 无关。以 $k=2$ 验证乘法公式：$P=\frac{a}{a+b}\cdot\frac{a-1}{a+b-1}+\frac{b}{a+b}\cdot\frac{a}{a+b-1}=\frac{a(a+b-1)}{(a+b)(a+b-1)}=\frac{a}{a+b}$，结果一致。
+\end{solbox}
+
+\subsection{全概率公式}
+
+\begin{definition}[\term{完备事件组}{Partition}]
+若事件 $B_1,B_2,\dots,B_n$ 两两互斥，且 $\bigcup_{i=1}^nB_i=\Omega$，则称之为样本空间 $\Omega$ 的一个划分，或完备事件组。
+\end{definition}
+
+\begin{theorem}[\term{全概率公式}{Law of total probability}]
+设 $B_1,\dots,B_n$ 为 $\Omega$ 的划分，且 $P(B_i)>0$，则对任意事件 $A$，
+$$P(A)=\sum_{i=1}^nP(B_i)\,P(A\mid B_i).$$
+对可列划分同样成立。
+\end{theorem}
+
+\begin{proofbox}
+$A=A\Omega=\bigcup_{i=1}^n AB_i$，且 $AB_1,\dots,AB_n$ 两两互斥。由有限可加性与乘法公式，
+$$P(A)=\sum_{i=1}^nP(AB_i)=\sum_{i=1}^nP(B_i)P(A\mid B_i).$$
+可列情形改用可列可加性即可。\qedmark
+\end{proofbox}
+
+全概率公式是「分情况讨论」的概率形式：当 $A$ 的概率难以直接求出，而在每种情形 $B_i$ 下的条件概率容易求出时，按各情形的概率加权平均即可。
+
+\subsection{贝叶斯公式及其几何解释}
+
+全概率公式由「原因」推「结果」；实际问题常常需要反过来：观察到结果 $A$ 后，追问各种原因 $B_i$ 的可能性。
+
+\begin{theorem}[\term{贝叶斯公式}{Bayes' theorem}]
+设 $B_1,\dots,B_n$ 为 $\Omega$ 的划分，$P(B_i)>0$，$P(A)>0$，则
+$$P(B_i\mid A)=\frac{P(B_i)\,P(A\mid B_i)}{\sum_{j=1}^nP(B_j)\,P(A\mid B_j)},\qquad i=1,\dots,n.$$
+\end{theorem}
+
+\begin{proofbox}
+积事件 $AB_i$ 的概率有两种写法：$P(AB_i)=P(A)P(B_i\mid A)=P(B_i)P(A\mid B_i)$。由此 $P(B_i\mid A)=\frac{P(B_i)P(A\mid B_i)}{P(A)}$，分母用全概率公式展开即得。\qedmark
+\end{proofbox}
+
+在推断问题中，$B_i$ 称为\termzh{假设}，$A$ 称为\termzh{证据}，公式中各项有专门名称：
+\begin{items}
+  \item $P(B_i)$：\term{先验概率}{Prior}，观察证据之前对假设的信念；
+  \item $P(A\mid B_i)$：\term{似然}{Likelihood}，假设成立时出现该证据的概率；
+  \item $P(B_i\mid A)$：\term{后验概率}{Posterior}，观察证据之后修正的信念；
+  \item $P(A)$：证据的总概率，起归一化作用。
+\end{items}
+
+\begin{remark}[面积图：证据切割可能性空间]
+把全部可能性画成面积为 $1$ 的单位正方形，按先验把它竖直切成宽为 $P(H)$ 与 $P(\overline H)$ 的两条；在每一条内，再按似然 $P(E\mid H)$ 与 $P(E\mid\overline H)$ 自下而上划出与证据相容的部分。观察到证据 $E$，意味着只保留这两块与证据相容的矩形，其余可能性全部排除。后验 $P(H\mid E)$ 就是左块面积在两块总面积中所占的比例：
+$$P(H\mid E)=\frac{P(H)P(E\mid H)}{P(H)P(E\mid H)+P(\overline H)P(E\mid\overline H)}.$$
+证据从不凭空给出信念，它只是按似然的比例保留、按先验的宽度加权各假设的可能性。先验很小的假设，即使似然很大，所保留的矩形仍可能很窄。
+\end{remark}
+
+\begin{center}
+\begin{tikzpicture}[scale=0.95,font=\small]
+  \def\W{5.4} \def\Hh{4.0} \def\p{0.0476}
+  \begin{scope}
+    \draw (0,0) rectangle (\W,\Hh);
+    \fill[accent!55] (0,0) rectangle (0.9,0.4*\Hh);
+    \fill[accentpale] (0.9,0) rectangle (\W,0.1*\Hh);
+    \draw (0.9,0) -- (0.9,\Hh);
+    \draw[black!50] (0,0.4*\Hh) -- (0.9,0.4*\Hh); \draw[black!50] (0.9,0.1*\Hh) -- (\W,0.1*\Hh);
+    \node[above] at (0.45,\Hh) {$H$}; \node[above] at ({(0.9+\W)/2},\Hh) {$\overline H$};
+    \node[left,align=right,font=\scriptsize] at (0,0.2*\Hh) {$P(E\mid H)$\\$=0.4$};
+    \node[right,align=left,font=\scriptsize] at (\W,0.05*\Hh) {$P(E\mid\overline H)=0.1$};
+    \draw[decorate,decoration={brace,mirror,amplitude=4pt}] (0,-0.1) -- (0.9,-0.1) node[midway,below=4pt,font=\scriptsize] {$P(H)=\frac1{21}$};
+    \node[below] at (\W/2,-0.75) {(a) 先验切割与似然切割};
+  \end{scope}
+  \begin{scope}[xshift=8.6cm]
+    \fill[accent!55] (0,0.8) rectangle (0.83,2.4);
+    \fill[accentpale] (0.83,0.8) rectangle (5.0,2.4);
+    \draw (0,0.8) rectangle (5.0,2.4); \draw (0.83,0.8) -- (0.83,2.4);
+    \node at (0.42,1.6) {$4$}; \node at (3.1,1.6) {$20$};
+    \node[above,align=center] at (2.5,2.5) {只保留与证据 $E$ 相容的部分};
+    \node[below] at (2.5,0.75) {$P(H\mid E)=\dfrac{4}{4+20}=\dfrac16$};
+    \node[below] at (2.5,-0.75) {(b) 观察证据后的可能性};
+  \end{scope}
+\end{tikzpicture}
+\par\vspace{3pt}{\small\heiti 图 2.1\quad 贝叶斯公式的面积图：后验等于相容区域中假设所占的比例（(a) 中 $H$ 的宽度放大示意）}
+\end{center}
+
+\begin{example}[图书管理员还是农民]
+某人被描述为「性格温和、做事井井有条」。设该人群中农民与图书管理员人数之比为 $20:1$；估计 $40\%$ 的图书管理员符合此描述，而农民中只有 $10\%$ 符合。求此人是图书管理员的概率。
+\end{example}
+
+\begin{solbox}
+设想一个有代表性的样本：$200$ 名农民、$10$ 名图书管理员。符合描述者中图书管理员约 $10\times0.4=4$ 人，农民约 $200\times0.1=20$ 人。于是
+$$P(\text{管理员}\mid\text{描述})=\frac{4}{4+20}=\frac{1}{6}\approx16.7\%.$$
+用公式表述：先验 $P(H)=\frac{1}{21}$，似然 $P(E\mid H)=0.4$，$P(E\mid\overline H)=0.1$，代入贝叶斯公式得同一结果。尽管描述与图书管理员的契合程度是农民的 $4$ 倍，农民在人群中的数量优势仍使后验偏向农民。只关注描述与刻板印象的契合程度而忽视人群基数，称为\termzh{基率谬误}。
+\end{solbox}
+
+\begin{remark}[以具体人数代替百分比]
+上例先设想具体人数再计数，与直接代入公式等价，却更不易出错：把「$40\%$」读作「$10$ 人中的 $4$ 人」，后验即可直接读作相容人群中的比例。这一做法对下节的医学检验问题同样有效。
+\end{remark}
+
+\subsection{赔率形式与贝叶斯因子}
+
+\begin{definition}[灵敏度、特异度与\term{贝叶斯因子}{Bayes factor}]
+设 $D$ 表示「患病」，$+$ 表示「检验阳性」。
+\begin{items}
+  \item \termzh{灵敏度}：$P(+\mid D)$，患病者检出阳性的概率；$1-P(+\mid D)$ 为假阴性率。
+  \item \termzh{特异度}：$P(-\mid\overline D)$，未患病者检出阴性的概率；$P(+\mid\overline D)=1-$特异度，为假阳性率。
+  \item \termzh{贝叶斯因子}（又称\termzh{似然比}）：阳性结果的贝叶斯因子为
+  $$\Lambda=\frac{P(+\mid D)}{P(+\mid\overline D)}=\frac{\text{灵敏度}}{\text{假阳性率}}.$$
+\end{items}
+\end{definition}
+
+\begin{definition}[\term{赔率}{Odds}]
+事件 $H$ 的赔率定义为 $O(H)=\dfrac{P(H)}{P(\overline H)}=\dfrac{P(H)}{1-P(H)}$。概率 $p$ 与赔率 $o$ 互相换算：$o=\frac{p}{1-p}$，$p=\frac{o}{1+o}$。例如概率 $\frac{1}{11}$ 对应赔率 $1:10$。
+\end{definition}
+
+\begin{theorem}[贝叶斯公式的赔率形式]
+对假设 $H$ 与证据 $E$，
+$$\underbrace{\frac{P(H\mid E)}{P(\overline H\mid E)}}_{\text{后验赔率}}=\underbrace{\frac{P(H)}{P(\overline H)}}_{\text{先验赔率}}\times\underbrace{\frac{P(E\mid H)}{P(E\mid\overline H)}}_{\text{贝叶斯因子}}.$$
+\end{theorem}
+
+\begin{proofbox}
+对 $H$ 与 $\overline H$ 分别写出贝叶斯公式：$P(H\mid E)=\frac{P(H)P(E\mid H)}{P(E)}$，$P(\overline H\mid E)=\frac{P(\overline H)P(E\mid\overline H)}{P(E)}$。两式相除，分母 $P(E)$ 约去即得。\qedmark
+\end{proofbox}
+
+赔率形式把证据的作用归结为一次乘法：每一条证据都把赔率乘以其贝叶斯因子，且该因子只取决于检验本身，与先验无关。若有多条在 $H$ 与 $\overline H$ 下均条件独立的证据，则依次相乘即可。当先验很小时 $O(H)\approx P(H)$，于是有近似法则：后验概率 $\approx$ 先验概率 $\times$ 贝叶斯因子；先验较大时该近似失效，须改用赔率计算。
+
+\begin{example}[医学检验悖论]
+某病在受检人群中的患病率为 $1\%$，检验的灵敏度为 $90\%$，特异度为 $91\%$。求检验阳性者确实患病的概率；若患病率为 $10\%$，结果如何。
+\end{example}
+
+\begin{solbox}
+\textbf{方法一（计数）}：设想 $1000$ 人，其中患病 $10$ 人，阳性约 $9$ 人；未患病 $990$ 人，假阳性约 $990\times0.09\approx89$ 人。阳性者共约 $98$ 人，其中真正患病 $9$ 人，故
+$$P(D\mid +)\approx\frac{9}{9+89}\approx\frac{1}{11}\approx9.2\%.$$
+
+\textbf{方法二（赔率）}：贝叶斯因子 $\Lambda=\frac{0.90}{0.09}=10$。先验赔率 $\frac{1}{99}$，后验赔率 $\frac{10}{99}$，换算为概率 $\frac{10}{109}\approx9.2\%$。
+
+患病率改为 $10\%$ 时，先验赔率 $\frac19$，后验赔率 $\frac{10}{9}$，后验概率 $\frac{10}{19}\approx53\%$。此时若仍用「先验乘贝叶斯因子」的近似，将得到 $100\%$ 的荒谬结果，说明该近似只适用于小先验。
+
+检验的「准确率」看似很高，阳性预测值却只有约 $\frac{1}{11}$。原因在于检验并不直接给出患病概率，它的作用是把患病的赔率放大 $10$ 倍；最终结果同时取决于检验与先验。
+\end{solbox}
+
+\subsection{事件的独立性}
+
+\begin{definition}[\term{独立}{Independence}]
+若 $P(AB)=P(A)P(B)$，则称事件 $A$ 与 $B$ 相互独立。当 $P(B)>0$ 时，这等价于 $P(A\mid B)=P(A)$，即 $B$ 是否发生不改变 $A$ 的概率。
+\end{definition}
+
+\begin{property}[独立性的基本性质]
+\begin{items}
+  \item 若 $A$ 与 $B$ 独立，则 $A$ 与 $\overline B$、$\overline A$ 与 $B$、$\overline A$ 与 $\overline B$ 也分别独立。
+  \item 概率为 $0$ 或 $1$ 的事件与任何事件独立。
+  \item 若 $0<P(A)<1$，$0<P(B)<1$，则 $A,B$ 互斥与独立不能同时成立。
+\end{items}
+\end{property}
+
+\begin{proofbox}
+(1) $P(A\overline B)=P(A)-P(AB)=P(A)-P(A)P(B)=P(A)P(\overline B)$，其余两式同理。
+
+(2) 若 $P(B)=0$，则 $0\le P(AB)\le P(B)=0$，故 $P(AB)=0=P(A)P(B)$；若 $P(B)=1$，则 $P(\overline B)=0$，由刚才的结论 $A$ 与 $\overline B$ 独立，再由 (1) 得 $A$ 与 $B$ 独立。
+
+(3) 若互斥，$P(AB)=0$，而 $P(A)P(B)>0$，故不独立。\qedmark
+\end{proofbox}
+
+互斥表示两事件不能同时发生，独立表示一事件的发生不提供另一事件的任何信息，二者含义截然不同。事实上，互斥的两个正概率事件高度相关：得知其一发生，即可断定另一个不发生。
+
+\begin{definition}[多个事件的独立性]
+称事件 $A_1,\dots,A_n$ 相互独立，若对任意 $2\le k\le n$ 及任意 $1\le i_1<\cdots<i_k\le n$，
+$$P(A_{i_1}A_{i_2}\cdots A_{i_k})=P(A_{i_1})P(A_{i_2})\cdots P(A_{i_k}).$$
+若仅要求 $k=2$ 时成立，则称\termzh{两两独立}。
+\end{definition}
+
+\begin{example}[两两独立不蕴含相互独立]
+一个均匀四面体，三个面分别涂红、黄、蓝，第四面三色俱全。掷一次，记 $A,B,C$ 分别为「朝下的面含红、黄、蓝」。则 $P(A)=P(B)=P(C)=\frac12$，$P(AB)=P(BC)=P(AC)=\frac14$，故三者两两独立；但 $P(ABC)=\frac14\ne\frac18=P(A)P(B)P(C)$，三者不相互独立。
+\end{example}
+
+\begin{example}[系统可靠性]
+$n$ 个元件独立工作，各元件正常的概率均为 $p$。求串联系统（全部正常时系统正常）与并联系统（至少一个正常时系统正常）的可靠度。
+\end{example}
+
+\begin{solbox}
+串联：$P=p^n$。并联：系统失效当且仅当全部元件失效，故 $P=1-(1-p)^n$。例如 $p=0.9$，$n=5$ 时，串联可靠度 $0.9^5\approx0.590$，并联可靠度 $1-0.1^5=0.99999$。
+\end{solbox}
+
+\begin{remark}[试验的独立性]
+若多次试验中，各次试验结果所对应的事件相互独立，则称这些试验相互独立。独立重复地进行同一试验，是后文伯努利概型、二项分布、大数定律与中心极限定理的共同前提。实际问题中独立性通常不是由公式验证，而是由试验的物理机制判断；把并不独立的过程当作独立处理，是概率建模中最常见的错误来源之一。
+\end{remark}

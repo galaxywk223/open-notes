@@ -1,0 +1,197 @@
+
+\newpage
+%======================================================================
+\section{群、子群、元素的阶与循环群}
+%======================================================================
+
+\subsection{群的定义与基本性质}
+
+\begin{definition}[\term{群}{Group}与\term{交换群}{Commutative / Abelian group}]
+设 $G$ 为非空集合，其上定义了一个二元运算 $\cdot$（即对任意 $a, b \in G$ 有 $ab \in G$）。若还满足下列公理：
+\begin{items}
+  \item \term{结合律}{Associative law}：对任意 $a, b, c \in G$，有 $(ab)c = a(bc)$；
+  \item \term{单位元}{Identity}：存在 $e \in G$，使得对任意 $a \in G$，有 $ea = ae = a$；
+  \item \term{逆元}{Inverse}：对每个 $a \in G$，存在 $a^{-1} \in G$，使得 $aa^{-1} = a^{-1}a = e$，
+\end{items}
+则称 $(G, \cdot)$（简记 $G$）为一个\termzh{群}。若群 $G$ 还满足\termzh{交换律}（对任意 $a, b \in G$，有 $ab = ba$），则称 $G$ 为\termzh{交换群}（或\termzh{阿贝尔群}）。若 $G$ 所含元素个数有限，则称 $G$ 为\termzh{有限群}，其元素个数 $|G|$ 称为\term{群的阶}{Order of a group}；否则称为无限群。
+\end{definition}
+
+\begin{example}[群的典型正例与反例]
+\begin{items}
+  \item \textbf{典型正例}：整数加法群 $(\mathbb{Z}, +)$、实数加法群 $(\mathbb{R}, +)$、模 $n$ 剩余类加法群 $(\mathbb{Z}_n, +)$；非零实数乘法群 $(\mathbb{R}^*, \cdot)$；域 $F$ 上全体 $n$ 阶可逆矩阵关于矩阵乘法构成的\termzh{一般线性群} $GL_n(F) = \{ A \in M_n(F) \mid \det A \neq 0 \}$；集合 $\mathbb{R} \setminus \{1\}$ 关于运算 $a * b = a + b - ab$ 构成交换群（单位元为 $0$，元素 $a$ 的逆元为 $\frac{a}{a - 1}$）。
+  \item \textbf{矩阵集合反例}：设 $F$ 为域，$M_n(F)$ 表示 $F$ 上全体 $n$ 阶方阵的集合。则 $M_n(F)$ 关于矩阵乘法\textbf{不构成群}。虽然矩阵乘法在 $M_n(F)$ 上封闭、满足结合律且存在单位元 $I_n$，但逆元公理不成立：零矩阵 $O \in M_n(F)$ 对任意 $A \in M_n(F)$ 均满足 $OA = O \neq I_n$，因而没有逆元（更一般地，凡 $\det A = 0$ 的矩阵均不可逆）。
+  \item \textbf{其他常见反例}：$(\mathbb{Z}, \cdot)$ 不是群（例如 $2 \in \mathbb{Z}$ 在 $\mathbb{Z}$ 中无乘法逆元）；$(\mathbb{Z}, -)$ 不是群（减法不满足结合律，例如 $(1 - 2) - 3 = -4 \neq 2 = 1 - (2 - 3)$）。
+\end{items}
+\end{example}
+
+\begin{property}[群的基本运算法则]
+设 $G$ 为群，$a, b, c \in G$，则：
+\begin{items}
+  \item 单位元 $e$ 唯一；
+  \item 每个元素 $a$ 的逆元 $a^{-1}$ 唯一，且 $(a^{-1})^{-1} = a$；
+  \item \termzh{消去律}：若 $ab = ac$，则 $b = c$；若 $ba = ca$，则 $b = c$；
+  \item \termzh{乘积的逆元}：$(ab)^{-1} = b^{-1}a^{-1}$。
+\end{items}
+\end{property}
+
+\begin{proofbox}
+\begin{psteps}
+  \item 设 $e, e'$ 均为 $G$ 的单位元，则 $e = ee' = e'$，故单位元唯一。
+  \item 设 $b, c$ 均为 $a$ 的逆元，则 $b = be = b(ac) = (ba)c = ec = c$，故逆元唯一。又由 $a^{-1}a = aa^{-1} = e$ 知 $a$ 是 $a^{-1}$ 的逆元，由唯一性得 $(a^{-1})^{-1} = a$。
+  \item 若 $ab = ac$，两边同时左乘 $a^{-1}$ 得
+        $$a^{-1}(ab) = a^{-1}(ac) \implies (a^{-1}a)b = (a^{-1}a)c \implies eb = ec \implies b = c.$$
+        右消去律同理可证。
+  \item 直接验证
+        $$(ab)(b^{-1}a^{-1}) = a(bb^{-1})a^{-1} = aea^{-1} = aa^{-1} = e,$$
+        同理 $(b^{-1}a^{-1})(ab) = e$。由逆元唯一性即得 $(ab)^{-1} = b^{-1}a^{-1}$。\qedmark
+\end{psteps}
+\end{proofbox}
+
+\begin{proposition}
+设 $G$ 为群，$e$ 为 $G$ 的单位元。若对所有 $x \in G$ 均有 $x^2 = e$，则 $G$ 为交换群。
+\end{proposition}
+
+\begin{proofbox}
+\begin{psteps}
+  \item 对任意 $x \in G$，由 $xx = x^2 = e$ 可知 $x^{-1} = x$。
+  \item 任取 $a, b \in G$，由群的封闭性知 $ab \in G$，代入上式得 $(ab)^{-1} = ab$。
+  \item 另一方面，由性质 2.1(4) 及 $a^{-1} = a,\ b^{-1} = b$，有 $(ab)^{-1} = b^{-1}a^{-1} = ba$。
+  \item 比较两式得 $ab = ba$。由 $a, b$ 的任意性，故 $G$ 为交换群。\qedmark
+\end{psteps}
+\end{proofbox}
+
+\subsection{子群与群的中心}
+
+\begin{definition}[\term{子群}{Subgroup}与\term{群的中心}{Center of a group}]
+\begin{items}
+  \item 设 $H$ 为群 $G$ 的非空子集。若 $H$ 关于 $G$ 原有的运算也构成群，则称 $H$ 为 $G$ 的\termzh{子群}，记作 $H \le G$。其中 $\{e\}$ 与 $G$ 称为 $G$ 的平凡子群。
+  \item 群 $G$ 中与一切元素均可交换的元素全体称为\termzh{群的中心}，记作
+        $$C(G) = \{ a \in G \mid ax = xa,\ \forall\, x \in G \}.$$
+\end{items}
+\end{definition}
+
+\begin{example}[常见群的中心]
+\begin{items}
+  \item 对任意群 $G$，因单位元满足 $ex = x = xe$（$\forall\, x \in G$），故恒有 $e \in C(G)$。
+  \item 群 $G$ 为交换群，当且仅当 $C(G) = G$。例如 $C(\mathbb{Z}) = \mathbb{Z}$。
+  \item 非交换群的中心为 $G$ 的真子群：在对称群 $S_3$ 中，除恒等置换 $(1)$ 外不存在与全体元素均交换的元素，故 $C(S_3) = \{(1)\}$；在一般线性群 $GL_2(\mathbb{R})$ 中，仅非零数量矩阵与一切二阶可逆矩阵可交换，故 $C\bigl(GL_2(\mathbb{R})\bigr) = \{ kI_2 \mid k \in \mathbb{R},\ k \neq 0 \}$。
+\end{items}
+\end{example}
+
+\begin{theorem}[子群判定定理]
+设 $H$ 为群 $G$ 的非空子集，则下列三个条件等价：
+\begin{items}
+  \item $H$ 是 $G$ 的子群（$H \le G$）；
+  \item 对任意 $a, b \in H$，有 $ab \in H$ 且 $a^{-1} \in H$；
+  \item 对任意 $a, b \in H$，有 $ab^{-1} \in H$（加法群中写作 $a - b \in H$）。
+\end{items}
+\end{theorem}
+
+\begin{proofbox}
+$(1) \Rightarrow (2)$：设 $e_H$ 为 $H$ 的单位元，则在 $G$ 中 $e_He_H = e_H = e_He$，由消去律得 $e_H = e$；于是 $a$ 在 $H$ 中的逆元 $a'$ 满足 $aa' = a'a = e$，由逆元唯一性得 $a' = a^{-1} \in H$，封闭性由 $H$ 为群直接可得。$(2) \Rightarrow (3)$：由 $b^{-1} \in H$ 及封闭性得 $ab^{-1} \in H$。下证 $(3) \Rightarrow (1)$。设 $H \neq \varnothing$ 且对任意 $a, b \in H$ 均有 $ab^{-1} \in H$：
+\begin{psteps}
+  \item 单位元：因 $H \neq \varnothing$，可取 $a \in H$，由条件得 $e = aa^{-1} \in H$；
+  \item 逆元：对任意 $a \in H$，因 $e, a \in H$，故 $a^{-1} = ea^{-1} \in H$；
+  \item 封闭性：对任意 $a, b \in H$，已有 $b^{-1} \in H$，从而 $ab = a(b^{-1})^{-1} \in H$；
+  \item 结合律：因 $H \subseteq G$，运算在 $H$ 上自动继承 $G$ 的结合律。
+\end{psteps}
+综上，$H \le G$。\qedmark
+\end{proofbox}
+
+\begin{proposition}[子群之交仍为子群]
+设 $H$ 与 $K$ 均为群 $G$ 的子群，则它们的交 $H \cap K$ 也是 $G$ 的子群。
+\end{proposition}
+
+\begin{proofbox}
+\begin{psteps}
+  \item 非空性：因 $H \le G$ 且 $K \le G$，故 $e \in H$ 且 $e \in K$，从而 $e \in H \cap K$，即 $H \cap K \neq \varnothing$。
+  \item 判定条件：任取 $a, b \in H \cap K$，则 $a, b \in H$ 且 $a, b \in K$。由 $H, K$ 均为子群，得 $ab^{-1} \in H$ 且 $ab^{-1} \in K$，因此 $ab^{-1} \in H \cap K$。
+  \item 由定理 2.1 可知，$H \cap K \le G$。\qedmark
+\end{psteps}
+\end{proofbox}
+
+\begin{example}[两个子群的并一般不是子群]
+在整数加法群 $(\mathbb{Z}, +)$ 中，取两个子群
+$$2\mathbb{Z} = \{ 0, \pm 2, \pm 4, \dots \},\qquad 3\mathbb{Z} = \{ 0, \pm 3, \pm 6, \dots \}.$$
+它们的并集为
+$$2\mathbb{Z} \cup 3\mathbb{Z} = \{ 0, \pm 2, \pm 3, \pm 4, \pm 6, \dots \}.$$
+取 $2, 3 \in 2\mathbb{Z} \cup 3\mathbb{Z}$，其和 $2 + 3 = 5$ 既不被 $2$ 整除也不被 $3$ 整除，故 $5 \notin 2\mathbb{Z} \cup 3\mathbb{Z}$。由于并集对加法不封闭，因此 $2\mathbb{Z} \cup 3\mathbb{Z}$ 不是 $(\mathbb{Z}, +)$ 的子群。相比之下，交集 $2\mathbb{Z} \cap 3\mathbb{Z} = 6\mathbb{Z}$ 对加减法封闭，仍为子群。
+\end{example}
+
+\begin{proposition}[群的中心为子群]
+设 $G$ 为群，则其中心 $C(G) = \{ a \in G \mid ax = xa,\ \forall\, x \in G \}$ 是 $G$ 的子群。
+\end{proposition}
+
+\begin{proofbox}
+\begin{psteps}
+  \item 非空性：对任意 $x \in G$，均有 $ex = x = xe$，故 $e \in C(G)$，从而 $C(G) \neq \varnothing$。
+  \item 任取 $a, b \in C(G)$ 及 $x \in G$，则 $ax = xa$ 且 $bx = xb$。
+  \item 对 $bx = xb$ 两边同时左乘、右乘 $b^{-1}$，得
+        $$b^{-1}(bx)b^{-1} = b^{-1}(xb)b^{-1} \implies xb^{-1} = b^{-1}x.$$
+  \item 结合律与交换性连用，得
+        $$(ab^{-1})x = a(b^{-1}x) = a(xb^{-1}) = (ax)b^{-1} = (xa)b^{-1} = x(ab^{-1}).$$
+  \item 由 $x \in G$ 的任意性，知 $ab^{-1} \in C(G)$。由定理 2.1，故 $C(G) \le G$。\qedmark
+\end{psteps}
+\end{proofbox}
+
+\subsection{元素的阶与循环群}
+
+\begin{definition}[\term{元素的阶}{Order of an element}与\term{循环群}{Cyclic group}]
+\begin{items}
+  \item 设 $G$ 为群，$a \in G$。若存在正整数 $n$ 使得 $a^n = e$，则称使 $a^n = e$ 成立的\textbf{最小正整数} $n$ 为元素 $a$ 的\termzh{阶}，记作 $|a| = n$（加法群中条件写作 $na = 0$）；若不存在这样的正整数，则称 $a$ 为无限阶元。
+  \item 若群 $G$ 可由某个元素 $a \in G$ 的全体整数次幂生成，即 $G = \langle a \rangle = \{ a^k \mid k \in \mathbb{Z} \}$，则称 $G$ 为\termzh{循环群}，称 $a$ 为 $G$ 的一个\term{生成元}{Generator}。
+\end{items}
+\end{definition}
+
+\begin{remark}
+若 $|a| = n$，则由 $a$ 生成的循环子群为 $\langle a \rangle = \{ e, a, a^2, \dots, a^{n-1} \}$，共有 $n$ 个互不相同的元素，且 $a^i a^j = a^{(i+j) \bmod n}$。特别地，在加法循环群 $(\mathbb{Z}_n, +)$ 中，元素 $[k]$ 的阶即满足 $t[k] = [tk] = [0]$（即 $n \mid tk$）的最小正整数 $t$。
+\end{remark}
+
+\begin{theorem}[元素阶的基本性质]
+设 $G$ 为群，$a \in G$ 且 $|a| = n$，则：
+\begin{items}
+  \item 对任意整数 $m \in \mathbb{Z}$，$a^m = e \iff n \mid m$；
+  \item $|a^{-1}| = |a| = n$；
+  \item 对任意整数 $k$，元素 $a^k$ 的阶满足 $|a^k| = \dfrac{n}{\gcd(n, k)}$。
+\end{items}
+\end{theorem}
+
+\begin{proofbox}
+\begin{psteps}
+  \item 证 $a^m = e \iff n \mid m$。由 $|a| = n$ 知，$n$ 是满足 $a^n = e$ 的最小正整数。
+        \begin{subitems}
+          \item 充分性（$\Leftarrow$）：若 $n \mid m$，则存在整数 $q$ 使 $m = nq$，于是 $a^m = a^{nq} = (a^n)^q = e^q = e$。
+          \item 必要性（$\Rightarrow$）：设 $a^m = e$。由带余除法，存在整数 $q, r$ 使得 $m = nq + r$ 且 $0 \le r < n$。于是
+                $$e = a^m = a^{nq + r} = (a^n)^q a^r = e^q a^r = a^r.$$
+                若 $r > 0$，则 $r$ 是小于 $n$ 且满足 $a^r = e$ 的正整数，与 $n$ 的最小性矛盾。故必有 $r = 0$，即 $m = nq$，从而 $n \mid m$。
+        \end{subitems}
+  \item 证 $|a^{-1}| = n$。对任意正整数 $t$，有 $(a^{-1})^t = (a^t)^{-1}$，故 $(a^{-1})^t = e \iff a^t = e$。由此可知使 $(a^{-1})^t = e$ 成立的最小正整数与使 $a^t = e$ 成立的最小正整数相同，即 $|a^{-1}| = |a| = n$。
+  \item 证 $|a^k| = \dfrac{n}{\gcd(n, k)}$。记 $d = \gcd(n, k)$，令 $n_1 = n/d$、$k_1 = k/d$，则 $n = d n_1$、$k = d k_1$，且约去最大公约数后的商满足 $\gcd(n_1, k_1) = 1$。为证 $|a^k| = n_1$，需验证以下两条：
+        \begin{subitems}
+          \item 验证 $(a^k)^{n_1} = e$：直接计算得
+                $$(a^k)^{n_1} = a^{k n_1} = a^{(d k_1)(n/d)} = a^{n k_1} = (a^n)^{k_1} = e^{k_1} = e.$$
+          \item 验证最小性：设任意正整数 $t$ 满足 $(a^k)^t = a^{kt} = e$。由本定理第 (1) 条得 $n \mid kt$，即 $d n_1 \mid d k_1 t$，两边约去正整数 $d$ 得 $n_1 \mid k_1 t$。又因 $\gcd(n_1, k_1) = 1$，故必有 $n_1 \mid t$，从而 $t \ge n_1$。
+        \end{subitems}
+        综合以上两条，$n_1$ 是使 $(a^k)^t = e$ 成立的最小正整数，即 $|a^k| = n_1 = \dfrac{n}{\gcd(n, k)}$。\qedmark
+\end{psteps}
+\end{proofbox}
+
+\begin{theorem}[有限循环群的生成元]
+设 $G = \langle a \rangle$ 为 $n$ 阶循环群，则元素 $a^k$（$0 \le k < n$）是 $G$ 的生成元，当且仅当 $\gcd(k, n) = 1$。因此，$G$ 共有 $\varphi(n)$ 个生成元，其中 $\varphi$ 为\term{欧拉函数}{Euler's totient function}。
+\end{theorem}
+
+\begin{remark}[欧拉函数 $\varphi(n)$]
+对正整数 $n$，欧拉函数 $\varphi(n)$ 定义为 $1, 2, \dots, n$ 中与 $n$ 互素的正整数个数，即
+$$\varphi(n) = \bigl|\{ k \in \mathbb{Z} \mid 1 \le k \le n,\ \gcd(k, n) = 1 \}\bigr|.$$
+例如：$\varphi(12) = 4$（对应 $1, 5, 7, 11$）；$\varphi(10) = 4$（对应 $1, 3, 7, 9$）；若 $p$ 为素数，则 $\varphi(p) = p - 1$。
+\end{remark}
+
+\begin{example}[求有限循环群的生成元与元素的阶]
+设 $G = \langle a \rangle$ 为 $12$ 阶循环群。
+\begin{items}
+  \item 求 $G$ 的全部生成元：在 $\{0, 1, \dots, 11\}$ 中与 $12$ 互素的整数为 $k \in \{1, 5, 7, 11\}$，故全部生成元为 $a,\ a^5,\ a^7,\ a^{11}$，共 $\varphi(12) = 4$ 个。在加法群 $(\mathbb{Z}_{12}, +)$ 中，全部生成元对应为 $[1], [5], [7], [11]$。
+  \item 求元素 $a^4, a^6, a^8$ 的阶：由定理 2.2(3) 得
+        $$|a^4| = \frac{12}{\gcd(12, 4)} = 3,\qquad |a^6| = \frac{12}{\gcd(12, 6)} = 2,\qquad |a^8| = \frac{12}{\gcd(12, 8)} = 3.$$
+        在 $(\mathbb{Z}_{12}, +)$ 中验证 $[8]$ 的阶：$1 \cdot [8] = [8]$，$2 \cdot [8] = [16] = [4]$，$3 \cdot [8] = [24] = [0]$，故 $|[8]| = 3$，与公式完全一致。
+\end{items}
+\end{example}

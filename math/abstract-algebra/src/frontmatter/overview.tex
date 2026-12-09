@@ -1,0 +1,43 @@
+%======================================================================
+% 图 1：全书体系（B 版式）
+%======================================================================
+\begin{overview}{代数结构体系概览}
+\begin{tikzpicture}
+% 主干
+\node[ovspine] (set)  at (8.2,  0.0) {\ovspine{集合与运算}{映射、二元运算、等价关系}{第一章}};
+\node[ovspine] (grp)  at (8.2, -3.2) {\ovspine{群\ Group}{一种运算，满足四条公理}{第二、三章}};
+\node[ovspine] (ring) at (8.2, -9.6) {\ovspine{环\ Ring}{加法交换群、乘法半群、分配律}{第四章}};
+\node[ovspine] (dom)  at (8.2,-12.6) {\ovspine{整环\ Integral domain}{交换、含 $1\neq 0$、无零因子}{4.3 节}};
+\node[ovspine] (fld)  at (8.2,-15.6) {\ovspine{域\ Field}{非零元均可逆}{4.3 节}};
+\draw[ovarrow] (set) -- (grp)  node[ovnote,midway,right=2pt] {结合律、单位元与逆元};
+\draw[ovarrow] (grp) -- (ring) node[ovnote,midway,right=2pt] {再加一种运算：乘法半群与分配律};
+\draw[ovarrow] (ring) -- (dom) node[ovnote,midway,right=2pt] {交换、含 $1\neq 0$ 且无零因子};
+\draw[ovarrow] (dom) -- (fld)  node[ovnote,midway,right=2pt] {非零元均可逆};
+% 第一章
+\node[ovbranch] (eq)  at (2.45, 0.0) {\ovbranch{等价关系与划分}{1.2 节}{等价类构成划分；模 $n$ 同余与剩余类 $\mathbb{Z}_n$}};
+\node[ovbranch] (map) at (13.95,0.0) {\ovbranch{映射与二元运算}{1.1 节}{单射、满射、双射；结合律、单位元、逆元、分配律}};
+\draw[ovlink] (set) -- (eq); \draw[ovlink] (set) -- (map);
+% 群论：左侧子结构，右侧陪集、商群与同态
+\node[ovbranch] (sub) at (2.45,-3.2) {\ovbranch{子群与群的中心}{2.2 节}{子群判定定理；子群之交；$C(G)\le G$}};
+\node[ovbranch] (ord) at (2.45,-5.2) {\ovbranch{元素的阶与循环群}{2.3 节}{阶的基本性质；有限循环群的生成元}};
+\node[ovbranch] (per) at (2.45,-7.2) {\ovbranch{置换与对称群}{3.1 节}{对称群 $S_n$；Cayley 定理：任一群同构于某个置换群}};
+\node[ovbranch] (cos) at (13.95,-3.2) {\ovbranch{陪集与 Lagrange 定理}{3.1 节}{左右陪集划分全群；$|G|=[G:H]\,|H|$}};
+\node[ovbranch] (nor) at (13.95,-5.2) {\ovbranch{正规子群与商群}{3.2 节}{共轭判定法；$HN$ 为子群；商群 $G/N$}};
+\node[ovbranch] (hom) at (13.95,-7.2) {\ovbranch{群同态与同构}{3.3 节}{$\Kerop f\trianglelefteq G$；第一同构定理 $G/\Kerop f\cong\Imop f$}};
+\draw[ovlink] (grp.west) -- (sub.east);
+\draw[ovlink] ($(sub.east)!0.5!(grp.west)$) |- (ord.east);
+\draw[ovlink] ($(sub.east)!0.5!(grp.west)$) |- (per.east);
+\draw[ovlink] (grp.east) -- (cos.west);
+\draw[ovlink] (cos) -- (nor); \draw[ovlink] (nor) -- (hom);
+% 环论
+\node[ovbranch] (sr) at (2.45,-9.6)  {\ovbranch{子环与环的中心}{4.1 节}{子环判别法；$C(R)$ 为子环}};
+\node[ovbranch] (id) at (13.95,-9.6) {\ovbranch{理想与环同态}{4.2 节}{理想的和与交；环同态与环同构}};
+\node[ovbranch] (zd) at (2.45,-12.6) {\ovbranch{零因子}{4.3 节}{左、右零因子；无零因子环中消去律成立}};
+\node[ovbranch] (sf) at (13.95,-15.6) {\ovbranch{子域与域的构造}{4.3 节}{$\mathbb{Q}(\sqrt{2})$、$\mathbb{Q}(\sqrt{3})$ 构成域}};
+\draw[ovlink] (ring) -- (sr); \draw[ovlink] (ring) -- (id);
+\draw[ovlink] (dom) -- (zd);  \draw[ovlink] (fld) -- (sf);
+% 群与环的对应
+\draw[ovdash] (per.south) -- node[ovtag,right] {子群 $\leftrightarrow$ 子环} (sr.north);
+\draw[ovdash] (hom.south) -- node[ovtag,left] {正规子群 $\leftrightarrow$ 理想} (id.north);
+\end{tikzpicture}
+\end{overview}

@@ -1,0 +1,70 @@
+\providecommand{\noteschapterbandwidth}{1.5cm}
+\providecommand{\noteschapterbandcenter}{0.750cm}
+
+\makeatletter
+\colorlet{accentsoft}{accent!45}
+\colorlet{accentpale}{accent!18}
+% 章首页：无页眉，只留页脚
+\fancypagestyle{chapteropen}{%
+  \fancyhf{}%
+  \fancyfoot[C]{\small 第 \thepage\ 页\quad 共 \bodytotal 页}%
+  \renewcommand{\headrulewidth}{0pt}}
+% 页眉细线换成强调色浅调，课程名用强调色
+\renewcommand{\headrule}{{\color{accentsoft}\hrule height\headrulewidth}}
+\fancyhead[L]{\small\heiti\color{accent}\coursetag}
+% 附录章（\section*）的章号记 A
+\newif\ifappendixchap
+\newcommand{\chapnum}{\ifappendixchap A\else\two@digits{\value{section}}\fi}
+% 定义类环境：强调色标签 + 左侧细色条（白底，可跨页）
+\newtcolorbox{thmframe}{blanker,breakable,left=0.85em,right=0pt,top=1pt,bottom=1pt,
+  borderline west={1.3pt}{0pt}{accent},before skip=0pt,after skip=0pt}
+\newcommand{\thmlabel}[2]{{\heiti\color{accent}#1\if\relax\detokenize{#2}\relax\else\quad #2\fi}}
+\renewenvironment{definition}[1][]{%
+  \par\addvspace{9pt}\needspace{4\baselineskip}\refstepcounter{defncnt}%
+  \begin{thmframe}\noindent\thmlabel{定义 \thesection.\thedefncnt}{#1}\par\nopagebreak\vspace{2.5pt}%
+  \begingroup\setlength{\parskip}{3pt}\ignorespaces}%
+  {\par\endgroup\end{thmframe}\par\addvspace{6pt}}
+\renewenvironment{theorem}[1][]{%
+  \par\addvspace{9pt}\needspace{4\baselineskip}\refstepcounter{thmcnt}%
+  \begin{thmframe}\noindent\thmlabel{定理 \thesection.\thethmcnt}{#1}\par\nopagebreak\vspace{2.5pt}%
+  \begingroup\setlength{\parskip}{3pt}\ignorespaces}%
+  {\par\endgroup\end{thmframe}\par\addvspace{6pt}}
+\renewenvironment{proposition}[1][]{%
+  \par\addvspace{9pt}\needspace{4\baselineskip}\refstepcounter{propcnt}%
+  \begin{thmframe}\noindent\thmlabel{命题 \thesection.\thepropcnt}{#1}\par\nopagebreak\vspace{2.5pt}%
+  \begingroup\setlength{\parskip}{3pt}\ignorespaces}%
+  {\par\endgroup\end{thmframe}\par\addvspace{6pt}}
+\renewenvironment{corollary}[1][]{%
+  \par\addvspace{8pt}\needspace{3\baselineskip}\refstepcounter{corcnt}%
+  \begin{thmframe}\noindent\thmlabel{推论 \thesection.\thecorcnt}{#1}\par\nopagebreak\vspace{2.5pt}%
+  \begingroup\setlength{\parskip}{3pt}\ignorespaces}%
+  {\par\endgroup\end{thmframe}\par\addvspace{6pt}}
+\renewenvironment{property}[1][]{%
+  \par\addvspace{9pt}\needspace{4\baselineskip}\refstepcounter{prpcnt}%
+  \begin{thmframe}\noindent\thmlabel{性质 \thesection.\theprpcnt}{#1}\par\nopagebreak\vspace{2.5pt}%
+  \begingroup\setlength{\parskip}{3pt}\ignorespaces}%
+  {\par\endgroup\end{thmframe}\par\addvspace{6pt}}
+% 例题、注：黑色标签不变；节标题与小节
+\ctexset{
+  subsection={format={\heiti\large\raggedright},beforeskip=16pt,afterskip=8pt,
+    aftername={\hspace{0.8em}}},
+  subsubsection={format={\heiti\normalsize\raggedright\color{accent}},beforeskip=8pt,afterskip=4pt}
+}
+\makeatother
+% 章首页：自动换页、无页眉；左上竖色带内放章号；「第X章」楷体主色，章名大号，下接细线
+\makeatletter
+\newcommand\chapdecor{\begin{tikzpicture}[remember picture,overlay]
+  \fill[accent] (current page.north west) rectangle ([xshift=\noteschapterbandwidth,yshift=-9.2cm]current page.north west);
+  \node[anchor=north,inner sep=0pt,text=white]
+    at ([xshift=\noteschapterbandcenter,yshift=-2.6cm]current page.north west) {\fontsize{30}{30}\selectfont\chapnum};
+\end{tikzpicture}}
+\makeatother
+\ctexset{
+  section={hang=false,break={\clearpage\vspace*{1.5cm}},beforeskip=1sp,afterskip=0.8cm,
+    format={\thispagestyle{chapteropen}\raggedright\chapdecor},
+    nameformat={\kaishu\large\color{accent}},
+    aftername={\par\vspace{6pt}},
+    titleformat={\heiti\fontsize{26}{34}\selectfont\color{accent!85!black}},
+    aftertitle={\par\vspace{8pt}{\color{accentsoft}\rule{\linewidth}{0.6pt}}}},
+  subsection={numberformat={\color{accent}}}
+}

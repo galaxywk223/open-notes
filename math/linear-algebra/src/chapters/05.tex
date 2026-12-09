@@ -1,0 +1,173 @@
+
+%======================================================================
+\section{点积、对偶性、叉积与正交投影}
+%======================================================================
+
+\subsection{点积的几何意义与对偶性}
+
+\begin{definition}[\term{点积}{Dot product}与\term{欧氏范数}{Euclidean norm}]
+设 $\vb{v} = (v_1, \dots, v_n)^T,\ \vb{w} = (w_1, \dots, w_n)^T \in \mathbb{R}^n$：
+\begin{items}
+  \item \termzh{代数定义}：对应分量乘积之和，即
+        $$\vb{v} \cdot \vb{w} = \vb{v}^T \vb{w} = \sum_{i=1}^{n} v_i w_i.$$
+        向量与自身点积的算术平方根称为向量的\termzh{长度（$L_2$ 范数）}：$\|\vb{v}\| = \sqrt{\vb{v} \cdot \vb{v}}$。
+  \item \termzh{几何解释}：将 $\vb{w}$ 正交投影至 $\vb{v}$ 所在直线，取该投影的有向长度（与 $\vb{v}$ 同向为正、反向为负、垂直为零）乘以 $\|\vb{v}\|$，即
+        $$\vb{v} \cdot \vb{w} = \|\vb{v}\|\,\|\vb{w}\|\cos\theta.$$
+        当 $\vb{v} \cdot \vb{w} = 0$ 时，两向量\term{正交}{Orthogonal}，记作 $\vb{v} \perp \vb{w}$。
+\end{items}
+\end{definition}
+
+\begin{remark}[几何点积的对称性]
+若 $\|\vb{v}\| = \|\vb{w}\|$，将 $\vb{w}$ 投影至 $\vb{v}$ 与将 $\vb{v}$ 投影至 $\vb{w}$ 关于角平分线镜像对称，结果相等。若将 $\vb{v}$ 缩放 $c$ 倍为 $c\vb{v}$，在两种投影视角下总乘积均同步缩放 $c$ 倍（分别对应被投影向量长度缩放 $c$ 倍，或投影线段长度缩放 $c$ 倍），故对任意向量恒有 $\vb{v} \cdot \vb{w} = \vb{w} \cdot \vb{v}$。
+\end{remark}
+
+\begin{theorem}[线性泛函的\term{对偶性}{Duality}（有限维 Riesz 表示）]
+任意从 $\mathbb{R}^n$ 映至 $\mathbb{R}$ 的线性变换（\term{线性泛函}{Linear functional}）$L: \mathbb{R}^n \to \mathbb{R}$，均由唯一的 $1 \times n$ 行矩阵编码；其转置给出 $\mathbb{R}^n$ 中唯一的\termzh{对偶向量} $\vb{u}$，使得对一切 $\vb{x} \in \mathbb{R}^n$ 恒有
+$$L(\vb{x}) = \vb{u}^T \vb{x} = \vb{u} \cdot \vb{x}.$$
+\end{theorem}
+
+\begin{proofbox}[几何推导：代数点积与正交投影的等价性]
+在二维平面中斜置一条过原点的数轴，设指向该数轴坐标 $1$ 处的单位向量为 $\hat{\vb{u}} = (u_x, u_y)^T$。定义映射 $P_{\hat{\vb{u}}}: \mathbb{R}^2 \to \mathbb{R}$ 为将平面向量正交投影至该数轴并取其一维坐标。
+\begin{psteps}
+  \item \textbf{验证线性性}：任意共线等距点列经正交投影落于斜数轴上仍保持等距，且原点映至 $0$，故 $P_{\hat{\vb{u}}}$ 为 $\mathbb{R}^2 \to \mathbb{R}$ 的线性泛函，可由 $1 \times 2$ 矩阵 $\begin{bmatrix} P_{\hat{\vb{u}}}(\ivec) & P_{\hat{\vb{u}}}(\jvec) \end{bmatrix}$ 表示。
+  \item \textbf{利用对称性确定矩阵元素}：由于 $\ivec$ 与 $\hat{\vb{u}}$ 均为单位向量，$\ivec$ 在 $\hat{\vb{u}}$ 直线上的投影与 $\hat{\vb{u}}$ 在 $x$ 轴上的投影关于两向量角平分线镜像对称（图 5.1(a)）。因 $\hat{\vb{u}}$ 在 $x$ 轴上的投影坐标为 $u_x$，故 $P_{\hat{\vb{u}}}(\ivec) = u_x$；同理可得 $P_{\hat{\vb{u}}}(\jvec) = u_y$。
+  \item \textbf{导出点积公式}：该投影泛函的矩阵为 $\begin{bmatrix} u_x & u_y \end{bmatrix} = \hat{\vb{u}}^T$，从而对任意 $\vb{x} = (x, y)^T$ 有
+        $$P_{\hat{\vb{u}}}(\vb{x}) = \begin{bmatrix} u_x & u_y \end{bmatrix} \begin{bmatrix} x \\ y \end{bmatrix} = u_x x + u_y y = \hat{\vb{u}} \cdot \vb{x}.$$
+  \item \textbf{推广至一般向量}：对非单位向量 $\vb{v} = c\hat{\vb{u}}$（$c = \|\vb{v}\|$），由线性性得 $\vb{v} \cdot \vb{x} = c(\hat{\vb{u}} \cdot \vb{x})$，即先沿 $\vb{v}$ 方向正交投影，再将有向投影长度乘以 $\|\vb{v}\|$。代数点积与几何投影由此等价。\qedmark
+\end{psteps}
+\end{proofbox}
+
+% 图 5.1：对偶投影对称性 + 最小二乘正交投影误差图
+\begin{center}
+\begin{tikzpicture}[>=Stealth, scale=0.72, font=\scriptsize]
+  \begin{scope}[shift={(0,0)}]
+    \draw[->, black!70] (-0.5,0) -- (3.6,0) node[right] {$x$};
+    \draw[->, black!70] (0,-0.4) -- (0,2.8) node[above] {$y$};
+    \draw[black!65, line width=0.6pt] (-0.4,-0.28) -- (3.3,2.31) node[above right=-2pt] {斜置数轴};
+    \draw[->, line width=1.15pt] (0,0) -- (2.4,0) node[below] {$\ivec$};
+    \draw[->, line width=1.15pt] (0,0) -- (1.966,1.377) node[above right=-1pt] {$\hat{\vb{u}}$};
+    \draw[dashed, black!75] (1.966,1.377) -- (1.966,0) node[below] {$u_x$};
+    \draw[black!75] (1.966,0.18) -- (1.786,0.18) -- (1.786,0);
+    \draw[dashed, black!75] (2.4,0) -- (1.610,1.128);
+    \fill (1.610,1.128) circle (1.3pt);
+    \node[above left=1pt] at (1.55,1.15) {$P_{\hat{\vb{u}}}(\ivec)$};
+    \draw[dotted, black!55] (0,0) -- (2.7,0.85);
+    \node at (1.6,-1.1) {(a) 镜像对称性：$P_{\hat{\vb{u}}}(\ivec) = u_x$};
+  \end{scope}
+
+  \begin{scope}[shift={(8.4,0.2)}]
+    \fill[pattern=north east lines, pattern color=black!10] (-1.2,-0.6) -- (3.2,-0.6) -- (4.5,0.9) -- (0.1,0.9) -- cycle;
+    \draw[line width=0.65pt] (-1.2,-0.6) -- (3.2,-0.6) -- (4.5,0.9) -- (0.1,0.9) -- cycle;
+    \node[fill=white, inner sep=1pt] at (3.55,0.62) {$\Colop(A)$};
+    \coordinate (O) at (0.6,0.1);
+    \coordinate (P) at (2.7,0.35);
+    \coordinate (B) at (2.7,2.35);
+    \fill (O) circle (1.4pt) node[below left=-1pt] {$O$};
+    \draw[->, line width=1.15pt] (O) -- (B) node[above left=-1pt] {$\vb{b}$};
+    \draw[->, line width=1.1pt] (O) -- (P) node[below right=-1pt] {$\vb{p} = A\hat{\vb{x}}$};
+    \draw[->, line width=0.95pt, dashed] (P) -- (B) node[midway, right] {$\vb{e} = \vb{b} - A\hat{\vb{x}} \perp \Colop(A)$};
+    \draw (2.7,0.60) -- (2.46,0.57) -- (2.46,0.32);
+    \node at (1.8,-1.3) {(b) 最小二乘几何意义：误差 $\vb{e} \in \Nullop(A^T)$};
+  \end{scope}
+\end{tikzpicture}
+\par\vspace{3pt}{\small\heiti 图 5.1\quad 对偶投影对称性导出点积公式，正交分解导出最小二乘正规方程}
+\end{center}
+
+\subsection{叉积及其对偶推导}
+
+\begin{definition}[\term{叉积}{Cross product}]
+\begin{items}
+  \item \textbf{二维有向面积}：对 $\vb{v}, \vb{w} \in \mathbb{R}^2$，记 $\vb{v} \times \vb{w} = \det[\vb{v}, \vb{w}]$，其绝对值为 $\vb{v}, \vb{w}$ 张成的平行四边形面积；当 $\vb{v}$ 位于 $\vb{w}$ 右侧（如 $\ivec \times \jvec = +1$）时取正，否则取负，满足反对称律 $\vb{w} \times \vb{v} = -(\vb{v} \times \vb{w})$。例如 $(-3, 1)^T \times (2, 1)^T = (-3)(1) - (2)(1) = -5$。
+  \item \textbf{三维叉积}：对 $\vb{v}, \vb{w} \in \mathbb{R}^3$，叉积 $\vb{v} \times \vb{w}$ 是三维空间中唯一满足下列三条件的向量：(i) 模长 $\|\vb{v} \times \vb{w}\| = \|\vb{v}\|\|\vb{w}\|\sin\theta$ 等于 $\vb{v}, \vb{w}$ 张成的平行四边形面积；(ii) 同时垂直于 $\vb{v}$ 与 $\vb{w}$；(iii) 方向由\termzh{右手定则}确定（$\vb{v}, \vb{w}, \vb{v}\times\vb{w}$ 构成右手系）。例如 $(0,0,2)^T \times (0,2,0)^T = -4\ivec$。
+\end{items}
+\end{definition}
+
+\begin{theorem}[三维叉积的行列式表达与对偶证明]
+设 $\vb{v} = (v_1, v_2, v_3)^T,\ \vb{w} = (w_1, w_2, w_3)^T \in \mathbb{R}^3$，则叉积可按首列置入标准基向量的形式行列式展开：
+$$\vb{v} \times \vb{w} = \det\begin{bmatrix} \ivec & v_1 & w_1 \\ \jvec & v_2 & w_2 \\ \kvec & v_3 & w_3 \end{bmatrix} = (v_2 w_3 - v_3 w_2)\ivec + (v_3 w_1 - v_1 w_3)\jvec + (v_1 w_2 - v_2 w_1)\kvec.$$
+\end{theorem}
+
+\begin{proofbox}[基于对偶性的统一推导]
+固定 $\vb{v}, \vb{w} \in \mathbb{R}^3$，定义实值函数 $L: \mathbb{R}^3 \to \mathbb{R}$ 为：对任意 $\vb{u} = (x, y, z)^T$，
+$$L(\vb{u}) = \det\begin{bmatrix} x & v_1 & w_1 \\ y & v_2 & w_2 \\ z & v_3 & w_3 \end{bmatrix}.$$
+\begin{psteps}
+  \item 由行列式关于第一列的线性性，$L$ 为 $\mathbb{R}^3 \to \mathbb{R}$ 的线性泛函。由定理 5.1，存在唯一对偶向量 $\vb{p} \in \mathbb{R}^3$ 使对一切 $\vb{u} \in \mathbb{R}^3$ 均有 $\vb{p} \cdot \vb{u} = L(\vb{u})$。
+  \item \textbf{代数求 $\vb{p}$}：将 $L(\vb{u})$ 按第一列余子式展开得 $(v_2w_3 - v_3w_2)x + (v_3w_1 - v_1w_3)y + (v_1w_2 - v_2w_1)z$。对照 $\vb{p} \cdot \vb{u} = p_1 x + p_2 y + p_3 z$，$x, y, z$ 的系数即 $\vb{p}$ 的三个坐标，与第一列填入 $\ivec, \jvec, \kvec$ 做形式行列式展开所得系数一致。
+  \item \textbf{几何求 $\vb{p}$}：$L(\vb{u})$ 是 $\vb{u}, \vb{v}, \vb{w}$ 张成的平行六面体的有向体积，等于底面（$\vb{v}, \vb{w}$ 张成的平行四边形）面积乘以 $\vb{u}$ 沿底面法向的有向投影高度。该乘积恰等于 $\vb{u}$ 与某向量 $\vb{p}$ 的点积，其中 $\vb{p}$ 垂直于 $\vb{v}, \vb{w}$、模长等于底面积且方向符合右手定则。
+  \item 代数与几何途径所求均为同一线性泛函 $L$ 的唯一对偶向量，故形式行列式与三维叉积的几何定义一致。\qedmark
+\end{psteps}
+\end{proofbox}
+
+\subsection{正交性、正交矩阵、Gram--Schmidt 与 $QR$ 分解}
+
+在数值计算与数据分析中，\termzh{标准正交基}具有最优的条件数与数值稳定性，且坐标分解与求逆均可化简为转置与点积运算。
+
+\begin{definition}[\term{标准正交向量组}{Orthonormal set}与\term{正交矩阵}{Orthogonal matrix}]
+\begin{items}
+  \item 向量组 $\{\vb{q}_1, \dots, \vb{q}_k\} \subseteq \mathbb{R}^m$ 称为\termzh{标准正交的}，若满足两两正交且均为单位向量：
+        $$\vb{q}_i^T \vb{q}_j = \delta_{ij} = \begin{cases} 1, & i = j, \\ 0, & i \neq j. \end{cases}$$
+        将其按列排成 $m \times k$ 矩阵 $Q = [\vb{q}_1, \dots, \vb{q}_k]$，等价于 $Q^T Q = I_k$。
+  \item 当 $k = m$（方阵）时，称 $Q$ 为\term{正交矩阵}{Orthogonal matrix}，此时 $Q^T Q = Q Q^T = I$，即\textbf{正交矩阵的逆等于其转置}：
+        $$Q^{-1} = Q^T.$$
+\end{items}
+\end{definition}
+
+\begin{property}[正交变换的保距与保角性质]
+设 $Q \in \mathbb{R}^{m \times k}$ 满足 $Q^T Q = I_k$，对任意 $\vb{x}, \vb{y} \in \mathbb{R}^k$：
+\begin{items}
+  \item \textbf{保持内积与夹角}：$(Q\vb{x}) \cdot (Q\vb{y}) = \vb{x}^T Q^T Q \vb{y} = \vb{x} \cdot \vb{y}$；
+  \item \textbf{保持向量长度}：$\|Q\vb{x}\| = \|\vb{x}\|$（几何上对应刚体旋转或镜面反射）；
+  \item \textbf{方阵行列式}：当 $Q$ 为正交方阵时，由 $1 = \det(Q^T Q) = (\det Q)^2$ 得 $\det(Q) = \pm 1$（$+1$ 为纯旋转，$-1$ 含镜面反射）。
+\end{items}
+\end{property}
+
+\begin{algorithm}[\term{Gram--Schmidt 正交化}{Gram--Schmidt process}与 \term{$QR$ 分解}{QR factorization}]
+给定列满秩矩阵 $A = [\vb{a}_1, \dots, \vb{a}_n] \in \mathbb{R}^{m \times n}$，按 $k = 1, 2, \dots, n$ 依次构造 $\Colop(A)$ 的标准正交基 $\{\vb{q}_1, \dots, \vb{q}_n\}$：
+\begin{items}
+  \item \textbf{减去已有方向投影}：令 $r_{jk} = \vb{q}_j^T \vb{a}_k$（$j = 1, \dots, k-1$），计算正交残差
+        $$\vb{u}_k = \vb{a}_k - \sum_{j=1}^{k-1} r_{jk} \vb{q}_j;$$
+  \item \textbf{单位化}：令 $r_{kk} = \|\vb{u}_k\| > 0$，$\vb{q}_k = \dfrac{\vb{u}_k}{r_{kk}}$。
+\end{items}
+由构造关系 $\vb{a}_k = \sum_{j=1}^{k} r_{jk} \vb{q}_j$，写成矩阵乘积即得\term{$QR$ 分解}：
+$$A = QR,$$
+其中 $Q = [\vb{q}_1, \dots, \vb{q}_n]$ 满足 $Q^T Q = I_n$，$R = (r_{jk}) = Q^T A$ 为主对角元全正的上三角矩阵。
+\end{algorithm}
+
+\subsection{正交投影矩阵与最小二乘法}
+
+对于超定线性方程组 $A\vb{x} = \vb{b}$（$A \in \mathbb{R}^{m \times n},\ m > n$），观测向量 $\vb{b}$ 一般不在 $\Colop(A)$ 内而无精确解。此时在 $\Colop(A)$ 中寻找距 $\vb{b}$ 最近的向量 $\vb{p} = A\hat{\vb{x}}$，使残差平方和 $\|\vb{b} - A\vb{x}\|^2$ 取得最小值。
+
+\begin{theorem}[正交投影与\term{最小二乘正规方程}{Normal equations}]
+设 $A \in \mathbb{R}^{m \times n}$ 列满秩（$\Nullop(A) = \{\vb{0}\}$），$\vb{b} \in \mathbb{R}^m$。使 $\|\vb{b} - A\vb{x}\|^2$ 达到唯一最小值的\termzh{最小二乘解} $\hat{\vb{x}}$，满足误差向量 $\vb{e} = \vb{b} - A\hat{\vb{x}}$ 正交于 $\Colop(A)$（即 $\vb{e} \in \Nullop(A^T)$，见图 5.1(b)），从而唯一满足\termzh{正规方程}：
+$$A^T A \hat{\vb{x}} = A^T \vb{b} \implies \hat{\vb{x}} = (A^T A)^{-1} A^T \vb{b}.$$
+向量 $\vb{b}$ 在 $\Colop(A)$ 上的正交投影为 $\vb{p} = P\vb{b}$，其中\termzh{正交投影矩阵}
+$$P = A(A^T A)^{-1} A^T$$
+满足对称性 $P^T = P$ 与幂等性 $P^2 = P$。若先对 $A$ 作 $QR$ 分解（$A = QR$），则正规方程化简为上三角方程 $R\hat{\vb{x}} = Q^T \vb{b}$，且投影矩阵简化为 $P = QQ^T$。
+\end{theorem}
+
+\begin{proofbox}
+\begin{psteps}
+  \item 任取 $\vb{x} \in \mathbb{R}^n$，因 $A(\hat{\vb{x}} - \vb{x}) \in \Colop(A)$，由 $\vb{e} = \vb{b} - A\hat{\vb{x}} \perp \Colop(A)$ 及勾股定理得
+        $$\|\vb{b} - A\vb{x}\|^2 = \|\vb{e} + A(\hat{\vb{x}} - \vb{x})\|^2 = \|\vb{e}\|^2 + \|A(\hat{\vb{x}} - \vb{x})\|^2 \ge \|\vb{e}\|^2,$$
+        等号成立当且仅当 $A(\hat{\vb{x}} - \vb{x}) = \vb{0}$；由 $A$ 列满秩知 $\vb{x} = \hat{\vb{x}}$。
+  \item 正交条件 $\vb{b} - A\hat{\vb{x}} \perp \Colop(A)$ 等价于 $A$ 的各列与 $\vb{b} - A\hat{\vb{x}}$ 点积为零，即 $A^T(\vb{b} - A\hat{\vb{x}}) = \vb{0}$，移项得 $A^T A \hat{\vb{x}} = A^T \vb{b}$。
+  \item 证 $A^T A$ 可逆：若 $A^T A \vb{z} = \vb{0}$，左乘 $\vb{z}^T$ 得 $\|A\vb{z}\|^2 = \vb{z}^T A^T A \vb{z} = 0 \implies A\vb{z} = \vb{0}$；由 $A$ 列满秩得 $\vb{z} = \vb{0}$，故 $A^T A$ 可逆。\qedmark
+\end{psteps}
+\end{proofbox}
+
+\begin{example}[最小二乘法直线拟合]
+已知平面上三观测点 $(0, 1),\ (1, 1),\ (2, 3)$，求使残差平方和最小的拟合直线 $y = c + dt$。
+\end{example}
+
+\begin{solbox}
+\begin{psteps}
+  \item 代入三点得超定方程组 $A\vb{x} = \vb{b}$，其中 $A = \begin{bmatrix} 1 & 0 \\ 1 & 1 \\ 1 & 2 \end{bmatrix}$，$\vb{x} = \begin{bmatrix} c \\ d \end{bmatrix}$，$\vb{b} = \begin{bmatrix} 1 \\ 1 \\ 3 \end{bmatrix}$。
+  \item 计算正规方程系数矩阵与右端项：
+        $$A^T A = \begin{bmatrix} 1 & 1 & 1 \\ 0 & 1 & 2 \end{bmatrix} \begin{bmatrix} 1 & 0 \\ 1 & 1 \\ 1 & 2 \end{bmatrix} = \begin{bmatrix} 3 & 3 \\ 3 & 5 \end{bmatrix},\qquad A^T \vb{b} = \begin{bmatrix} 1 & 1 & 1 \\ 0 & 1 & 2 \end{bmatrix} \begin{bmatrix} 1 \\ 1 \\ 3 \end{bmatrix} = \begin{bmatrix} 5 \\ 7 \end{bmatrix}.$$
+  \item 解 $\begin{bmatrix} 3 & 3 \\ 3 & 5 \end{bmatrix} \begin{bmatrix} c \\ d \end{bmatrix} = \begin{bmatrix} 5 \\ 7 \end{bmatrix}$：两式相减得 $2d = 2 \implies d = 1$，回代得 $c = \frac{2}{3}$，故最佳拟合直线为 $y = \frac{2}{3} + t$。验证残差向量 $\vb{e} = \vb{b} - A\hat{\vb{x}} = \bigl(\frac{1}{3},\ -\frac{2}{3},\ \frac{1}{3}\bigr)^T$ 满足 $A^T \vb{e} = \vb{0}$。\qedmark
+\end{psteps}
+\end{solbox}
+
+%======================================================================
+% 目录排两页：第六章起换到第二页，续页不显示页眉页脚
+\addtocontents{toc}{\protect\newpage\protect\thispagestyle{empty}\protect\vspace*{3.15cm}}

@@ -1,0 +1,32 @@
+name: 内容或版式建议 / Suggestion
+description: 提出新课程建议、补充知识点、改进示意图或优化排版体验
+title: "[建议] "
+labels: ["enhancement"]
+body:
+  - type: dropdown
+    id: category
+    attributes:
+      label: 建议类型
+      options:
+        - 新增课程讲义
+        - 现有课程补充内容 / 例题 / 配图
+        - LaTeX 版式与模板改进
+        - 跨平台构建与文档改进
+    validations:
+      required: true
+
+  - type: textarea
+    id: detail
+    attributes:
+      label: 详细说明
+      description: 请描述希望新增或改进的内容与使用场景
+    validations:
+      required: true
+
+  - type: textarea
+    id: references
+    attributes:
+      label: 参考资料或示例（可选）
+      description: 如有推荐的参考教材、公开课或版式示例，欢迎补充
+    validations:
+      required: false

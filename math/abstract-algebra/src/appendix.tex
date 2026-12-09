@@ -1,0 +1,51 @@
+
+%======================================================================
+\newpage
+\appendixchaptrue
+\phantomsection
+\section*{附录\quad 核心概念与证明思路汇总}
+\addcontentsline{toc}{section}{\protect\numberline{附录}核心概念与证明思路汇总}
+\markboth{附录\quad 核心概念与证明思路汇总}{附录\quad 核心概念与证明思路汇总}
+%======================================================================
+
+\begin{center}
+{\small\heiti 表 2\quad 主要代数结构定义汇总}\par\vspace{5pt}
+\small
+\begin{tabularx}{\linewidth}{@{}l l L L@{}}
+\toprule
+\textbf{中文术语} & \textbf{英文术语} & \textbf{定义要点} & \textbf{关键前提与辨析} \\
+\midrule
+\textbf{等价关系} & Equivalence relation & 非空集 $A$ 上满足自反、对称、传递的二元关系 & 须写明非空集与全称量词；对称性写作 $aRb \Rightarrow bRa$ \\
+\textbf{群} & Group & 非空集配封闭二元运算，满足结合律、单位元与逆元 & 封闭性为二元运算自带前提 \\
+\textbf{环} & Ring & $(R,+)$ 为交换群，乘法满足结合律与左、右分配律 & 加法须交换；左、右分配律缺一不可 \\
+\textbf{整环} & Integral domain & 含单位元 $1 \neq 0$ 且无零因子的交换环 & 须同时具备交换性、$1 \neq 0$ 与无零因子 \\
+\textbf{域} & Field & 含单位元 $1 \neq 0$ 的交换环，且每个非零元有乘法逆元 & 仅要求非零元可逆（零元无乘法逆元） \\
+\textbf{子环} & Subring & 环 $R$ 的非空子集关于 $R$ 的原有运算构成环 & 判别条件：$S \neq \varnothing$，$a - b \in S$，$ab \in S$ \\
+\textbf{理想} & Ideal & 环 $R$ 的非空子集对减法封闭，且满足 $\forall\, r \in R,\ ra, ar \in I$ & $r$ 取遍整个环 $R$；左、右吸收均须验证 \\
+\textbf{群/环同构} & Isomorphism & 保持运算的双射（环同构同时保持加法与乘法） & 须兼具同态性与双射性（单射且满射） \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\newpage
+
+\begin{center}
+{\small\heiti 表 3\quad 常用证明与判定思路汇总}\par\vspace{5pt}
+\small
+\begin{tabularx}{\linewidth}{@{}l L l@{}}
+\toprule
+\textbf{命题类型} & \textbf{标准论证步骤} & \textbf{参考位置} \\
+\midrule
+判定等价关系 & 依次验证自反（$aRa$）、对称（$aRb \Rightarrow bRa$）、传递（$aRb, bRc \Rightarrow aRc$）；否定则给具体反例 & 定义 1.3 / 定理 1.1 \\
+判定集合成群 & 依次验证封闭性、结合律、求解并验证单位元、求解并验证逆元 & 定义 2.1 / 例 2.1 \\
+判定子群 $H \le G$ & 先证 $H \neq \varnothing$（常验证 $e \in H$），再任取 $a, b \in H$ 证 $ab^{-1} \in H$ & 定理 2.1 / 命题 2.2--2.3 \\
+证明 $a^m = e \iff n \mid m$ & ($\Leftarrow$) 代入 $m = nq$；($\Rightarrow$) 由带余除法 $m = nq + r$ 结合 $n$ 的最小性证 $r = 0$ & 定理 2.2 \\
+判定正规子群 $N \trianglelefteq G$ & 先证 $N \le G$，再任取 $g \in G,\ n \in N$ 证 $gng^{-1} \in N$ & 定理 3.3 / 定理 3.6 \\
+证明 $HN \le G$ 与 $N_1 N_2 \trianglelefteq G$ & 利用恒等插入 $h_2^{-1}h_2 = e$ 与 $g^{-1}g = e$ 构造共轭项 $h_2(n_1 n_2^{-1})h_2^{-1}$ 及 $(gn_1 g^{-1})(gn_2 g^{-1})$ & 命题 3.1 / 命题 3.2 \\
+证明商群同构 $G/K \cong \Imop f$ & 建立 $aK = bK \iff f(a) = f(b)$，依次验证良定义性、单射、满射与保运算 & 定理 3.7 \\
+判定给定运算成环 & 验证封闭性、$(R,\oplus)$ 为交换群（结合、交换、零元、负元）、$\circ$ 结合律及左、右分配律 & 定义 4.1 / 例 4.1 \\
+判定子环与理想 & 均先证非空（常验 $0$）及 $a - b$ 封闭；子环验 $ab \in S$，理想验 $\forall\, r \in R,\ ra, ar \in I$ & 定理 4.1 / 命题 4.1--4.2 \\
+证明 $\mathbb{Q}(\sqrt{2})$ 或 $\mathbb{Q}(\sqrt{3})$ 为域 & 验证含 $1 \neq 0$、减乘封闭（成子环）、由无理性证共轭因子非零，再分母有理化求逆元 & 命题 4.3 \\
+\bottomrule
+\end{tabularx}
+\end{center}

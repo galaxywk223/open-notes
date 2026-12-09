@@ -1,0 +1,164 @@
+
+%======================================================================
+\section{线性变换与矩阵运算}
+%======================================================================
+
+\subsection{线性变换的几何刻画与矩阵表示}
+
+以「\textbf{矩阵即线性变换}」为主线，可将矩阵定义、矩阵-向量乘法与矩阵乘法统一纳入空间映射的框架之中。
+
+\begin{definition}[\term{线性变换}{Linear transformation}]
+映射 $T: \mathbb{R}^n \to \mathbb{R}^m$ 称为向量空间之间的\termzh{变换}，几何上对应于空间中各点（向量终点）移动至其像点的整体形变。
+\begin{items}
+  \item \termzh{几何刻画}：变换 $T$ 为线性的，当且仅当同时满足：(i) 任意直线经变换后仍为直线（不发生弯曲）；(ii) \textbf{原点保持不动}（$T(\vb{0}) = \vb{0}$）。等价地，坐标网格经变换后保持\textbf{网格线平行且等距}。
+  \item \termzh{代数定义}：对任意向量 $\vb{u}, \vb{v} \in \mathbb{R}^n$ 与标量 $c \in \mathbb{R}$，满足
+        $$T(\vb{u} + \vb{v}) = T(\vb{u}) + T(\vb{v}) \quad\text{（可加性）},\qquad T(c\vb{v}) = c\,T(\vb{v}) \quad\text{（齐次性）}.$$
+\end{items}
+\end{definition}
+
+\begin{theorem}[线性变换由基向量的像唯一确定]
+设 $T: \mathbb{R}^2 \to \mathbb{R}^2$ 为线性变换。已知标准基向量 $\ivec, \jvec$ 的像坐标 $T(\ivec) = \begin{bmatrix} a \\ c \end{bmatrix}$ 与 $T(\jvec) = \begin{bmatrix} b \\ d \end{bmatrix}$，则平面上任意向量 $\vb{v} = \begin{bmatrix} x \\ y \end{bmatrix} = x\ivec + y\jvec$ 的像唯一确定为
+$$T(\vb{v}) = T(x\ivec + y\jvec) = x\,T(\ivec) + y\,T(\jvec) = x\begin{bmatrix} a \\ c \end{bmatrix} + y\begin{bmatrix} b \\ d \end{bmatrix} = \begin{bmatrix} ax + by \\ cx + dy \end{bmatrix}.$$
+\end{theorem}
+
+将 $T(\ivec)$ 与 $T(\jvec)$ 并排作为列向量，即构成编码该变换的 $2 \times 2$ \term{矩阵}{Matrix} $A$，上述线性合成即定义为\term{矩阵-向量乘法}{Matrix-vector multiplication}：
+$$A\vb{v} = \begin{bmatrix} a & b \\ c & d \end{bmatrix} \begin{bmatrix} x \\ y \end{bmatrix} = x\begin{bmatrix} a \\ c \end{bmatrix} + y\begin{bmatrix} b \\ d \end{bmatrix} = \begin{bmatrix} ax + by \\ cx + dy \end{bmatrix}.$$
+由此确立基本解释原则：矩阵的各列即各标准基向量在变换下的像；$A\vb{v}$ 是以 $\vb{v}$ 的各坐标为系数对 $A$ 的列向量作线性组合。
+
+% 图 2.1：线性变换网格对比（标准网格 -> 剪切 / 降维坍缩）
+\begin{center}
+\begin{tikzpicture}[>=Stealth, scale=0.64, font=\scriptsize]
+  % (a) 原始网格
+  \begin{scope}[shift={(0,0)}]
+    \foreach \k in {-2,-1,0,1,2} {
+      \draw[black!18, thin] (\k,-2) -- (\k,2);
+      \draw[black!18, thin] (-2,\k) -- (2,\k);
+    }
+    \draw[->, black!70] (-2.2,0) -- (2.3,0);
+    \draw[->, black!70] (0,-2.2) -- (0,2.3);
+    \fill[pattern=north east lines, pattern color=black!15] (0,0) rectangle (1,1);
+    \draw[->, line width=1.1pt] (0,0) -- (1,0) node[below] {$\ivec$};
+    \draw[->, line width=1.1pt] (0,0) -- (0,1) node[left] {$\jvec$};
+    \node at (0,-2.7) {(a) 标准网格 $I=\begin{bmatrix}1&0\\0&1\end{bmatrix}$};
+  \end{scope}
+
+  % (b) 剪切变换 [1 1; 0 1]
+  \begin{scope}[shift={(7.2,0)}]
+    \clip (-2.5,-2.3) rectangle (2.6,2.4);
+    \foreach \k in {-4,...,4} {
+      \draw[black!18, thin] (\k-2,-2) -- (\k+2,2);
+      \draw[black!18, thin] (-3,\k) -- (3,\k);
+    }
+    \draw[->, black!70] (-2.3,0) -- (2.4,0);
+    \draw[->, black!70] (0,-2.2) -- (0,2.2);
+    \fill[pattern=north east lines, pattern color=black!15] (0,0) -- (1,0) -- (2,1) -- (1,1) -- cycle;
+    \draw[->, line width=1.1pt] (0,0) -- (1,0) node[below] {$T(\ivec)$};
+    \draw[->, line width=1.1pt] (0,0) -- (1,1) node[above left=-1pt] {$T(\jvec)$};
+  \end{scope}
+  \node at (7.2,-2.7) {(b) 剪切 $S=\begin{bmatrix}1&1\\0&1\end{bmatrix}$};
+
+  % (c) 降维坍缩 [1 -2; 0.5 -1] -> 压缩至直线 y=0.5x
+  \begin{scope}[shift={(14.4,0)}]
+    \draw[black!15, thin] (-2,-2) grid (2,2);
+    \draw[->, black!70] (-2.2,0) -- (2.3,0);
+    \draw[->, black!70] (0,-2.2) -- (0,2.3);
+    \draw[line width=1.15pt, black!80] (-2,-1) -- (2,1);
+    \draw[->, line width=1.1pt] (0,0) -- (1,0.5) node[above left=-1pt] {$T(\ivec)$};
+    \draw[->, line width=1.1pt, dashed] (0,0) -- (-1.6,-0.8) node[above left=-1pt] {$T(\jvec)$};
+    \node at (0,-2.7) {(c) 列线性相关（二维退化为线）};
+  \end{scope}
+\end{tikzpicture}
+\par\vspace{3pt}{\small\heiti 图 2.1\quad 线性变换保持网格线平行等距与原点不动；列线性相关时像空间降维}
+\end{center}
+
+\begin{example}[典型二维线性变换的矩阵构造]
+\begin{items}
+  \item \textbf{由基向量的像求矩阵}：设线性变换 $T$ 将 $\ivec$ 映至 $\begin{bmatrix} 1 \\ -2 \end{bmatrix}$，将 $\jvec$ 映至 $\begin{bmatrix} 3 \\ 0 \end{bmatrix}$，则对应矩阵 $A = \begin{bmatrix} 1 & 3 \\ -2 & 0 \end{bmatrix}$。向量 $\vb{v} = \begin{bmatrix} -1 \\ 2 \end{bmatrix} = -\ivec + 2\jvec$ 的像为
+        $$A\vb{v} = (-1)\begin{bmatrix} 1 \\ -2 \end{bmatrix} + 2\begin{bmatrix} 3 \\ 0 \end{bmatrix} = \begin{bmatrix} 5 \\ 2 \end{bmatrix}.$$
+  \item \textbf{逆时针旋转}：旋转 $90^\circ$ 将 $\ivec \mapsto \begin{bmatrix} 0 \\ 1 \end{bmatrix}$、$\jvec \mapsto \begin{bmatrix} -1 \\ 0 \end{bmatrix}$，得 $R_{90^\circ} = \begin{bmatrix} 0 & -1 \\ 1 & 0 \end{bmatrix}$。一般地，逆时针旋转 $\theta$ 角的旋转矩阵为
+        $$R_\theta = \begin{bmatrix} \cos\theta & -\sin\theta \\ \sin\theta & \cos\theta \end{bmatrix}.$$
+  \item \textbf{水平剪切（Shear）}：保持 $\ivec \mapsto \begin{bmatrix} 1 \\ 0 \end{bmatrix}$ 不变，将 $\jvec \mapsto \begin{bmatrix} 1 \\ 1 \end{bmatrix}$，得剪切矩阵 $S = \begin{bmatrix} 1 & 1 \\ 0 & 1 \end{bmatrix}$。
+  \item \textbf{降维退化}：若 $T(\ivec)$ 与 $T(\jvec)$ 线性相关（共线），则整个二维平面被压缩至二者张成的一维直线上（图 2.1(c)）。
+\end{items}
+\end{example}
+
+\begin{remark}[非线性变换的典型反例]
+平移变换 $f(\vb{x}) = \vb{x} + \vb{b}$（$\vb{b} \neq \vb{0}$）虽保持直线为直线，但改变了原点位置，故非线性变换（属\term{仿射变换}{Affine transformation}）。此外，仅验证水平与竖直网格线保持为直线不足以保证线性性，因对角直线仍可能发生弯曲；严格判定须验证可加性与齐次性。
+\end{remark}
+
+\subsection{矩阵乘法与线性变换复合}
+
+对向量 $\vb{v}$ 先施加线性变换 $A$，再对其像施加线性变换 $B$，总体映射仍为线性变换，称为 $A$ 与 $B$ 的\term{复合}{Composition}。
+
+\begin{definition}[\term{矩阵乘法}{Matrix multiplication}]
+设 $A \in \mathbb{R}^{n \times p}$（表示 $\mathbb{R}^p \to \mathbb{R}^n$），$B \in \mathbb{R}^{m \times n}$（表示 $\mathbb{R}^n \to \mathbb{R}^m$）。乘积矩阵 $C = BA \in \mathbb{R}^{m \times p}$ 定义为满足对一切 $\vb{v} \in \mathbb{R}^p$ 均有
+$$(BA)\vb{v} = B(A\vb{v})$$
+的唯一矩阵。因函数记于自变量左侧，乘积 $BA$ 按\textbf{自右向左}顺序作用：先施加右侧变换 $A$，再施加左侧变换 $B$。
+\end{definition}
+
+追踪第 $j$ 个标准基向量 $\vb{e}_j$ 的像：$\vb{e}_j$ 经 $A$ 映至 $A$ 的第 $j$ 列 $\vb{a}_j$，再经 $B$ 映至 $B\vb{a}_j$。由此直接导出矩阵乘法的列视角公式：
+$$B \begin{bmatrix} | & & | \\ \vb{a}_1 & \cdots & \vb{a}_p \\ | & & | \end{bmatrix} = \begin{bmatrix} | & & | \\ B\vb{a}_1 & \cdots & B\vb{a}_p \\ | & & | \end{bmatrix}.$$
+对二阶矩阵展开即得
+$$\begin{bmatrix} a & b \\ c & d \end{bmatrix} \begin{bmatrix} e & f \\ g & h \end{bmatrix} = \begin{bmatrix} ae + bg & af + bh \\ ce + dg & cf + dh \end{bmatrix}.$$
+
+\begin{example}[矩阵乘法的复合计算与非交换性]
+\begin{items}
+  \item \textbf{变换复合计算}：设 $M_1 = \begin{bmatrix} 1 & -2 \\ 1 & 0 \end{bmatrix}$，$M_2 = \begin{bmatrix} 0 & 2 \\ 1 & 0 \end{bmatrix}$，求先施 $M_1$ 再施 $M_2$ 的复合矩阵 $M_2 M_1$。
+  \item \textbf{非交换性验证}：比较「先旋转 $90^\circ$ 再剪切」$S R_{90^\circ}$ 与「先剪切再旋转 $90^\circ$」$R_{90^\circ} S$。
+\end{items}
+\end{example}
+
+\begin{solbox}
+\begin{psteps}
+  \item 追踪基向量的像：$\ivec \xrightarrow{M_1} \begin{bmatrix} 1 \\ 1 \end{bmatrix} \xrightarrow{M_2} 1\begin{bmatrix} 0 \\ 1 \end{bmatrix} + 1\begin{bmatrix} 2 \\ 0 \end{bmatrix} = \begin{bmatrix} 2 \\ 1 \end{bmatrix}$；$\jvec \xrightarrow{M_1} \begin{bmatrix} -2 \\ 0 \end{bmatrix} \xrightarrow{M_2} (-2)\begin{bmatrix} 0 \\ 1 \end{bmatrix} + 0\begin{bmatrix} 2 \\ 0 \end{bmatrix} = \begin{bmatrix} 0 \\ -2 \end{bmatrix}$。拼为两列即得
+        $$M_2 M_1 = \begin{bmatrix} 2 & 0 \\ 1 & -2 \end{bmatrix}.$$
+  \item 先旋转再剪切：$\ivec \mapsto \begin{bmatrix} 0 \\ 1 \end{bmatrix} \mapsto \begin{bmatrix} 1 \\ 1 \end{bmatrix}$，$\jvec \mapsto \begin{bmatrix} -1 \\ 0 \end{bmatrix} \mapsto \begin{bmatrix} -1 \\ 0 \end{bmatrix}$，得 $S R_{90^\circ} = \begin{bmatrix} 1 & -1 \\ 1 & 0 \end{bmatrix}$。先剪切再旋转：$\ivec \mapsto \begin{bmatrix} 1 \\ 0 \end{bmatrix} \mapsto \begin{bmatrix} 0 \\ 1 \end{bmatrix}$，$\jvec \mapsto \begin{bmatrix} 1 \\ 1 \end{bmatrix} \mapsto \begin{bmatrix} -1 \\ 1 \end{bmatrix}$，得 $R_{90^\circ} S = \begin{bmatrix} 0 & -1 \\ 1 & 1 \end{bmatrix}$。两者不等，故\textbf{矩阵乘法一般不满足交换律}（$AB \neq BA$）。\qedmark
+\end{psteps}
+\end{solbox}
+
+\begin{theorem}[矩阵乘法的结合律与分配律]
+当矩阵尺寸相容时，矩阵乘法满足\termzh{结合律} $(AB)C = A(BC)$，且满足左、右\termzh{分配律}：
+$$A(B + C) = AB + AC,\qquad (A + B)C = AC + BC.$$
+\end{theorem}
+
+\begin{proofbox}
+以结合律为例：对任意向量 $\vb{v}$，$(AB)C$ 与 $A(BC)$ 均表示依次施加线性变换 $C$、$B$、$A$ 所得的复合映射。由于映射复合天然满足结合律，两矩阵对一切输入向量产生相同输出，故 $(AB)C = A(BC)$。\qedmark
+\end{proofbox}
+
+\subsection{三维线性变换}
+
+二维线性变换的矩阵构造可直接推广至三维及高维空间。在 $\mathbb{R}^3$ 中，线性变换由三个标准基向量 $\ivec = (1,0,0)^T$、$\jvec = (0,1,0)^T$、$\kvec = (0,0,1)^T$ 的像唯一决定，将三者像坐标按列排列即得 $3 \times 3$ 矩阵。
+
+\begin{example}[三维空间绕 $y$ 轴旋转 $90^\circ$]
+在右手直角坐标系中，绕 $y$ 轴旋转 $90^\circ$（使正 $z$ 轴转至正 $x$ 轴方向）将 $\ivec \mapsto (0,0,-1)^T$、$\jvec \mapsto (0,1,0)^T$、$\kvec \mapsto (1,0,0)^T$，对应矩阵为
+$$R_y(90^\circ) = \begin{bmatrix} 0 & 0 & 1 \\ 0 & 1 & 0 \\ -1 & 0 & 0 \end{bmatrix}.$$
+在计算机图形学与机器人运动学中，一般三维旋转常分解为绕各坐标轴的基本旋转矩阵之乘积。
+\end{example}
+
+\subsection{矩阵乘法的四种视角、转置与分块}
+
+为便于处理矩阵分解（$LU$、$QR$、特征分解与 SVD）及高维张量运算，矩阵乘法 $C = AB$（$A \in \mathbb{R}^{m \times n},\ B \in \mathbb{R}^{n \times p}$）具有四种等价展开视角。
+
+\begin{property}[矩阵乘法 $C = AB$ 的四种等价展开]
+\begin{items}
+  \item \termzh{元素点积视角}：$c_{ij} = \sum_{k=1}^n a_{ik} b_{kj}$（$A$ 第 $i$ 行与 $B$ 第 $j$ 列的点积）。
+  \item \termzh{列组合视角}：$C$ 的第 $j$ 列 $= A \vb{b}_j$，即 $A$ 的各列以 $B$ 第 $j$ 列为系数的线性组合。
+  \item \termzh{行组合视角}：$C$ 的第 $i$ 行 $= (\text{$A$ 的第 $i$ 行}) B$，即 $B$ 的各行以 $A$ 第 $i$ 行为系数的线性组合（初等行变换的理论基础）。
+  \item \termzh{秩一外积展开（列乘行之和）}：记 $A$ 的列为 $\vb{a}_1, \dots, \vb{a}_n$，$B$ 的行为 $\vb{r}_1^T, \dots, \vb{r}_n^T$，则
+        $$AB = \sum_{k=1}^{n} \vb{a}_k \vb{r}_k^T.$$
+        每项 $\vb{a}_k \vb{r}_k^T$ 为秩至多为 $1$ 的 $m \times p$ 矩阵。该展开是奇异值低秩逼近与低秩参数化（如 LoRA）的代数基础。
+\end{items}
+\end{property}
+
+\begin{definition}[\term{转置}{Transpose}与\term{对称矩阵}{Symmetric matrix}]
+将 $m \times n$ 矩阵 $A = (a_{ij})$ 的行与列互换所得的 $n \times m$ 矩阵称为 $A$ 的\termzh{转置}，记作 $A^T$，满足 $(A^T)_{ij} = a_{ji}$。若方阵满足 $A^T = A$，称为\termzh{对称矩阵}；若 $A^T = -A$，称为\termzh{反对称矩阵}。
+\end{definition}
+
+\begin{property}[转置与分块矩阵运算律]
+\begin{items}
+  \item $(A^T)^T = A$，$(A + B)^T = A^T + B^T$，$(cA)^T = cA^T$；
+  \item \termzh{乘积转置律}：$(AB)^T = B^T A^T$（与逆矩阵 $(AB)^{-1} = B^{-1}A^{-1}$ 均反序）；
+  \item \termzh{内积伴随性质}：对任意 $\vb{x} \in \mathbb{R}^n,\ \vb{y} \in \mathbb{R}^m$，恒有 $(A\vb{x}) \cdot \vb{y} = \vb{x} \cdot (A^T \vb{y})$；
+  \item \termzh{分块乘法}：当 $A$ 的列分块方式与 $B$ 的行分块方式一致时，分块矩阵可按普通矩阵乘法规则运算，例如 $\begin{bmatrix} A_1 & A_2 \end{bmatrix} \begin{bmatrix} B_1 \\ B_2 \end{bmatrix} = A_1 B_1 + A_2 B_2$。
+\end{items}
+\end{property}

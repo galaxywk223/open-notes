@@ -1,0 +1,57 @@
+% 白底扉页
+\newcommand{\coverspaced}[2]{{\xeCJKsetup{CJKglue=\hskip #1}#2}}
+\newcommand{\coverart}{}
+\newcommand{\makecover}[3]{%
+  \pagenumbering{Roman}%
+  \thispagestyle{empty}%
+  \begin{center}
+    \vspace*{0.16\textheight}
+    {\heiti\fontsize{42}{52}\selectfont\mbox{\coverspaced{0.22em}{#1}}\par}
+    \vspace{0.9cm}
+    {\fontsize{15}{19}\selectfont\scshape #2\par}
+    \vspace{0.9cm}
+    {\color{accent}\rule{2.4cm}{0.8pt}\par}
+    \vspace{0.9cm}
+    {\kaishu\fontsize{19}{24}\selectfont\coverspaced{0.6em}{课程讲义}\par}
+    \vspace{1.4cm}
+    {\fontsize{13}{16}\selectfont #3\par}
+  \end{center}
+  \clearpage
+}
+
+% ---------- 彩色封皮（B 版：主色底 + 深色标题块 + 本课线条图案；封面只放书名与图形） ----------
+% 用法：\begin{document} 后先 \makefrontcover{课程名}{English Title}{YYYY 年 M 月}，再 \makecover（白底页改作扉页）与 \makecontents；
+% 正文结束后、\end{document} 之前写 \makebackcover{课程名}{内容简介}。
+% 封面图案：在 \begin{document} 前用 \renewcommand{\coverpattern}{...} 画本课线条图案（单位 cm，区域 16.4×18.5，原点为左下角，线条用 cpl 样式，超出部分自动裁掉）；
+% 封面只放中英文书名与图形，第三个参数（日期）只出现在扉页；封底为深色块内的内容简介。
+% 封面、封底不显示页码，也不计入页脚「共 N 页」（总页数由 \bodytotal 只计正文）。
+\makeatletter
+\newcommand{\bodytotal}{\@ifundefined{bodylastpage}{\pageref*{LastPage}}{\bodylastpage}}
+\newcommand{\coverartdark}{}
+\newcommand{\coverpattern}{}
+\colorlet{coverblock}{black!82}
+\tikzset{cpl/.style={white,opacity=0.55,line width=0.45pt}}
+\newcommand{\makefrontcover}[3]{%
+  \pagenumbering{alph}\thispagestyle{empty}%
+  \begin{tikzpicture}[remember picture,overlay]
+    \fill[accent] (current page.south west) rectangle (current page.north east);
+    \fill[coverblock] ([shift={(2.3cm,-3.0cm)}]current page.north west) rectangle ([shift={(-2.3cm,-8.2cm)}]current page.north east);
+    \node[anchor=west,text=white,align=left,inner sep=0pt,text width=14cm] at ([shift={(3.4cm,-5.6cm)}]current page.north west) {%
+      {\heiti\fontsize{38}{46}\selectfont #1\par}\vspace{0.55cm}%
+      {\fontsize{13}{16}\selectfont\color{white!80!black}#2\par}};
+    \begin{scope}[shift={([shift={(2.3cm,2.6cm)}]current page.south west)}]
+      \clip (0,0) rectangle (16.4,18.5);
+      \coverpattern
+    \end{scope}
+  \end{tikzpicture}\null\clearpage}
+\newcommand{\makebackcover}[2]{%
+  \clearpage
+  \immediate\write\@auxout{\noexpand\gdef\noexpand\bodylastpage{\the\numexpr\value{page}-1\relax}}%
+  \thispagestyle{empty}%
+  \begin{tikzpicture}[remember picture,overlay]
+    \fill[accent] (current page.south west) rectangle (current page.north east);
+    \node[anchor=north,fill=coverblock,text=white,text width=14.2cm,inner xsep=1.1cm,inner ysep=1.0cm,align=flush left,
+      font=\fontsize{12.5}{24}\selectfont] at ([yshift=-3.0cm]current page.north)
+      {{\heiti\fontsize{15}{20}\selectfont 内容简介\par}\vspace{0.5cm}#2};
+  \end{tikzpicture}\null\clearpage}
+\makeatother

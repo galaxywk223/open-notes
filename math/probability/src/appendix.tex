@@ -1,0 +1,79 @@
+
+%======================================================================
+\newpage
+\appendixchaptrue
+\phantomsection
+\section*{附录\quad 常用分布与核心概念汇总}
+\addcontentsline{toc}{section}{\protect\numberline{附录}常用分布与核心概念汇总}
+\markboth{附录\quad 常用分布与核心概念汇总}{附录\quad 常用分布与核心概念汇总}
+
+{\centering\small\heiti 表 1\quad 常用分布的分布律（密度）、期望、方差与矩母函数\par}\vspace{5pt}
+{\small\linespread{1.15}\selectfont\setlength{\tabcolsep}{5pt}\renewcommand{\arraystretch}{1.3}\relpenalty=500 \binoppenalty=700
+\begin{xltabular}{\linewidth}{@{}l L l l l@{}}
+\toprule
+\textbf{分布} & \textbf{分布律或密度} & \textbf{期望} & \textbf{方差} & \textbf{矩母函数} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{分布} & \textbf{分布律或密度} & \textbf{期望} & \textbf{方差} & \textbf{矩母函数} \\
+\midrule
+\endhead
+两点 & $P(X=1)=p,\ P(X=0)=1-p$ & $p$ & $p(1-p)$ & $1-p+pe^t$ \\[3pt]
+$\Bin(n,p)$ & $\binom nkp^k(1-p)^{n-k}$，$k=0,\dots,n$ & $np$ & $np(1-p)$ & $(1-p+pe^t)^n$ \\[3pt]
+$\Pois(\lambda)$ & $\frac{\lambda^k}{k!}e^{-\lambda}$，$k=0,1,\dots$ & $\lambda$ & $\lambda$ & $e^{\lambda(e^t-1)}$ \\[3pt]
+$\Geo(p)$ & $(1-p)^{k-1}p$，$k=1,2,\dots$ & $\frac1p$ & $\frac{1-p}{p^2}$ & $\frac{pe^t}{1-(1-p)e^t}$ \\[3pt]
+负二项 & $\binom{k-1}{r-1}p^r(1-p)^{k-r}$，$k\ge r$ & $\frac rp$ & $\frac{r(1-p)}{p^2}$ & $\Big(\frac{pe^t}{1-(1-p)e^t}\Big)^r$ \\[3pt]
+$\Hyp(n,M,N)$ & $\binom Mk\binom{N-M}{n-k}\big/\binom Nn$ & $\frac{nM}{N}$ & $\frac{nM}{N}\big(1-\frac MN\big)\frac{N-n}{N-1}$ & \text{（略）} \\[3pt]
+$\Unif(a,b)$ & $\frac{1}{b-a}$，$a<x<b$ & $\frac{a+b}2$ & $\frac{(b-a)^2}{12}$ & $\frac{e^{bt}-e^{at}}{(b-a)t}$ \\[3pt]
+$\Expo(\lambda)$ & $\lambda e^{-\lambda x}$，$x>0$ & $\frac1\lambda$ & $\frac1{\lambda^2}$ & $\frac{\lambda}{\lambda-t}$，$t<\lambda$ \\[3pt]
+$\Gammadist(\alpha,\lambda)$ & $\frac{\lambda^\alpha}{\Gamma(\alpha)}x^{\alpha-1}e^{-\lambda x}$，$x>0$ & $\frac\alpha\lambda$ & $\frac{\alpha}{\lambda^2}$ & $\big(\frac{\lambda}{\lambda-t}\big)^\alpha$，$t<\lambda$ \\[3pt]
+$\Norm(\mu,\sigma^2)$ & $\frac{1}{\sqrt{2\pi}\sigma}e^{-(x-\mu)^2/(2\sigma^2)}$ & $\mu$ & $\sigma^2$ & $e^{\mu t+\sigma^2t^2/2}$ \\[3pt]
+$\Betadist(a,b)$ & $\frac{1}{\Betafn(a,b)}x^{a-1}(1-x)^{b-1}$，$0<x<1$ & $\frac{a}{a+b}$ & $\frac{ab}{(a+b)^2(a+b+1)}$ & \text{（略）} \\[3pt]
+$\chi^2(n)$ & $\frac{1}{2^{n/2}\Gamma(n/2)}x^{n/2-1}e^{-x/2}$，$x>0$ & $n$ & $2n$ & $(1-2t)^{-n/2}$，$t<\frac12$ \\[3pt]
+$t(n)$ & $\frac{\Gamma(\frac{n+1}2)}{\sqrt{n\pi}\Gamma(\frac n2)}\big(1+\frac{x^2}n\big)^{-\frac{n+1}2}$ & $0$（$n>1$） & $\frac n{n-2}$（$n>2$） & 不存在 \\[3pt]
+柯西 & $\frac{1}{\pi(1+x^2)}$ & 不存在 & 不存在 & 不存在 \\
+\bottomrule
+\end{xltabular}}
+
+\vspace{8pt}
+{\centering\small\heiti 表 2\quad 核心概念中英对照、要点与求解思路\par}\vspace{5pt}
+{\footnotesize\linespread{1.2}\selectfont\setlength{\tabcolsep}{6pt}\relpenalty=500 \binoppenalty=700
+\begin{xltabular}{\linewidth}{@{}>{\raggedright\arraybackslash}p{1.9cm} >{\raggedright\arraybackslash}p{2.6cm} L L@{}}
+\toprule
+\textbf{中文术语} & \textbf{英文术语} & \textbf{定义要点} & \textbf{直观含义与求解思路} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{中文术语} & \textbf{英文术语} & \textbf{定义要点} & \textbf{直观含义与求解思路} \\
+\midrule
+\endhead
+概率空间 & Probability space & $(\Omega,\sigalg,P)$；非负、规范、可列可加 & 频率性质的公理化；概率为零不等于不可能 \\[2pt]
+条件概率 & Conditional probability & $P(A\mid B)=P(AB)/P(B)$ & 把样本空间缩小为 $B$ 再归一化 \\[2pt]
+全概率公式 & Law of total probability & $P(A)=\sum_iP(B_i)P(A\mid B_i)$ & 分情况讨论，按情形概率加权 \\[2pt]
+贝叶斯公式 & Bayes' theorem & 后验 $\propto$ 先验 $\times$ 似然 & 面积图：证据切割可能性空间；先设想具体人数再计数 \\[2pt]
+贝叶斯因子 & Bayes factor & $P(E\mid H)/P(E\mid\overline H)$ & 后验赔率 $=$ 先验赔率 $\times$ 贝叶斯因子 \\[2pt]
+独立 & Independence & $P(AB)=P(A)P(B)$ & 与互斥不同；两两独立不蕴含相互独立 \\[2pt]
+分布函数 & CDF & $F(x)=P(X\le x)$ & 单调不减、右连续、两端极限 $0,1$ \\[2pt]
+概率密度 & PDF & $P(a<X\le b)=\int_a^bf$ & 柱面积表示概率；密度是单位长度上的概率 \\[2pt]
+二项分布 & Binomial distribution & $n$ 重伯努利试验的成功次数 & 示性变量之和；$n$ 大 $p$ 小时用泊松近似 \\[2pt]
+正态分布 & Normal distribution & $\frac1{\sqrt{2\pi}\sigma}e^{-(x-\mu)^2/(2\sigma^2)}$ & 先标准化再查 $\Phi$；$3\sigma$ 法则 \\[2pt]
+高斯积分 & Gaussian integral & $\int e^{-x^2}\dd x=\sqrt\pi$ & 升维后旋转对称：圆柱壳得 $\pi$，平行切片得 $I^2$ \\[2pt]
+卷积 & Convolution & $(f*g)(s)=\int f(x)g(s-x)\dd x$ & 独立和的分布；联合分布沿对角线切片 \\[2pt]
+数学期望 & Expectation & $\sum x_kp_k$ 或 $\int xf(x)\dd x$ & 分布的质心；线性性不需独立 \\[2pt]
+方差 & Variance & $\E(X-\E X)^2=\E X^2-(\E X)^2$ & 独立时方差相加，标准差按 $\sqrt n$ 增长 \\[2pt]
+相关系数 & Correlation coefficient & $\Cov(X,Y)/(\sigma_X\sigma_Y)$ & 中心化变量夹角的余弦；只度量线性关系 \\[2pt]
+矩母函数 & MGF & $M(t)=\E e^{tX}$ & 卷积化为乘积；唯一性与连续性 \\[2pt]
+切比雪夫不等式 & Chebyshev's inequality & $P(|X-\mu|\ge\varepsilon)\le\sigma^2/\varepsilon^2$ & 普适但粗糙；证明大数定律 \\[2pt]
+大数定律 & Law of large numbers & $\Xbar_n\toP\mu$ & 频率稳定于概率；不意味着「补偿」 \\[2pt]
+中心极限定理 & Central limit theorem & $\frac{S_n-n\mu}{\sigma\sqrt n}\tod\Norm(0,1)$ & 独立、同分布、方差有限；正态是「相加再标准化」的不动点 \\[2pt]
+统计量 & Statistic & 不含未知参数的样本函数 & $\Xbar$、$S^2$（除以 $n-1$ 才无偏） \\[2pt]
+抽样分布 & Sampling distribution & $\chi^2$、$t$、$F$ 分布 & 正态总体下 $\Xbar$ 与 $S^2$ 独立；正交变换去掉一个自由度 \\[2pt]
+最大似然估计 & MLE & 使 $L(\theta)=\prod f(x_i;\theta)$ 最大 & 取对数求导；边界与不可导情形直接分析；对应交叉熵与最小二乘 \\[2pt]
+无偏、有效、相合 & Unbiased, efficient, consistent & $\E\hat\theta=\theta$；方差小；$\hat\theta_n\toP\theta$ & 均方误差 $=$ 方差 $+$ 偏差平方 \\[2pt]
+置信区间 & Confidence interval & $P(\hat\theta_L<\theta<\hat\theta_U)\ge1-\alpha$ & 枢轴量法；概率陈述的对象是随机区间 \\[2pt]
+假设检验 & Hypothesis testing & 控制第一类错误概率 $\le\alpha$ & 拒绝 $H_0$ 是有力结论，不拒绝只是证据不足 \\[2pt]
+$p$ 值 & p-value & $H_0$ 下至少同样极端的概率 & 不是 $H_0$ 为真的概率；$p\le\alpha$ 时拒绝 \\[2pt]
+共轭先验 & Conjugate prior & $\Betadist(a,b)\to\Betadist(a+k,b+n-k)$ & 先验参数即设想的成功与失败次数 \\[2pt]
+继承法则 & Rule of succession & $\frac{k+1}{n+2}$ & 均匀先验下后验均值；小样本时比 $\frac kn$ 稳健 \\[2pt]
+\bottomrule
+\end{xltabular}}

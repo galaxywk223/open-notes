@@ -1,0 +1,21 @@
+% ---------- 全书体系页（B 版式：纵向主干 + 两侧分支） ----------
+% 用法：第一章之前写 \begin{overview}{图题} <tikzpicture> \end{overview}；版心宽 16.4cm，主干中线取 x=8.2，分支中心取 x=2.45 / 13.95
+% \ovspine{结构名}{一句话刻画}{所属章}：主色实底白字主干节点；\ovbranch{标题}{节号}{要点}：浅底分支框
+\tikzset{
+  ovspine/.style={fill=accent,text=white,rounded corners=3pt,align=flush center,text width=4.6cm,
+                  inner sep=6pt,font=\small},
+  ovbranch/.style={fill=accentpale,rounded corners=2.5pt,align=flush left,text width=4.55cm,
+                   inner sep=5pt,font=\footnotesize},
+  ovlink/.style={draw=accentsoft,line width=0.8pt},
+  ovarrow/.style={->,>=Stealth,draw=accent,line width=1pt},
+  ovnote/.style={font=\kaishu\footnotesize,text=accent!80!black,align=flush left,text width=2.25cm},
+  ovdash/.style={->,>=Stealth,draw=accent!70,dashed,line width=0.7pt},
+  ovtag/.style={font=\scriptsize,text=accent!80!black}}
+\newcommand{\ovspine}[3]{{\heiti\large\mbox{#1}}\\[1pt]{\footnotesize #2}\\[-1pt]{\scriptsize\color{white!80!accent}#3}}
+\newcommand{\ovbranch}[3]{{\heiti\small\mbox{#1}}\hfill{\scriptsize\color{accent}#2}\\[1pt]#3}
+\newenvironment{overview}[1]{%
+  \clearpage\thispagestyle{chapteropen}%
+  \vspace*{0.2cm}{\raggedright\heiti\fontsize{24}{30}\selectfont\color{accent!85!black}全书体系\par}%
+  \vspace{6pt}{\color{accentsoft}\rule{\linewidth}{0.6pt}}\par\vspace{0.7cm}%
+  \def\ovcaption{#1}\begin{center}}%
+  {\end{center}\par\vspace{0.4cm}{\centering\small\heiti 图 1\quad\ovcaption\par}\vspace*{\fill}\clearpage}

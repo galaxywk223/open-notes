@@ -1,0 +1,92 @@
+
+%======================================================================
+\newpage
+\section{度量空间与点集}
+%======================================================================
+
+\subsection{度量空间、邻域与点集分类}
+
+\begin{definition}[\termzh{度量空间}与\termzh{邻域}]
+设 $X$ 为非空集合。若映射 $\rho: X \times X \to \mathbb{R}$ 对任意 $x, y, z \in X$ 满足以下三条\termzh{距离公理}：
+\begin{items}
+  \item \termzh{正定性}：$\rho(x, y) \ge 0$，且 $\rho(x, y) = 0 \iff x = y$；
+  \item \termzh{对称性}：$\rho(x, y) = \rho(y, x)$；
+  \item \termzh{三角不等式}：$\rho(x, y) \le \rho(x, z) + \rho(z, y)$，
+\end{items}
+则称 $\rho$ 为 $X$ 上的\termzh{距离（度量）}，称 $(X, \rho)$ 为\termzh{度量空间}。对 $x_0 \in X$ 与 $\delta > 0$，称开球
+$$U(x_0, \delta) = \{ x \in X \mid \rho(x, x_0) < \delta \}$$
+为点 $x_0$ 的\termzh{$\delta$ 邻域}。
+\end{definition}
+
+\begin{remark}
+同一集合上可赋予多种不同度量（例如 $\mathbb{R}^n$ 上除欧氏距离 $\sqrt{\sum(x_i - y_i)^2}$ 外，还可定义 $\sum |x_i - y_i|$ 或 $\max_i |x_i - y_i|$）。特别地，任意非空集合 $X$ 上的\termzh{离散度量}定义为 $\rho(x, y) = 0$（$x = y$）及 $\rho(x, y) = 1$（$x \neq y$），在此度量下 $U(x_0, \frac{1}{2}) = \{x_0\}$。
+\end{remark}
+
+\begin{definition}[\termzh{内点}、\termzh{聚点}、\termzh{孤立点}、\termzh{界点}与\termzh{闭包}]
+设 $(X, \rho)$ 为度量空间，$A \subseteq X$，$x_0 \in X$。
+\begin{items}
+  \item \termzh{内点}：存在 $\delta > 0$ 使得 $U(x_0, \delta) \subseteq A$。$A$ 的全体内点构成\termzh{内部（内核）}，记作 $A^\circ$。
+  \item \termzh{聚点（极限点）}：对任意 $\delta > 0$，去心邻域 $U(x_0, \delta) \setminus \{x_0\}$ 与 $A$ 的交集非空（即含有 $A$ 中异于 $x_0$ 的点）。$A$ 的全体聚点构成\termzh{导集}，记作 $A'$。聚点未必属于 $A$。
+  \item \termzh{孤立点}：$x_0 \in A$ 且 $x_0 \notin A'$（即存在 $\delta > 0$ 使 $U(x_0, \delta) \cap A = \{x_0\}$）。孤立点必属于 $A$；$A$ 中任一点非聚点即孤立点。
+  \item \termzh{界点}：对任意 $\delta > 0$，$U(x_0, \delta)$ 中既有 $A$ 的点，又有 $A^c$ 的点。全体界点构成\termzh{边界} $\partial A$。
+  \item \termzh{闭包}：定义为 $\overline{A} = A \cup A'$。任意集合的闭包必为闭集，且是包含 $A$ 的最小闭集。
+\end{items}
+\end{definition}
+
+\begin{example}[平面曲线点集的内核与导集]
+求 $\mathbb{R}^2$ 中下列集合的内核 $E^\circ$ 与导集 $E'$：
+\begin{items}
+  \item $E_1 = \{ (x, y) \in \mathbb{R}^2 \mid y = \sin x \}$（类似地，$y = x^2$）；
+  \item $E_2 = \{ (x, y) \in \mathbb{R}^2 \mid y = f(x) \}$，其中 $f(x) = \sin\frac{1}{x}$（$x \neq 0$），$f(0) = 0$。
+\end{items}
+\end{example}
+
+\begin{solbox}
+\begin{psteps}
+  \item 对 $E_1$ 中任一点 $(x_0, \sin x_0)$ 及任意 $\delta > 0$，点 $(x_0, \sin x_0 + \delta/2)$ 落在开圆盘 $U\bigl((x_0, \sin x_0), \delta\bigr)$ 内但不属于 $E_1$，故 $E_1$ 无内点，即 $E_1^\circ = \varnothing$。由 $\sin x$ 的连续性可知：曲线上每一点均为聚点（取 $x_k = x_0 + 1/k \to x_0$），且若 $(x_k, \sin x_k) \to (x_0, y_0)$ 则必有 $y_0 = \sin x_0$，故 $E_1' = E_1$。
+  \item 同理，$E_2$ 为平面曲线，不含任何二维开圆盘，故 $E_2^\circ = \varnothing$。求导集 $E_2'$ 时分 $x_0 \neq 0$ 与 $x_0 = 0$ 讨论：当 $x_0 \neq 0$ 时 $\sin\frac{1}{x}$ 连续，曲线上各点皆为聚点；当 $x_0 = 0$ 时，对任意 $y \in [-1, 1]$，取 $x_k = \bigl(2k\pi + \arcsin y\bigr)^{-1} \to 0$，有 $(x_k, \sin\frac{1}{x_k}) = (x_k, y) \to (0, y)$，而对 $|y| > 1$ 则因 $|\sin\frac{1}{x}| \le 1$ 不可能为极限点。因此
+        $$E_2' = \Bigl\{ \Bigl(x, \sin\frac{1}{x}\Bigr) \;\Big|\; x \neq 0 \Bigr\} \cup \bigl\{ (0, y) \mid -1 \le y \le 1 \bigr\}.$$
+        \qedmark
+\end{psteps}
+\end{solbox}
+
+\subsection{开集、闭集、完备集与康托尔三分集}
+
+\begin{definition}[\termzh{开集}、\termzh{闭集}、\termzh{自密集}与\termzh{完备集}]
+\begin{items}
+  \item \termzh{开集}：若 $G$ 的每一点均为内点（即 $G = G^\circ$），则称 $G$ 为开集。
+  \item \termzh{闭集}：若 $F$ 包含其全部聚点（即 $F' \subseteq F$，等价于 $F = \overline{F}$），则称 $F$ 为闭集。开集与闭集互为补集。
+  \item \termzh{自密集}：若 $A \subseteq A'$（即 $A$ 中不含孤立点），则称 $A$ 为自密集。
+  \item \termzh{完备集}：既闭又自密的集合，即满足 $A = A'$ 的集合（不含孤立点的闭集）。
+\end{items}
+\end{definition}
+
+\begin{property}[开集与闭集的运算封闭性]
+\begin{items}
+  \item \textbf{开集}：\textbf{任意多个}开集之并仍是开集；\textbf{有限多个}开集之交仍是开集（无穷个开集之交未必为开集，例如 $\bigcap_{n=1}^{\infty}(-\frac{1}{n}, \frac{1}{n}) = \{0\}$）。
+  \item \textbf{闭集}：\textbf{任意多个}闭集之交仍是闭集；\textbf{有限多个}闭集之并仍是闭集（无穷个闭集之并未必为闭集，例如 $\bigcup_{n=1}^{\infty}[\frac{1}{n}, 1] = (0, 1]$）。
+  \item 在度量空间中，每个闭集均可表示为可数个开集之交（$G_\delta$ 集），每个开集均可表示为可数个闭集之并（$F_\sigma$ 集）。
+\end{items}
+\end{property}
+
+\begin{theorem}[直线上开集的构造定理]
+直线 $\mathbb{R}$ 上任意非空开集 $G$ 均可唯一表示为有限个或可数个互不相交的开区间之并，这些开区间称为 $G$ 的\termzh{构成区间}，且构成区间的端点一定不属于 $G$。
+\end{theorem}
+
+\begin{proposition}[\termzh{康托尔三分集} $\mathcal{C}$ 的构造与核心性质]
+从闭区间 $[0, 1]$ 出发，第 1 步去掉中间三分之一开区间 $(\frac{1}{3}, \frac{2}{3})$ 得 $F_1$；第 2 步去掉剩余 $2$ 个闭区间各自中间三分之一开区间得 $F_2$；如此继续，第 $k$ 步去掉 $2^{k-1}$ 个长为 $\frac{1}{3^k}$ 的开区间得闭集 $F_k$。称
+$$\mathcal{C} = \bigcap_{k=1}^{\infty} F_k$$
+为\termzh{康托尔（Cantor）三分集}。它具有以下四条核心性质：
+\begin{items}
+  \item $\mathcal{C}$ 是闭集（任意个闭集之交）且为完备集（$\mathcal{C} = \mathcal{C}'$，不含孤立点）；
+  \item $\mathcal{C}$ 不含任何内点（是无处稠密闭集）；
+  \item 被挖去的开区间总长度为
+        $$\sum_{k=1}^{\infty} \frac{2^{k-1}}{3^k} = \frac{1/3}{1 - 2/3} = 1,$$
+        故 $\mathcal{C}$ 的长度（测度）为 $m(\mathcal{C}) = 1 - 1 = 0$；
+  \item $\mathcal{C}$ 中的点恰为 $[0, 1]$ 中\textbf{可以}表示为仅含数字 $0$ 与 $2$ 的三进制小数的数（有两种三进制展开的点只需其中一种满足，例如 $\frac{1}{3} = 0.0222\cdots_{(3)}$），从而 $\mathcal{C}$ 是\textbf{不可数集}（基数为 $c$）。
+\end{items}
+\end{proposition}
+
+\begin{remark}
+康托尔三分集 $\mathcal{C}$ 是实变函数中极重要的典型反例：它表明「不可数集的外测度未必大于零」，也表明存在不可数且无内点的零测度完备集。另外，离散点列如 $E = \{1/n \mid n \in \mathbb{N}^*\}$ 的导集为 $\{0\} \not\subseteq E$，故 $E$ 既非闭集、非自密集、亦非完备集，但因可数而为零测度可测集。
+\end{remark}

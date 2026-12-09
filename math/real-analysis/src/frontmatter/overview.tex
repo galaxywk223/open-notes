@@ -1,0 +1,46 @@
+%======================================================================
+% 图 1：全书体系（B 版式）
+%======================================================================
+\begin{overview}{实变函数理论体系概览}
+\begin{tikzpicture}
+% 主干
+\node[ovspine] (set) at (8.2,  0.0) {\ovspine{集合与基数}{集合运算、对等与可数性}{第一章}};
+\node[ovspine] (pt)  at (8.2, -3.2) {\ovspine{度量空间与点集}{距离、邻域与点的分类}{第二章}};
+\node[ovspine] (ms)  at (8.2, -6.4) {\ovspine{测度论}{外测度与 Lebesgue 可测集}{第三章}};
+\node[ovspine] (mf)  at (8.2, -9.6) {\ovspine{可测函数}{水平集均可测的函数}{第四章}};
+\node[ovspine] (int) at (8.2,-14.0) {\ovspine{积分论}{Lebesgue 积分与极限交换}{第五章}};
+\draw[ovarrow] (set) -- (pt)  node[ovnote,midway,right=2pt] {集合运算落到直线与欧氏空间};
+\draw[ovarrow] (pt)  -- (ms)  node[ovnote,midway,right=2pt] {以开区间覆盖度量点集};
+\draw[ovarrow] (ms)  -- (mf)  node[ovnote,midway,right=2pt] {要求水平集为可测集};
+\draw[ovarrow] (mf)  -- (int) node[ovnote,midway,right=2pt] {由简单函数逼近定义积分};
+% 第一章
+\node[ovbranch] (op)  at (2.45, 0.0) {\ovbranch{集合运算与集合列极限}{1.1 节}{De Morgan 律；上、下极限；水平集的并集分解}};
+\node[ovbranch] (car) at (13.95,0.0) {\ovbranch{对等与基数}{1.2 节}{Bernstein 定理与 Cantor 定理；可数集的性质}};
+\draw[ovlink] (set) -- (op); \draw[ovlink] (set) -- (car);
+% 第二章
+\node[ovbranch] (cls) at (2.45,-3.2)  {\ovbranch{点集的分类}{2.1 节}{内点、聚点、孤立点、界点；闭包}};
+\node[ovbranch] (opn) at (13.95,-3.2) {\ovbranch{开集、闭集与完备集}{2.2 节}{直线上开集的构造定理；康托尔三分集}};
+\draw[ovlink] (pt) -- (cls); \draw[ovlink] (pt) -- (opn);
+% 第三章
+\node[ovbranch] (out) at (2.45,-6.4)  {\ovbranch{外测度与可测集}{3.1 节}{外测度的性质；Carath\'{e}odory 条件；零测集均可测}};
+\node[ovbranch] (prp) at (13.95,-6.4) {\ovbranch{测度的性质}{3.2 节}{可数可加与连续性；容斥等式；外正则性与介值性}};
+\draw[ovlink] (ms) -- (out); \draw[ovlink] (ms) -- (prp);
+% 第四章
+\node[ovbranch] (def) at (2.45,-9.6)  {\ovbranch{可测函数的刻画}{4.1 节}{等价刻画；运算与极限封闭性}};
+\node[ovbranch] (smp) at (2.45,-11.6) {\ovbranch{简单函数逼近}{4.2 节}{非负可测函数为单调增简单函数列的极限}};
+\node[ovbranch] (egl) at (13.95,-9.6) {\ovbranch{Egorov 与 Lusin 定理}{4.2 节}{几乎处处收敛近似一致收敛；可测函数近似连续}};
+\node[ovbranch] (cvm) at (13.95,-11.6) {\ovbranch{依测度收敛}{4.3 节}{与几乎处处收敛的关系；Riesz 定理}};
+\draw[ovlink] (mf.west) -- (def.east);
+\draw[ovlink] ($(def.east)!0.5!(mf.west)$) |- (smp.east);
+\draw[ovlink] (mf.east) -- (egl.west);
+\draw[ovlink] (egl) -- (cvm);
+% 第五章
+\node[ovbranch] (leb) at (2.45,-14.0)  {\ovbranch{Lebesgue 积分}{5.1 节}{三步构造：简单函数、非负函数、一般函数}};
+\node[ovbranch] (lim) at (13.95,-14.0) {\ovbranch{积分与极限交换}{5.2 节}{Levi、Fatou、控制收敛定理；绝对连续性；Chebyshev 不等式}};
+\node[ovbranch] (rl)  at (13.95,-16.2) {\ovbranch{$R$ 积分与 $L$ 积分}{5.3 节}{有限闭区间上 $R$ 可积则 $L$ 可积，且积分相等}};
+\draw[ovlink] (int) -- (leb); \draw[ovlink] (int) -- (lim); \draw[ovlink] (lim) -- (rl);
+% 跨章联系
+\draw[ovdash] (smp.south) -- node[ovtag,right] {逼近 $\to$ 积分定义} (leb.north);
+\draw[ovdash] (cvm.south) -- node[ovtag,left] {收敛方式 $\to$ 极限交换} (lim.north);
+\end{tikzpicture}
+\end{overview}

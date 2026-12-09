@@ -1,0 +1,151 @@
+
+%======================================================================
+\section{向量、线性组合、张成空间与基}
+%======================================================================
+
+\subsection{向量的基本概念与运算}
+
+线性代数的基本研究对象为\term{向量}{Vector}及其上的两种线性运算——\termzh{向量加法}与\termzh{标量乘法}。
+
+\begin{definition}[\term{向量}{Vector}的三种视角]
+在不同学科语境下，向量具有三种相互关联的刻画方式：
+\begin{items}
+  \item \termzh{几何与物理视角}：空间中由\termzh{长度（模）}与\termzh{方向}唯一确定的有向线段；平移不改变向量本身。
+  \item \termzh{数据与计算视角}：定长有序实数列表，记作列向量 $\vb{v} = (v_1, \dots, v_n)^T \in \mathbb{R}^n$，其分量次序具有特定语义（如二维特征向量 $\begin{bmatrix} \text{面积} \\ \text{价格} \end{bmatrix}$）。
+  \item \termzh{代数抽象视角}：凡配备封闭的加法与标量乘法并满足八条向量空间公理的对象（有向线段、数组、多项式、函数等），均视为向量（详见第八章）。
+\end{items}
+\end{definition}
+
+在线性代数的几何表示中，约定将所有向量的起点\textbf{固定于坐标系原点}（Origin），从而在平面有向线段与有序实数对 $\begin{bmatrix} x \\ y \end{bmatrix}$（或三维有序三元组 $\begin{bmatrix} x \\ y \\ z \end{bmatrix}$）之间建立一一对应：各坐标分量依次表示由原点沿对应坐标轴正负方向移动的有向距离。为与点 $(x, y)$ 区分，向量竖排并以方括号表示，行内书写时亦记作 $(x, y)^T$。
+
+\begin{definition}[\term{向量加法}{Vector addition}与\term{标量乘法}{Scalar multiplication}]
+设 $\vb{v} = (v_1, \dots, v_n)^T,\ \vb{w} = (w_1, \dots, w_n)^T \in \mathbb{R}^n$，$c \in \mathbb{R}$ 称为\term{标量}{Scalar}。
+\begin{items}
+  \item \termzh{向量加法}：几何上将 $\vb{w}$ 平移使其起点接于 $\vb{v}$ 的终点（\termzh{首尾相接法则}），由原点指向新终点的向量即为 $\vb{v} + \vb{w}$，对应连续两次位移的合位移；代数上按对应分量相加：
+        $$\vb{v} + \vb{w} = \begin{bmatrix} v_1 + w_1 \\ \vdots \\ v_n + w_n \end{bmatrix}.$$
+  \item \termzh{标量乘法（数乘）}：几何上将向量按 $|c|$ 倍拉伸（$|c| > 1$）或压缩（$0 < |c| < 1$），当 $c < 0$ 时反向并缩放（称作\term{缩放}{Scaling}）；代数上将各分量同乘 $c$：
+        $$c\vb{v} = \begin{bmatrix} c v_1 \\ \vdots \\ c v_n \end{bmatrix}.$$
+\end{items}
+\end{definition}
+
+% 图 1.1：向量加法与标量缩放几何示意
+\begin{center}
+\begin{tikzpicture}[>=Stealth, scale=0.66, font=\scriptsize]
+  % 左图：向量加法 (1,2) + (3,-1) = (4,1)
+  \begin{scope}[shift={(0,0)}]
+    \draw[black!15, thin] (-0.5,-1.5) grid (4.8,2.8);
+    \draw[->, black!75, line width=0.55pt] (-0.5,0) -- (5.0,0) node[right] {$x$};
+    \draw[->, black!75, line width=0.55pt] (0,-1.5) -- (0,3.0) node[above] {$y$};
+    \draw[->, line width=1.0pt] (0,0) -- (1,2) node[midway, left] {$\vb{v}$};
+    \draw[->, line width=0.9pt, dashed] (0,0) -- (3,-1) node[midway, below] {$\vb{w}$};
+    \draw[->, line width=0.9pt] (1,2) -- (4,1) node[midway, above right=-1pt] {平移 $\vb{w}$};
+    \draw[->, line width=1.25pt] (0,0) -- (4,1) node[below right=-1pt] {$\vb{v}+\vb{w}$};
+    \node[below left, font=\scriptsize] at (0,0) {$O$};
+    \node[below] at (2.2,-2.75) {(a) 首尾相接位移相加};
+  \end{scope}
+
+  % 右图：数乘缩放与坐标分解 3i - 2j
+  \begin{scope}[shift={(11.0,0)}]
+    \draw[black!15, thin] (-2.2,-2.4) grid (3.8,2.4);
+    \draw[->, black!75, line width=0.55pt] (-2.2,0) -- (4.0,0) node[right] {$x$};
+    \draw[->, black!75, line width=0.55pt] (0,-2.4) -- (0,2.6) node[above] {$y$};
+    \draw[->, line width=1.1pt] (0,0) -- (1,0) node[above] {$\ivec$};
+    \draw[->, line width=1.1pt] (0,0) -- (0,1) node[left] {$\jvec$};
+    \draw[->, line width=0.8pt, dashed] (0,0) -- (3,0) node[above] {$3\ivec$};
+    \draw[->, line width=0.8pt, dashed] (3,0) -- (3,-2) node[midway, right] {$-2\jvec$};
+    \draw[->, line width=1.25pt] (0,0) -- (3,-2) node[below] {$3\ivec - 2\jvec$};
+    \draw[->, line width=0.85pt, black!70] (0,0) -- (-1.5,1) node[above] {$-\frac{1}{2}(3\ivec-2\jvec)$};
+    \node[below] at (0.8,-2.75) {(b) 坐标即缩放基向量与数乘反向};
+  \end{scope}
+\end{tikzpicture}
+\par\vspace{3pt}{\small\heiti 图 1.1\quad 向量加法、数乘缩放与标准基坐标分解}
+\end{center}
+
+\begin{example}[位移分解与分量加法]
+设 $\vb{v} = \begin{bmatrix} 1 \\ 2 \end{bmatrix}$，$\vb{w} = \begin{bmatrix} 3 \\ -1 \end{bmatrix}$。自原点先沿 $\vb{v}$ 移动（水平 $+1$、竖直 $+2$），再沿 $\vb{w}$ 移动（水平 $+3$、竖直 $-1$），分别合并水平与竖直分量，得总位移 $\vb{v}+\vb{w} = \begin{bmatrix} 1+3 \\ 2-1 \end{bmatrix} = \begin{bmatrix} 4 \\ 1 \end{bmatrix}$。
+\end{example}
+
+\begin{remark}[几何表示与数值表示的双向对应]
+线性代数的核心优势在于建立几何结构与数值运算之间的精确对应：数据分析借此将高维数表转化为空间几何关系，物理、计算机图形学与机器学习则借此将空间操作转化为矩阵数值计算。
+\end{remark}
+
+\subsection{标准基、线性组合与张成空间}
+
+在直角坐标系中，沿 $x$ 轴、$y$ 轴正方向的单位向量 $\ivec = \begin{bmatrix} 1 \\ 0 \end{bmatrix}$ 与 $\jvec = \begin{bmatrix} 0 \\ 1 \end{bmatrix}$ 构成\term{标准基}{Standard basis}。任意坐标向量均可理解为以坐标为标量对基向量缩放后的线性合成，例如
+$$\begin{bmatrix} 3 \\ -2 \end{bmatrix} = 3\ivec + (-2)\jvec.$$
+由此可知，向量的数值坐标依赖于参考基的选取；更换基向量即对应于建立新的坐标系。
+
+\begin{definition}[\term{线性组合}{Linear combination}与\term{张成空间}{Span}]
+设 $\vb{v}_1, \vb{v}_2, \dots, \vb{v}_k \in \mathbb{R}^n$ 为一组向量。
+\begin{items}
+  \item 形如
+        $$c_1 \vb{v}_1 + c_2 \vb{v}_2 + \dots + c_k \vb{v}_k \qquad (c_1, c_2, \dots, c_k \in \mathbb{R})$$
+        的向量称为 $\vb{v}_1, \dots, \vb{v}_k$ 的\termzh{线性组合}。固定其余标量并令单个标量在 $\mathbb{R}$ 上变动时，合成向量的终点轨迹为一条直线。
+  \item 全部线性组合构成的集合称为该向量组的\term{张成空间}{Span}，记作
+        $$\Spanop(\vb{v}_1, \dots, \vb{v}_k) = \left\{ \sum_{i=1}^{k} c_i \vb{v}_i \;\middle|\; c_1, \dots, c_k \in \mathbb{R} \right\},$$
+        即仅由向量加法与标量乘法所能生成的全部向量之集合。
+\end{items}
+\end{definition}
+
+考察单个向量时通常绘作有向线段；考察无穷多个向量构成的集合时，以各向量终点代表对应向量，从而将向量集直接视为点集（直线、平面或整个空间）。
+
+\begin{property}[二维与三维中张成空间的几何分类]
+\begin{items}
+  \item \textbf{在 $\mathbb{R}^2$ 中任取两向量 $\vb{v}, \vb{w}$}：
+        \begin{subitems}
+          \item 若 $\vb{v}, \vb{w}$ 不共线，则 $\Spanop(\vb{v}, \vb{w}) = \mathbb{R}^2$；
+          \item 若 $\vb{v}, \vb{w}$ 共线且不全为零，则 $\Spanop(\vb{v}, \vb{w})$ 为过原点的一条直线；
+          \item 若 $\vb{v} = \vb{w} = \vb{0}$，则 $\Spanop(\vb{v}, \vb{w}) = \{\vb{0}\}$ 退化为原点。
+        \end{subitems}
+  \item \textbf{在 $\mathbb{R}^3$ 中取两不共线向量 $\vb{v}, \vb{w}$}：$\Spanop(\vb{v}, \vb{w})$ 为过原点的二维平面。再加入第三个向量 $\vb{u}$：若 $\vb{u} \in \Spanop(\vb{v}, \vb{w})$，张成空间仍为该平面；若 $\vb{u} \notin \Spanop(\vb{v}, \vb{w})$，则 $\vb{u}$ 的标量倍平移该平面并覆盖全空间，故 $\Spanop(\vb{v}, \vb{w}, \vb{u}) = \mathbb{R}^3$。
+\end{items}
+\end{property}
+
+\subsection{线性相关、线性无关与基}
+
+\begin{definition}[\term{线性相关}{Linearly dependent}与\term{线性无关}{Linearly independent}]
+设 $\vb{v}_1, \dots, \vb{v}_k$ 为一组向量：
+\begin{items}
+  \item \termzh{几何刻画}：若存在至少一个冗余向量，删去后不改变张成空间（即该向量已属于其余向量的张成空间），则称该向量组\termzh{线性相关}；反之，若每个向量均使张成空间维数严格增加，则称其\termzh{线性无关}。
+  \item \termzh{等价代数定义}：考虑齐次线性方程
+        $$c_1 \vb{v}_1 + c_2 \vb{v}_2 + \dots + c_k \vb{v}_k = \vb{0}.$$
+        若该方程\textbf{仅有零解} $c_1 = c_2 = \dots = c_k = 0$，则称 $\vb{v}_1, \dots, \vb{v}_k$ \termzh{线性无关}；若存在不全为零的标量 $c_1, \dots, c_k$ 使上式成立，则称其\termzh{线性相关}。
+\end{items}
+\end{definition}
+
+\begin{proposition}[线性相关几何刻画与代数定义的等价性]
+向量组 $\vb{v}_1, \dots, \vb{v}_k$ 存在不全为零的标量使 $\sum_{i=1}^k c_i \vb{v}_i = \vb{0}$，当且仅当其中至少有一个向量可表示为其余向量的线性组合（当 $k=1$ 时即 $\vb{v}_1 = \vb{0}$）。
+\end{proposition}
+
+\begin{proofbox}
+\begin{psteps}
+  \item ($\Rightarrow$) 设存在不全为零的 $c_1, \dots, c_k$ 使 $\sum_{i=1}^k c_i \vb{v}_i = \vb{0}$，不妨设 $c_j \neq 0$。将 $c_j \vb{v}_j$ 移项并同除以 $c_j$，得
+        $$\vb{v}_j = \sum_{i \neq j} \left(-\frac{c_i}{c_j}\right) \vb{v}_i,$$
+        故 $\vb{v}_j$ 属于其余向量的张成空间。
+  \item ($\Leftarrow$) 若某个 $\vb{v}_j = \sum_{i \neq j} a_i \vb{v}_i$，移项得 $\sum_{i \neq j} a_i \vb{v}_i + (-1)\vb{v}_j = \vb{0}$。因 $\vb{v}_j$ 的系数为 $-1 \neq 0$，存在非全零线性组合等于 $\vb{0}$。\qedmark
+\end{psteps}
+\end{proofbox}
+
+\begin{definition}[\term{基}{Basis}与\term{维数}{Dimension}]
+设 $V$ 为向量空间（或子空间）。向量组 $\mathcal{B} = \{\vb{b}_1, \dots, \vb{b}_n\} \subseteq V$ 称为 $V$ 的一组\term{基}{Basis}，当且仅当同时满足：
+\begin{items}
+  \item \termzh{张成性}：$\Spanop(\vb{b}_1, \dots, \vb{b}_n) = V$；
+  \item \termzh{线性无关性}：$\vb{b}_1, \dots, \vb{b}_n$ 线性无关。
+\end{items}
+基所含向量的个数 $n$ 仅取决于空间本身而与基的选取无关，称为 $V$ 的\term{维数}{Dimension}，记作 $\dim V = n$。
+\end{definition}
+
+\begin{theorem}[坐标表示的唯一性]
+向量组 $\{\vb{b}_1, \dots, \vb{b}_n\}$ 是 $V$ 的基，当且仅当 $V$ 中任意向量 $\vb{v}$ 均可\textbf{唯一}地表示为线性组合 $\vb{v} = c_1 \vb{b}_1 + \dots + c_n \vb{b}_n$。
+\end{theorem}
+
+\begin{proofbox}
+\begin{psteps}
+  \item 存在性由张成性 $\Spanop(\vb{b}_1, \dots, \vb{b}_n) = V$ 直接保证。
+  \item 唯一性由线性无关性保证：若 $\vb{v} = \sum_{i=1}^n c_i \vb{b}_i = \sum_{i=1}^n d_i \vb{b}_i$，相减得 $\sum_{i=1}^n (c_i - d_i)\vb{b}_i = \vb{0}$。由线性无关性必有 $c_i - d_i = 0$，即 $c_i = d_i$（$i = 1, \dots, n$）。反之，若零向量仅有唯一表示 $0\vb{b}_1 + \dots + 0\vb{b}_n$，则该向量组线性无关。\qedmark
+\end{psteps}
+\end{proofbox}
+
+\begin{remark}[基与坐标系的关系]
+建立坐标系要求空间中每个向量均有坐标表示（张成性保证无遗漏），且每个向量的坐标表示唯一无歧义（线性无关性保证无冗余）。二者合起来恰构成基的充要条件。
+\end{remark}

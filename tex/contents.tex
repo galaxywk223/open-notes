@@ -1,0 +1,39 @@
+\providecommand{\notestocchapterskip}{15pt}
+\providecommand{\notestocparskip}{2.5pt}
+\providecommand{\notestoclinespread}{1.3}
+
+\makeatletter
+% 目录：左侧大号浅灰两位章号（附录记 A），章名黑体，页码右对齐，无引导点；
+% 附录条目写作 \addcontentsline{toc}{section}{\numberline{附录}<标题>}
+\newcounter{tocchap}
+\newcommand\tocsplit[1]{%
+  \gdef\tocnumber{}%
+  \setbox\z@\hbox{\def\numberline##1{\gdef\tocnumber{##1}}#1}%
+  \gdef\toctitle{{\let\numberline\@gobble #1}}}
+\renewcommand\@pnumwidth{2.2em}
+% 目录大号章号换成强调色浅调
+\renewcommand*\l@section[2]{%
+  \addpenalty{-\@highpenalty}\addvspace{\notestocchapterskip}%
+  \tocsplit{#1}%
+  \def\tocapp{附录}%
+  \ifx\tocnumber\tocapp\def\tocnum{A}\else\stepcounter{tocchap}\edef\tocnum{\two@digits{\value{tocchap}}}\fi
+  {\parindent\z@\leftskip4.2em\rightskip\@pnumwidth plus 1fil\parfillskip-\@pnumwidth
+   \leavevmode\hskip-4.2em%
+   \hb@xt@4.2em{\raisebox{-0.12em}[0pt][0pt]{\fontsize{28}{28}\selectfont\color{accentsoft}\tocnum}\hfil}%
+   {\heiti\large\toctitle}%
+   \nobreak\hfill\nobreak\hb@xt@\@pnumwidth{\hss\heiti\large #2}\par}%
+  \nobreak\vspace{3pt}}
+\renewcommand*\l@subsection[2]{%
+  {\parindent\z@\leftskip4.2em\rightskip\@pnumwidth plus 1fil\parfillskip-\@pnumwidth
+   \def\numberline##1{\hb@xt@2.7em{\color{black!60}##1\hfil}}%
+   \leavevmode #1\nobreak\hfill\nobreak\hb@xt@\@pnumwidth{\hss\color{black!60}#2}\par}}
+\newcommand{\makecontents}{%
+  \thispagestyle{empty}%
+  \vspace*{1.4cm}
+  \noindent\hspace{4.2em}{\heiti\fontsize{26}{32}\selectfont 目\hspace{0.8em}录}\par
+  \vspace{1.1cm}
+  {\setlength{\parskip}{\notestocparskip}\linespread{\notestoclinespread}\selectfont\@starttoc{toc}\par}
+  \clearpage
+  \pagenumbering{arabic}%
+}
+\makeatother

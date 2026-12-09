@@ -1,0 +1,264 @@
+
+%======================================================================
+\section{概率空间与古典概型}
+%======================================================================
+
+单次掷骰、单个小球在钉板上的弹跳都无法预先确定结果，但大量重复之后，各结果出现的比例却十分稳定。概率论研究的正是这种「个体不可预测、整体有规律」的现象。本章先用集合语言描述随机试验的全部结果，再以三条公理规定概率必须满足的运算规则，最后讨论两类可以直接计算概率的经典模型。
+
+\subsection{随机试验、样本空间与事件}
+
+\begin{definition}[\term{随机试验}{Random experiment}与\term{样本空间}{Sample space}]
+满足下列条件的试验称为随机试验：
+\begin{items}
+  \item 可在相同条件下重复进行；
+  \item 全部可能结果在试验前已知，且不止一个；
+  \item 每次试验前无法确定出现哪一个结果。
+\end{items}
+随机试验每个可能的基本结果称为\term{样本点}{Sample point}，记作 $\omega$；全体样本点构成的集合称为样本空间，记作 $\Omega$。
+\end{definition}
+
+\begin{example}[样本空间的三种形态]
+\begin{items}
+  \item 掷一枚骰子，观察朝上点数：$\Omega=\{1,2,3,4,5,6\}$，为有限集。
+  \item 连续掷一枚硬币直至首次出现正面，记录所掷次数：$\Omega=\{1,2,3,\dots\}$，为可列无穷集。
+  \item 向区间 $[0,1]$ 内随机投一点，记录其坐标：$\Omega=[0,1]$，为不可列集。
+\end{items}
+\end{example}
+
+\begin{definition}[\term{随机事件}{Random event}]
+样本空间 $\Omega$ 的子集称为随机事件，简称事件，常用 $A,B,C$ 表示。试验结果 $\omega\in A$ 时称事件 $A$ \termzh{发生}。只含一个样本点的事件称为\termzh{基本事件}；$\Omega$ 本身每次必然发生，称为\termzh{必然事件}；空集 $\varnothing$ 永不发生，称为\termzh{不可能事件}。
+\end{definition}
+
+事件既然是集合，事件之间的关系与运算便与集合的关系与运算一一对应，见表 1.1。
+
+\begin{center}
+{\small\heiti 表 1.1\quad 事件的关系与运算}\par\vspace{4pt}
+\small
+\begin{tabularx}{\linewidth}{@{}l l L@{}}
+\toprule
+\textbf{记号} & \textbf{名称} & \textbf{概率含义} \\
+\midrule
+$A\subset B$ & 包含 & $A$ 发生必然导致 $B$ 发生 \\
+$A\cup B$ & 和事件 & $A$ 与 $B$ 至少有一个发生 \\
+$A\cap B$（$AB$） & 积事件 & $A$ 与 $B$ 同时发生 \\
+$A-B$ & 差事件 & $A$ 发生而 $B$ 不发生，$A-B=A\overline{B}$ \\
+$AB=\varnothing$ & 互斥（互不相容） & $A$ 与 $B$ 不能同时发生 \\
+$\overline{A}=\Omega-A$ & 对立事件（逆事件） & $A$ 不发生；$A\cup\overline A=\Omega$ 且 $A\overline A=\varnothing$ \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\begin{property}[事件运算律]
+\begin{items}
+  \item 交换律与结合律：$A\cup B=B\cup A$，$(A\cup B)\cup C=A\cup(B\cup C)$；积运算同理。
+  \item 分配律：$A(B\cup C)=AB\cup AC$，$A\cup BC=(A\cup B)(A\cup C)$。
+  \item \term{德摩根律}{De Morgan's laws}：$\overline{A\cup B}=\overline A\,\overline B$，$\overline{AB}=\overline A\cup\overline B$；对任意多个事件同样成立：
+  $$\overline{\bigcup_{i}A_i}=\bigcap_i\overline{A_i},\qquad \overline{\bigcap_iA_i}=\bigcup_i\overline{A_i}.$$
+\end{items}
+\end{property}
+
+\begin{center}
+\begin{tikzpicture}[scale=0.78,font=\small]
+  \begin{scope}
+    \draw[black!60] (-2.2,-1.5) rectangle (2.6,1.5); \node[anchor=north east] at (2.6,1.5) {$\Omega$};
+    \begin{scope}\clip (-0.5,0) circle (1.1); \fill[accentpale] (0.6,0) circle (1.1);\end{scope}
+    \draw (-0.5,0) circle (1.1) node[left=12pt] {$A$}; \draw (0.6,0) circle (1.1) node[right=12pt] {$B$};
+    \node[below] at (0.2,-1.6) {(a) 积事件 $AB$};
+  \end{scope}
+  \begin{scope}[xshift=6cm]
+    \draw[black!60] (-2.2,-1.5) rectangle (2.6,1.5); \node[anchor=north east] at (2.6,1.5) {$\Omega$};
+    \fill[accentpale] (-0.5,0) circle (1.1); \fill[accentpale] (0.6,0) circle (1.1);
+    \draw (-0.5,0) circle (1.1) node[left=12pt] {$A$}; \draw (0.6,0) circle (1.1) node[right=12pt] {$B$};
+    \node[below] at (0.2,-1.6) {(b) 和事件 $A\cup B$};
+  \end{scope}
+  \begin{scope}[xshift=12cm]
+    \fill[accentpale] (-2.2,-1.5) rectangle (2.6,1.5);
+    \draw[black!60] (-2.2,-1.5) rectangle (2.6,1.5); \node[anchor=north east] at (2.6,1.5) {$\Omega$};
+    \fill[white] (0.2,0) circle (1.1); \draw (0.2,0) circle (1.1) node {$A$};
+    \node[below] at (0.2,-1.6) {(c) 对立事件 $\overline A$};
+  \end{scope}
+\end{tikzpicture}
+\par\vspace{3pt}{\small\heiti 图 1.1\quad 事件运算的维恩图（阴影部分为所示事件）}
+\end{center}
+
+\subsection{概率的公理化定义与基本性质}
+
+直观上，事件 $A$ 的概率应当是大量重复试验中 $A$ 发生频率的稳定值。设 $n$ 次试验中 $A$ 发生 $n_A$ 次，频率 $f_n(A)=n_A/n$ 满足三条显然的性质：非负；$f_n(\Omega)=1$；互斥事件之和的频率等于频率之和。公理化定义正是把这三条性质提升为概率必须遵守的规则，而不依赖于频率本身。
+
+\begin{definition}[\term{事件域}{$\sigma$-algebra}]
+样本空间 $\Omega$ 的子集族 $\sigalg$ 若满足
+\begin{items}
+  \item $\Omega\in\sigalg$；
+  \item 若 $A\in\sigalg$，则 $\overline A\in\sigalg$；
+  \item 若 $A_1,A_2,\dots\in\sigalg$，则 $\bigcup_{i=1}^\infty A_i\in\sigalg$，
+\end{items}
+则称 $\sigalg$ 为 $\Omega$ 上的事件域（$\sigma$ 代数），其中的元素称为事件。
+\end{definition}
+
+\begin{definition}[\term{概率}{Probability}的公理化定义]
+设 $\sigalg$ 为 $\Omega$ 上的事件域。定义在 $\sigalg$ 上的实值函数 $P$ 若满足
+\begin{items}
+  \item \termzh{非负性}：对任意 $A\in\sigalg$，$P(A)\ge 0$；
+  \item \termzh{规范性}：$P(\Omega)=1$；
+  \item \termzh{可列可加性}：若 $A_1,A_2,\dots$ 两两互斥，则
+  $$P\Big(\bigcup_{i=1}^{\infty}A_i\Big)=\sum_{i=1}^{\infty}P(A_i),$$
+\end{items}
+则称 $P$ 为概率，三元组 $(\Omega,\sigalg,P)$ 称为\term{概率空间}{Probability space}。
+\end{definition}
+
+\begin{remark}[为何只要求可列可加]
+可加性只要求对可列个互斥事件成立，而不要求对不可列个事件成立。这一限定在连续情形中至关重要：向 $[0,1]$ 随机投点时，每个单点 $\{x\}$ 的概率都只能为 $0$，否则取足够多个单点即可使概率之和超过 $1$；但 $[0,1]$ 是不可列个单点之并，其概率为 $1$，并不等于各单点概率之和 $0$。公理并不要求这种不可列求和成立，因此不产生矛盾。由此可知，概率为 $0$ 的事件未必不可能发生，详见第四章。至于为何需要事件域而不能把一切子集都视为事件，涉及不可测集，属于测度论的范围，本书不作展开。
+\end{remark}
+
+\begin{property}[概率的基本性质]
+设 $A,B$ 为事件，则：
+\begin{items}
+  \item $P(\varnothing)=0$；
+  \item \termzh{有限可加性}：若 $A_1,\dots,A_n$ 两两互斥，则 $P\big(\bigcup_{i=1}^nA_i\big)=\sum_{i=1}^nP(A_i)$；
+  \item $P(\overline A)=1-P(A)$；
+  \item 若 $A\subset B$，则 $P(B-A)=P(B)-P(A)$，从而 $P(A)\le P(B)$；
+  \item \termzh{加法公式}：$P(A\cup B)=P(A)+P(B)-P(AB)$；
+  \item \termzh{次可加性}：$P(A\cup B)\le P(A)+P(B)$。
+\end{items}
+\end{property}
+
+\begin{proofbox}
+(1) 取 $A_1=\Omega$，$A_i=\varnothing\ (i\ge2)$，它们两两互斥，由可列可加性 $P(\Omega)=P(\Omega)+\sum_{i\ge2}P(\varnothing)$，故 $\sum_{i\ge2}P(\varnothing)=0$，又 $P(\varnothing)\ge0$，所以 $P(\varnothing)=0$。
+
+(2) 令 $A_i=\varnothing\ (i>n)$，由可列可加性与 (1) 即得。
+
+(3) $A$ 与 $\overline A$ 互斥且 $A\cup\overline A=\Omega$，由 (2) 得 $P(A)+P(\overline A)=1$。
+
+(4) $A\subset B$ 时 $B=A\cup(B-A)$ 且两者互斥，故 $P(B)=P(A)+P(B-A)$；又 $P(B-A)\ge 0$，所以 $P(A)\le P(B)$。
+
+(5) $A\cup B=A\cup(B-AB)$，右端两事件互斥且 $AB\subset B$，由 (2)(4) 得 $P(A\cup B)=P(A)+P(B)-P(AB)$。
+
+(6) 由 (5) 及 $P(AB)\ge0$ 即得。\qedmark
+\end{proofbox}
+
+加法公式可推广到 $n$ 个事件，称为容斥原理：
+$$P\Big(\bigcup_{i=1}^nA_i\Big)=\sum_{i}P(A_i)-\sum_{i<j}P(A_iA_j)+\sum_{i<j<k}P(A_iA_jA_k)-\cdots+(-1)^{n-1}P(A_1A_2\cdots A_n).$$
+
+\begin{theorem}[概率的连续性]
+若事件列单调递增 $A_1\subset A_2\subset\cdots$，则 $P\big(\bigcup_{n}A_n\big)=\lim_{n\to\infty}P(A_n)$；若单调递减 $A_1\supset A_2\supset\cdots$，则 $P\big(\bigcap_nA_n\big)=\lim_{n\to\infty}P(A_n)$。
+\end{theorem}
+
+\begin{proofbox}
+递增情形：令 $B_1=A_1$，$B_n=A_n-A_{n-1}\ (n\ge2)$，则 $B_n$ 两两互斥，$\bigcup_{k=1}^nB_k=A_n$，$\bigcup_{k=1}^\infty B_k=\bigcup_nA_n$。由可列可加性
+$$P\Big(\bigcup_nA_n\Big)=\sum_{k=1}^\infty P(B_k)=\lim_{n\to\infty}\sum_{k=1}^nP(B_k)=\lim_{n\to\infty}P(A_n).$$
+递减情形对 $\overline{A_n}$ 用递增情形并取对立事件即得。\qedmark
+\end{proofbox}
+
+\subsection{古典概型与计数原理}
+
+\begin{definition}[\term{古典概型}{Classical probability model}]
+若随机试验的样本空间只含有限个样本点，且每个样本点发生的可能性相同，则称之为古典概型。此时对任意事件 $A$，
+$$P(A)=\frac{A\ \text{包含的样本点数}}{\Omega\ \text{的样本点总数}}=\frac{|A|}{|\Omega|}.$$
+\end{definition}
+
+古典概型的计算归结为计数。下列四种基本计数在全书反复出现。
+
+\begin{property}[基本计数公式]
+\begin{items}
+  \item \termzh{乘法原理}：完成一件事需依次经过 $k$ 个步骤，第 $i$ 步有 $m_i$ 种方法，则共有 $m_1m_2\cdots m_k$ 种方法。
+  \item \termzh{排列}：从 $n$ 个不同元素中取 $r$ 个排成一列，有 $A_n^r=n(n-1)\cdots(n-r+1)=\dfrac{n!}{(n-r)!}$ 种；有放回地取 $r$ 次并排成一列，有 $n^r$ 种。
+  \item \termzh{组合}：从 $n$ 个不同元素中取 $r$ 个不计顺序，有 $\dbinom{n}{r}=\dfrac{n!}{r!\,(n-r)!}$ 种。
+  \item \termzh{多项式系数}：把 $n$ 个不同元素分成 $k$ 组，各组依次含 $n_1,\dots,n_k$ 个（$n_1+\cdots+n_k=n$），有 $\dfrac{n!}{n_1!\,n_2!\cdots n_k!}$ 种分法。
+\end{items}
+\end{property}
+
+\begin{remark}[组合数与帕斯卡三角]
+组合数满足递推 $\binom{n}{r}=\binom{n-1}{r-1}+\binom{n-1}{r}$：从 $n$ 个元素中取 $r$ 个，按是否取到某一指定元素分为两类即得。把 $\binom{n}{r}$ 按行排列即帕斯卡三角。理想化的钉板模型中，小球每层等可能向左或向右偏移一格，经过 $n$ 层后落入第 $r$ 个槽（自左计，从 $0$ 起）的路径数恰为 $\binom{n}{r}$，概率为 $\binom{n}{r}/2^n$。这是第三章二项分布的原型。
+\end{remark}
+
+\begin{center}
+\begin{tikzpicture}[scale=0.62,font=\scriptsize]
+  \foreach \r in {0,...,4}{
+    \foreach \k in {0,...,\r}{
+      \pgfmathtruncatemacro{\c}{round(factorial(\r)/(factorial(\k)*factorial(\r-\k)))}
+      \fill[accent] ({\k-\r/2},{-\r*0.9}) circle (2.2pt);
+      \node[above=1.5pt,text=black!70] at ({\k-\r/2},{-\r*0.9}) {\c};
+    }}
+  \foreach \k in {0,...,5}{
+    \pgfmathtruncatemacro{\c}{round(factorial(5)/(factorial(\k)*factorial(5-\k)))}
+    \fill[accentpale] ({\k-2.5-0.38},-5.6) rectangle ({\k-2.5+0.38},{-5.6+0.16*\c});
+    \draw[black!50] ({\k-2.5-0.38},-5.6) rectangle ({\k-2.5+0.38},{-5.6+0.16*\c});
+    \node[below] at ({\k-2.5},-5.6) {\c};
+  }
+  \draw[->,>=Stealth,accent,line width=0.8pt] (0,0) -- (-0.5,-0.9) -- (0,-1.8) -- (0.5,-2.7) -- (0,-3.6) -- (0.5,-4.5);
+  \node[right,align=left,text width=5.2cm] at (3.6,-2.4) {每层等可能向左或向右；$5$ 层后各槽的路径数依次为 $1,5,10,10,5,1$，概率为路径数除以 $2^5=32$。};
+\end{tikzpicture}
+\par\vspace{3pt}{\small\heiti 图 1.2\quad 理想化钉板：路径计数即帕斯卡三角}
+\end{center}
+
+\begin{example}[不放回抽样]
+袋中有 $a$ 个白球、$b$ 个黑球，不放回地依次取出 $n$ 个（$n\le a+b$），求恰取得 $k$ 个白球的概率（$k\le a$，$n-k\le b$）。
+\end{example}
+
+\begin{solbox}
+不计顺序，样本点为从 $a+b$ 个球中取 $n$ 个的组合，共 $\binom{a+b}{n}$ 个且等可能。恰有 $k$ 个白球，需从白球中取 $k$ 个、从黑球中取 $n-k$ 个，由乘法原理共 $\binom{a}{k}\binom{b}{n-k}$ 种。故
+$$P=\frac{\dbinom{a}{k}\dbinom{b}{n-k}}{\dbinom{a+b}{n}}.$$
+此即第三章的超几何分布。
+\end{solbox}
+
+\begin{example}[生日问题]
+设一年按 $365$ 天计且每人生日在各天等可能、相互独立。求 $n$ 人（$n\le365$）中至少两人生日相同的概率 $p_n$。
+\end{example}
+
+\begin{solbox}
+将 $n$ 人的生日依次记录，样本点总数为 $365^n$。对立事件「生日两两不同」包含 $365\times364\times\cdots\times(365-n+1)$ 个样本点，于是
+$$p_n=1-\frac{365\times364\times\cdots\times(365-n+1)}{365^n}=1-\prod_{k=0}^{n-1}\Big(1-\frac{k}{365}\Big).$$
+利用 $1-x\approx e^{-x}$（$x$ 较小时），$p_n\approx1-\exp\!\big(-\frac{n(n-1)}{730}\big)$。代入 $n=23$ 得 $p_{23}\approx0.507$，$n=50$ 时 $p_{50}\approx0.970$。人数远小于 $365$ 时，「至少一对相同」已相当可能，原因在于需要比较的人对数为 $\binom{n}{2}$，随 $n$ 平方增长。
+\end{solbox}
+
+\begin{example}[配对问题]
+$n$ 封信随机装入 $n$ 个写好地址的信封，每封一信。求至少一封信装对的概率。
+\end{example}
+
+\begin{solbox}
+记 $A_i$ 为「第 $i$ 封信装对」。对任意 $k$ 个指定的信，它们都装对的装法有 $(n-k)!$ 种，故 $P(A_{i_1}\cdots A_{i_k})=\frac{(n-k)!}{n!}$，这样的组合共 $\binom nk$ 个。由容斥原理
+$$P\Big(\bigcup_{i=1}^nA_i\Big)=\sum_{k=1}^n(-1)^{k-1}\binom{n}{k}\frac{(n-k)!}{n!}=\sum_{k=1}^n\frac{(-1)^{k-1}}{k!}.$$
+当 $n\to\infty$ 时该值趋于 $1-e^{-1}\approx0.632$，且 $n\ge 6$ 时与极限的差已小于 $0.0002$。
+\end{solbox}
+
+\subsection{几何概型}
+
+\begin{definition}[\term{几何概型}{Geometric probability}]
+若样本空间 $\Omega$ 是 $\mathbb R^d$ 中度量（长度、面积或体积）有限且为正的区域，样本点落入 $\Omega$ 中任一子区域的可能性只与该子区域的度量成正比，而与其位置、形状无关，则对任意可度量的事件 $A\subset\Omega$，
+$$P(A)=\frac{m(A)}{m(\Omega)},$$
+其中 $m(\cdot)$ 表示度量。
+\end{definition}
+
+几何概型中单点的度量为 $0$，因此任一指定结果的概率为 $0$，但该结果仍可能出现。这是连续型随机变量的典型特征。
+
+\begin{example}[会面问题]
+甲、乙约定在 $0$ 时到 $1$ 时之间到达某地，先到者等候 $20$ 分钟后离去。设两人到达时刻相互独立且在该时段内均匀分布，求两人能会面的概率。
+\end{example}
+
+\begin{solbox}
+以小时为单位，设到达时刻为 $x,y$，则 $(x,y)$ 均匀分布在单位正方形 $\Omega=[0,1]^2$ 上。两人会面当且仅当 $|x-y|\le\frac13$。不能会面的区域是两个直角边长为 $\frac23$ 的等腰直角三角形，面积和为 $2\times\frac12\times\big(\frac23\big)^2=\frac49$。故所求概率为 $1-\frac49=\frac59$。
+\end{solbox}
+
+\begin{center}
+\begin{tikzpicture}[scale=2.4,font=\small]
+  \fill[accentpale] (0,0) -- (1/3,0) -- (1,2/3) -- (1,1) -- (2/3,1) -- (0,1/3) -- cycle;
+  \draw (0,0) rectangle (1,1);
+  \draw[accent,line width=0.8pt] (1/3,0) -- (1,2/3); \draw[accent,line width=0.8pt] (0,1/3) -- (2/3,1);
+  \draw[black!50,dashed] (0,0) -- (1,1);
+  \node[below] at (0,0) {$0$}; \node[below] at (1,0) {$1$}; \node[left] at (0,1) {$1$};
+  \node[below] at (1/3,0) {$\frac13$}; \node[left] at (0,1/3) {$\frac13$};
+  \node[below] at (0.5,-0.08) {$x$}; \node[left] at (-0.08,0.5) {$y$};
+  \node at (0.5,0.5) {$|x-y|\le\frac13$};
+\end{tikzpicture}
+\par\vspace{3pt}{\small\heiti 图 1.3\quad 会面问题：阴影带状区域即会面事件}
+\end{center}
+
+\begin{example}[蒲丰投针]
+平面上画有间距为 $d$ 的平行线，向平面随机投掷长为 $l$（$l<d$）的针，求针与某条平行线相交的概率。
+\end{example}
+
+\begin{solbox}
+记针的中点到最近平行线的距离为 $x\in[0,\frac d2]$，针与平行线的夹角为 $\theta\in[0,\pi]$，二者相互独立且均匀分布，$(x,\theta)$ 均匀分布在面积为 $\frac{d\pi}{2}$ 的矩形上。针与直线相交当且仅当 $x\le\frac l2\sin\theta$，该区域面积为
+$$\int_0^\pi\frac l2\sin\theta\dd\theta=l.$$
+故相交概率为 $p=\dfrac{l}{d\pi/2}=\dfrac{2l}{\pi d}$。由于 $p$ 中含有 $\pi$，大量投针并以相交频率代替 $p$，即可得到 $\pi$ 的近似值 $\pi\approx\frac{2l}{d\,p}$。
+\end{solbox}

@@ -1,0 +1,123 @@
+
+%======================================================================
+\section{集合与基数}
+%======================================================================
+
+\subsection{集合的运算与集合列的极限}
+
+\begin{definition}[集合的基本运算与 De Morgan 律]
+设 $X$ 为全集，$A, B$ 及 $\{A_\alpha\}_{\alpha \in \Lambda}$ 为 $X$ 的子集。
+\begin{items}
+  \item \termzh{差集}：$A \setminus B = \{ x \in A \mid x \notin B \}$（亦记作 $A - B$）。一般情形下 $A \setminus B \neq B \setminus A$，且 $A \setminus A = \varnothing$。
+  \item \termzh{补集}：$A^c = X \setminus A$，满足 $A \cap A^c = \varnothing$，$A \cup A^c = X$。
+  \item \termzh{De Morgan 律}：对任意指标集 $\Lambda$，均有
+        $$\Bigl(\bigcup_{\alpha \in \Lambda} A_\alpha\Bigr)^c = \bigcap_{\alpha \in \Lambda} A_\alpha^c,\qquad \Bigl(\bigcap_{\alpha \in \Lambda} A_\alpha\Bigr)^c = \bigcup_{\alpha \in \Lambda} A_\alpha^c.$$
+\end{items}
+\end{definition}
+
+\begin{definition}[集合列的上、下极限与极限]
+设 $\{E_n\}_{n=1}^{\infty}$ 为一列集合，分别定义其\termzh{上限集（上极限）}与\termzh{下限集（下极限）}为
+$$\varlimsup_{n \to \infty} E_n = \bigcap_{n=1}^{\infty}\bigcup_{m=n}^{\infty} E_m,\qquad \varliminf_{n \to \infty} E_n = \bigcup_{n=1}^{\infty}\bigcap_{m=n}^{\infty} E_m.$$
+显然恒有 $\varliminf_{n \to \infty} E_n \subseteq \varlimsup_{n \to \infty} E_n$。若两者相等，则称集合列 $\{E_n\}$ 收敛，其公共集合称为\termzh{极限集}，记作 $\lim_{n \to \infty} E_n$。
+\end{definition}
+
+\begin{property}[单调集合列的极限]
+\begin{items}
+  \item 若 $\{E_n\}$ 单调递增（$E_1 \subseteq E_2 \subseteq \cdots$），则 $\lim_{n \to \infty} E_n = \bigcup_{n=1}^{\infty} E_n$；
+  \item 若 $\{E_n\}$ 单调递减（$E_1 \supseteq E_2 \supseteq \cdots$），则 $\lim_{n \to \infty} E_n = \bigcap_{n=1}^{\infty} E_n$。
+\end{items}
+\end{property}
+
+\begin{example}[单调与交替集合列的极限计算]
+\begin{items}
+  \item 设 $E_n = \bigl[\frac{1}{n},\ 2024 - \frac{1}{n}\bigr]$（$n \ge 1$），求 $\lim_{n \to \infty} E_n$；
+  \item 设 $A_{2m+1} = \bigl[0,\ 2 - \frac{1}{3m+1}\bigr]$（$m = 0, 1, 2, \dots$），$A_{2m} = \bigl[0,\ 1 + \frac{1}{3m}\bigr]$（$m = 1, 2, \dots$），求 $\varlimsup_{n \to \infty} A_n$ 与 $\varliminf_{n \to \infty} A_n$。
+\end{items}
+\end{example}
+
+\begin{solbox}
+\begin{psteps}
+  \item 因 $E_1 \subseteq E_2 \subseteq \cdots$ 单调递增，故
+        $$\lim_{n \to \infty} E_n = \bigcup_{n=1}^{\infty}\Bigl[\frac{1}{n},\ 2024 - \frac{1}{n}\Bigr] = (0, 2024).$$
+        类似地，对递减列 $[0, \frac{1}{n}]$ 有 $\bigcap_{n=1}^{\infty} [0, \frac{1}{n}] = \{0\}$，而对 $(0, \frac{1}{n})$ 有 $\bigcap_{n=1}^{\infty} (0, \frac{1}{n}) = \varnothing$。
+  \item 对任意正整数 $n$，奇子列右端点 $2 - \frac{1}{3m+1}$ 递增趋于 $2$ 但恒小于 $2$，偶子列 $A_{2m} \subseteq [0, \frac{4}{3}] \subset [0, 2)$，故 $\bigcup_{k=n}^{\infty} A_k = [0, 2)$，从而
+        $$\varlimsup_{n \to \infty} A_n = \bigcap_{n=1}^{\infty} [0, 2) = [0, 2).$$
+        另一方面，对任意 $n \ge 1$，每个 $A_k$（$k \ge n$）均包含 $[0, 1]$，而对任意 $x > 1$ 总存在足够大的偶数 $2m \ge n$ 使 $1 + \frac{1}{3m} < x$，即 $x \notin A_{2m}$，故 $\bigcap_{k=n}^{\infty} A_k = [0, 1]$，从而
+        $$\varliminf_{n \to \infty} A_n = \bigcup_{n=1}^{\infty} [0, 1] = [0, 1].$$
+        \qedmark
+\end{psteps}
+\end{solbox}
+
+\begin{example}[函数列收敛集的集合运算化简]
+设 $E = (-\infty, +\infty)$，求集合
+$$S = \bigcap_{k=1}^{\infty}\bigcup_{N=1}^{\infty}\bigcap_{n=N}^{\infty} E\Bigl[\,|x|^n < \frac{1}{k}\,\Bigr].$$
+\end{example}
+
+\begin{solbox}
+将并集译作「存在」、交集译作「对任意」，元素 $x \in S$ 当且仅当：对任意正整数 $k \ge 1$，存在正整数 $N \ge 1$，使得对一切 $n \ge N$ 均有 $|x|^n < \frac{1}{k}$。这等价于 $\lim_{n \to \infty} |x|^n = 0$，即 $|x| < 1$。因此 $S = (-1, 1)$。类似地，若将 $|x|^n$ 换为 $|x - c|^n$，则结果为 $(c - 1, c + 1)$。\qedmark
+\end{solbox}
+
+\begin{proposition}[水平集的并集分解]
+设 $f(x)$ 是定义在集合 $E \subseteq \mathbb{R}^n$ 上的实值函数，则
+$$E[f > 0] = \bigcup_{n=1}^{\infty} E\Bigl[f \ge \frac{1}{n}\Bigr].$$
+\end{proposition}
+
+\begin{proofbox}
+双向验证包含关系：
+\begin{psteps}
+  \item 任取 $x \in E[f > 0]$，则 $f(x) > 0$。由实数的阿基米德性质，存在正整数 $n_0$ 使得 $f(x) \ge \frac{1}{n_0}$，故 $x \in E\bigl[f \ge \frac{1}{n_0}\bigr] \subseteq \bigcup_{n=1}^{\infty} E\bigl[f \ge \frac{1}{n}\bigr]$。从而 $E[f > 0] \subseteq \bigcup_{n=1}^{\infty} E\bigl[f \ge \frac{1}{n}\bigr]$。
+  \item 反之，任取 $x \in \bigcup_{n=1}^{\infty} E\bigl[f \ge \frac{1}{n}\bigr]$，则存在某个正整数 $n_1$ 使得 $f(x) \ge \frac{1}{n_1} > 0$，故 $x \in E[f > 0]$。从而 $\bigcup_{n=1}^{\infty} E\bigl[f \ge \frac{1}{n}\bigr] \subseteq E[f > 0]$。
+\end{psteps}
+综上，两集合相等。\qedmark
+\end{proofbox}
+
+\subsection{对等、基数、可数集与不可数集}
+
+\begin{definition}[\termzh{对等}与\termzh{基数}]
+设 $A, B$ 为两个集合。若存在 $A$ 到 $B$ 的双射（一一对应），则称 $A$ 与 $B$ \termzh{对等}，记作 $A \sim B$，并称它们具有相同的\termzh{基数}（或\termzh{势}），记作 $\overline{\overline{A}} = \overline{\overline{B}}$。
+\begin{items}
+  \item 对等是集合间的等价关系（满足自反性、对称性与传递性），但 $A \sim B$ 并不蕴含 $A = B$。
+  \item \textbf{无限集的本质特征}：有限集不可能与其任何真子集对等；无限集必与其某个真子集对等。
+  \item \termzh{可数集}：与自然数集 $\mathbb{N}$ 对等的集合称为可数集，其基数记为 $\aleph_0$。有限集与可数集统称为\termzh{至多可数集}。
+  \item \termzh{不可数集}：既非有限又非可数的无限集称为不可数集。实数集 $\mathbb{R}$ 与任意非退化区间 $(a, b), [a, b]$ 均对等，其基数称为\termzh{连续基数}，记作 $c$，且 $\aleph_0 < c$。
+\end{items}
+\end{definition}
+
+\begin{theorem}[Bernstein 定理与 Cantor 定理]
+\begin{items}
+  \item \termzh{Bernstein 定理}：若集合 $A$ 与 $B$ 的某个子集对等，且 $B$ 与 $A$ 的某个子集对等，则 $A \sim B$。
+  \item \termzh{Cantor 定理}：对任意集合 $A$，其幂集 $\mathcal{P}(A)$ 的基数严格大于 $A$ 的基数（$\overline{\overline{A}} < \overline{\overline{\mathcal{P}(A)}}$）。由此可知\textbf{不存在最大的基数}。
+\end{items}
+\end{theorem}
+
+\begin{property}[可数集的基本性质]
+\begin{items}
+  \item 任意无限集必包含一个可数子集；可数集的任意子集至多可数，其任意无限子集必为可数集；
+  \item 有限个或可数个可数集之并仍是可数集；
+  \item 整数集 $\mathbb{Z}$、有理数集 $\mathbb{Q}$、区间 $[0, 1] \cap \mathbb{Q}$ 以及笛卡尔积 $\mathbb{N} \times \mathbb{N}$ 均为可数集（基数均为 $\aleph_0$）；
+  \item 无理数集 $\mathbb{R} \setminus \mathbb{Q}$ 与实数集 $\mathbb{R}$ 均为不可数集（基数为 $c$）。
+\end{items}
+\end{property}
+
+\begin{example}[闭区间 ${[0, 1]}$ 到开区间 $(0, 1)$ 的双射构造]
+构造闭区间 $[0, 1]$ 到开区间 $(0, 1)$ 的一个一一对应。
+\end{example}
+
+\begin{solbox}
+在 $[0, 1]$ 中选取可数子集 $A = \bigl\{0,\ 1,\ \frac{1}{2},\ \frac{1}{3},\ \dots,\ \frac{1}{n},\ \dots\bigr\}$，定义映射 $\varphi: [0, 1] \to (0, 1)$ 为
+$$\varphi(x) = \begin{cases}
+  \dfrac{1}{2}, & x = 0, \\[4pt]
+  \dfrac{1}{3}, & x = 1, \\[4pt]
+  \dfrac{1}{n + 2}, & x = \dfrac{1}{n}\ (n = 2, 3, \dots), \\[4pt]
+  x, & x \in [0, 1] \setminus A.
+\end{cases}$$
+显然 $\varphi$ 将 $A$ 一一映到 $A \setminus \{0, 1\} = \bigl\{\frac{1}{2}, \frac{1}{3}, \dots\bigr\}$，并在 $[0, 1] \setminus A$ 上为恒等映射，故 $\varphi$ 为 $[0, 1]$ 到 $(0, 1)$ 的双射。\qedmark
+\end{solbox}
+
+\begin{proposition}[单调函数的不连续点集至多可数]
+设 $f(x)$ 为区间 $[0, 1]$ 上的单调增函数，则 $f(x)$ 的不连续点至多有可数个。
+\end{proposition}
+
+\begin{proofbox}
+记 $D$ 为 $f$ 在开区间 $(0, 1)$ 内的全体不连续点。因 $f$ 单调递增，对每个 $x \in (0, 1)$，左极限 $f(x^-)$ 与右极限 $f(x^+)$ 均存在且满足 $f(x^-) \le f(x) \le f(x^+)$。于是 $x \in D$ 当且仅当 $f(x^-) < f(x^+)$，此时非空开区间 $I_x = \bigl(f(x^-), f(x^+)\bigr)$ 中必存在一个有理数 $r_x \in \mathbb{Q}$。对任意 $x_1, x_2 \in D$ 且 $x_1 < x_2$，由单调性有 $f(x_1^+) \le f(x_2^-)$，故 $I_{x_1} \cap I_{x_2} = \varnothing$，从而 $r_{x_1} \neq r_{x_2}$。由此建立由 $D$ 到有理数集 $\mathbb{Q}$ 的单射，故 $D$ 至多可数。计入至多两个端点 $\{0, 1\}$，整个 $[0, 1]$ 上的不连续点集仍至多可数。\qedmark
+\end{proofbox}

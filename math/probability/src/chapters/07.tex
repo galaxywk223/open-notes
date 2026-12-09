@@ -1,0 +1,298 @@
+
+%======================================================================
+\section{大数定律与中心极限定理}
+%======================================================================
+
+单次掷骰的结果不可预测，但掷上千次之后，平均点数几乎必然接近 $3.5$；不仅如此，平均点数围绕 $3.5$ 的波动还呈现出一个固定的钟形。前一现象由大数定律刻画，后一现象由中心极限定理刻画。后者是概率论中最重要的定理之一，它说明了正态分布为何在自然界与统计实践中无处不在，也是第八至十章统计推断的理论基础。
+
+\subsection{随机变量序列的收敛}
+
+\begin{definition}[\term{依概率收敛}{Convergence in probability}]
+设 $Y_1,Y_2,\dots$ 为随机变量序列，$Y$ 为随机变量（可以是常数）。若对任意 $\varepsilon>0$，
+$$\lim_{n\to\infty}P\big(|Y_n-Y|\ge\varepsilon\big)=0,$$
+则称 $Y_n$ 依概率收敛于 $Y$，记作 $Y_n\toP Y$。
+\end{definition}
+
+\begin{definition}[\term{依分布收敛}{Convergence in distribution}]
+设 $Y_n$ 的分布函数为 $F_n$，$Y$ 的分布函数为 $F$。若在 $F$ 的每个连续点 $x$ 处 $\lim_{n\to\infty}F_n(x)=F(x)$，则称 $Y_n$ 依分布收敛于 $Y$，记作 $Y_n\tod Y$。
+\end{definition}
+
+依概率收敛说的是 $Y_n$ 本身越来越接近 $Y$；依分布收敛只说 $Y_n$ 的分布形状越来越接近 $Y$ 的分布形状，与 $Y_n,Y$ 的具体取值是否接近无关。依概率收敛蕴含依分布收敛，反之一般不成立；但若极限是常数 $c$，二者等价。只要求在连续点处收敛，是因为离散分布函数逼近连续分布函数时，跳跃点附近的值不可能一致地收敛，例如 $Y_n=\frac1n$ 依分布收敛于常数 $0$，但 $F_n(0)=0\not\to1=F(0)$。
+
+\begin{remark}[几乎必然收敛]
+更强的一种收敛是 $P\big(\lim_{n\to\infty}Y_n=Y\big)=1$，称为几乎必然收敛（以概率 $1$ 收敛）。它要求几乎每一条样本轨道都收敛，而依概率收敛只要求在每个固定的 $n$ 处，偏离较大的概率很小。几乎必然收敛蕴含依概率收敛。
+\end{remark}
+
+\subsection{大数定律}
+
+\begin{theorem}[切比雪夫大数定律]
+设 $X_1,X_2,\dots$ 两两不相关，$\E X_i=\mu_i$，且方差一致有界：$\Var X_i\le C$。则
+$$\frac1n\sum_{i=1}^nX_i-\frac1n\sum_{i=1}^n\mu_i\toP0.$$
+特别地，若 $X_i$ 独立同分布，$\E X_i=\mu$，$\Var X_i=\sigma^2<\infty$，则 $\Xbar_n=\frac1n\sum_{i=1}^nX_i\toP\mu$。
+\end{theorem}
+
+\begin{proofbox}
+记 $\Xbar_n=\frac1n\sum X_i$，则 $\E\Xbar_n=\frac1n\sum\mu_i$；由不相关，$\Var\Xbar_n=\frac1{n^2}\sum\Var X_i\le\frac Cn$。由切比雪夫不等式，对任意 $\varepsilon>0$，
+$$P\Big(\Big|\Xbar_n-\frac1n\sum\mu_i\Big|\ge\varepsilon\Big)\le\frac{\Var\Xbar_n}{\varepsilon^2}\le\frac{C}{n\varepsilon^2}\to0.$$
+\qedmark
+\end{proofbox}
+
+\begin{corollary}[伯努利大数定律]
+设 $n_A$ 为 $n$ 次独立重复试验中事件 $A$ 发生的次数，每次试验中 $P(A)=p$，则频率 $\frac{n_A}{n}\toP p$。
+\end{corollary}
+
+\begin{proofbox}
+$n_A=\sum_{i=1}^nX_i$，其中 $X_i$ 为第 $i$ 次试验中 $A$ 发生的示性变量，独立同分布，$\E X_i=p$，$\Var X_i=p(1-p)\le\frac14$，由上述定理即得。\qedmark
+\end{proofbox}
+
+伯努利大数定律为第一章的出发点提供了理论依据：概率的公理化定义并未提及频率，但从公理出发可以证明，频率在概率意义下稳定于概率。
+
+\begin{theorem}[辛钦大数定律]
+设 $X_1,X_2,\dots$ 独立同分布，且 $\E X_i=\mu$ 存在（不要求方差存在），则 $\Xbar_n\toP\mu$。进一步，强大数定律断言此时 $\Xbar_n$ 几乎必然收敛于 $\mu$。
+\end{theorem}
+
+证明需要截尾技巧或特征函数，此处从略。期望存在这一条件不能去掉：若 $X_i$ 服从柯西分布，则 $\Xbar_n$ 仍服从同一柯西分布（可由特征函数 $\big(e^{-|t|/n}\big)^n=e^{-|t|}$ 验证），无论 $n$ 多大，平均值都不会稳定下来。
+
+\begin{remark}[大数定律不意味着「补偿」]
+大数定律说的是频率 $\frac{n_A}{n}$ 趋于 $p$，并不是说次数 $n_A$ 与 $np$ 之差趋于零。事实上，$n_A-np$ 的标准差为 $\sqrt{np(1-p)}$，随 $n$ 增大而增大；频率之所以收敛，是因为这一偏差的增长慢于 $n$。连掷硬币出现多次正面之后，后续的反面并不会更频繁地出现以作补偿，先前的偏差只是被后续大量试验「稀释」了。
+\end{remark}
+
+\begin{example}[蒙特卡罗积分]
+设 $g$ 在 $[0,1]$ 上可积，$U_1,U_2,\dots$ 独立同分布于 $\Unif(0,1)$。由 $\E g(U_i)=\int_0^1g(x)\dd x$ 及辛钦大数定律，
+$$\frac1n\sum_{i=1}^ng(U_i)\toP\int_0^1g(x)\dd x.$$
+这就是用随机抽样计算积分的蒙特卡罗方法。由方差 $\frac{\Var g(U)}{n}$ 知其误差的量级为 $\frac{1}{\sqrt n}$，与维数无关，因此在高维积分中尤其有效。第一章的蒲丰投针是其最早的实例。
+\end{example}
+
+\subsection{中心极限定理}
+
+先看一个理想化的模型。小球自钉板顶端落下，每层恰好落在一颗钉子的正中，以各 $\frac12$ 的概率向左或向右偏移一格，记为 $-1$ 或 $+1$，且各层的选择相互独立。经过 $n$ 层，小球的最终位置是 $n$ 个独立 $\pm1$ 之和。大量小球落下后，各槽中的球数呈现钟形，层数越多，钟形越清晰。
+
+这并非 $\pm1$ 的特殊性质。把每层的随机数换成一枚骰子的点数，骰子可以均匀，也可以严重偏向小点数，甚至几乎只出 $1$ 点与 $6$ 点；只要把足够多枚独立骰子的点数加起来，和的分布都会呈现钟形。随着项数 $n$ 增加，和的分布有三个变化：中心以 $n\mu$ 的速度右移；宽度以 $\sqrt n\,\sigma$ 的速度增大；形状越来越对称，越来越接近钟形。
+
+前两个变化由第六章完全确定。为了只观察形状，把和标准化：减去均值 $n\mu$，再除以标准差 $\sqrt n\sigma$，
+$$Z_n=\frac{S_n-n\mu}{\sigma\sqrt n},$$
+其取值表示和 $S_n$ 偏离其均值多少个标准差。作图时令柱的面积表示概率，使之可与密度曲线比较。于是可以看到，无论单次的分布是什么形状，$Z_n$ 的分布都趋于同一条曲线：标准正态密度 $\varphi(x)=\frac1{\sqrt{2\pi}}e^{-x^2/2}$。
+
+\begin{center}
+\begin{tikzpicture}[font=\scriptsize]
+\begin{scope}[xshift=0.00cm,xscale=0.5,yscale=3.2]
+\fill[accentpale] (-1.3945,0) rectangle (-0.7398,0.4582);\draw[accent!70,line width=0.3pt] (-1.3945,0) rectangle (-0.7398,0.4582);
+\fill[accentpale] (-0.7398,0) rectangle (-0.0851,0.3819);\draw[accent!70,line width=0.3pt] (-0.7398,0) rectangle (-0.0851,0.3819);
+\fill[accentpale] (-0.0851,0) rectangle (0.5696,0.2749);\draw[accent!70,line width=0.3pt] (-0.0851,0) rectangle (0.5696,0.2749);
+\fill[accentpale] (0.5696,0) rectangle (1.2243,0.1833);\draw[accent!70,line width=0.3pt] (0.5696,0) rectangle (1.2243,0.1833);
+\fill[accentpale] (1.2243,0) rectangle (1.8789,0.1375);\draw[accent!70,line width=0.3pt] (1.2243,0) rectangle (1.8789,0.1375);
+\fill[accentpale] (1.8789,0) rectangle (2.5336,0.0916);\draw[accent!70,line width=0.3pt] (1.8789,0) rectangle (2.5336,0.0916);
+\draw[black!60,line width=0.8pt] plot[domain=-3.3:3.3,samples=70,smooth] (\x,{gauss(\x,0,1)});
+\draw[->,>=Stealth] (-3.5,0) -- (3.6,0);
+\foreach \t in {-2,0,2}{\node[below,font=\tiny] at (\t,0) {$\t$};}
+\node[font=\scriptsize] at (0,-0.2) {$n=1$};
+\end{scope}
+\begin{scope}[xshift=3.95cm,xscale=0.5,yscale=3.2]
+\fill[accentpale] (-1.7406,0) rectangle (-1.2777,0.1944);\draw[accent!70,line width=0.3pt] (-1.7406,0) rectangle (-1.2777,0.1944);
+\fill[accentpale] (-1.2777,0) rectangle (-0.8148,0.3240);\draw[accent!70,line width=0.3pt] (-1.2777,0) rectangle (-0.8148,0.3240);
+\fill[accentpale] (-0.8148,0) rectangle (-0.3518,0.3683);\draw[accent!70,line width=0.3pt] (-0.8148,0) rectangle (-0.3518,0.3683);
+\fill[accentpale] (-0.3518,0) rectangle (0.1111,0.3499);\draw[accent!70,line width=0.3pt] (-0.3518,0) rectangle (0.1111,0.3499);
+\fill[accentpale] (0.1111,0) rectangle (0.5740,0.3162);\draw[accent!70,line width=0.3pt] (0.1111,0) rectangle (0.5740,0.3162);
+\fill[accentpale] (0.5740,0) rectangle (1.0370,0.2683);\draw[accent!70,line width=0.3pt] (0.5740,0) rectangle (1.0370,0.2683);
+\fill[accentpale] (1.0370,0) rectangle (1.4999,0.1659);\draw[accent!70,line width=0.3pt] (1.0370,0) rectangle (1.4999,0.1659);
+\fill[accentpale] (1.4999,0) rectangle (1.9628,0.0933);\draw[accent!70,line width=0.3pt] (1.4999,0) rectangle (1.9628,0.0933);
+\fill[accentpale] (1.9628,0) rectangle (2.4258,0.0486);\draw[accent!70,line width=0.3pt] (1.9628,0) rectangle (2.4258,0.0486);
+\fill[accentpale] (2.4258,0) rectangle (2.8887,0.0233);\draw[accent!70,line width=0.3pt] (2.4258,0) rectangle (2.8887,0.0233);
+\fill[accentpale] (2.8887,0) rectangle (3.3516,0.0078);\draw[accent!70,line width=0.3pt] (2.8887,0) rectangle (3.3516,0.0078);
+\draw[black!60,line width=0.8pt] plot[domain=-3.3:3.3,samples=70,smooth] (\x,{gauss(\x,0,1)});
+\draw[->,>=Stealth] (-3.5,0) -- (3.6,0);
+\foreach \t in {-2,0,2}{\node[below,font=\tiny] at (\t,0) {$\t$};}
+\node[font=\scriptsize] at (0,-0.2) {$n=2$};
+\end{scope}
+\begin{scope}[xshift=7.90cm,xscale=0.5,yscale=3.2]
+\fill[accentpale] (-2.5326,0) rectangle (-2.2398,0.0083);\draw[accent!70,line width=0.3pt] (-2.5326,0) rectangle (-2.2398,0.0083);
+\fill[accentpale] (-2.2398,0) rectangle (-1.9470,0.0346);\draw[accent!70,line width=0.3pt] (-2.2398,0) rectangle (-1.9470,0.0346);
+\fill[accentpale] (-1.9470,0) rectangle (-1.6542,0.0825);\draw[accent!70,line width=0.3pt] (-1.9470,0) rectangle (-1.6542,0.0825);
+\fill[accentpale] (-1.6542,0) rectangle (-1.3614,0.1476);\draw[accent!70,line width=0.3pt] (-1.6542,0) rectangle (-1.3614,0.1476);
+\fill[accentpale] (-1.3614,0) rectangle (-1.0687,0.2214);\draw[accent!70,line width=0.3pt] (-1.3614,0) rectangle (-1.0687,0.2214);
+\fill[accentpale] (-1.0687,0) rectangle (-0.7759,0.2945);\draw[accent!70,line width=0.3pt] (-1.0687,0) rectangle (-0.7759,0.2945);
+\fill[accentpale] (-0.7759,0) rectangle (-0.4831,0.3529);\draw[accent!70,line width=0.3pt] (-0.7759,0) rectangle (-0.4831,0.3529);
+\fill[accentpale] (-0.4831,0) rectangle (-0.1903,0.3852);\draw[accent!70,line width=0.3pt] (-0.4831,0) rectangle (-0.1903,0.3852);
+\fill[accentpale] (-0.1903,0) rectangle (0.1025,0.3869);\draw[accent!70,line width=0.3pt] (-0.1903,0) rectangle (0.1025,0.3869);
+\fill[accentpale] (0.1025,0) rectangle (0.3953,0.3613);\draw[accent!70,line width=0.3pt] (0.1025,0) rectangle (0.3953,0.3613);
+\fill[accentpale] (0.3953,0) rectangle (0.6880,0.3153);\draw[accent!70,line width=0.3pt] (0.3953,0) rectangle (0.6880,0.3153);
+\fill[accentpale] (0.6880,0) rectangle (0.9808,0.2572);\draw[accent!70,line width=0.3pt] (0.6880,0) rectangle (0.9808,0.2572);
+\fill[accentpale] (0.9808,0) rectangle (1.2736,0.1967);\draw[accent!70,line width=0.3pt] (0.9808,0) rectangle (1.2736,0.1967);
+\fill[accentpale] (1.2736,0) rectangle (1.5664,0.1413);\draw[accent!70,line width=0.3pt] (1.2736,0) rectangle (1.5664,0.1413);
+\fill[accentpale] (1.5664,0) rectangle (1.8592,0.0954);\draw[accent!70,line width=0.3pt] (1.5664,0) rectangle (1.8592,0.0954);
+\fill[accentpale] (1.8592,0) rectangle (2.1520,0.0604);\draw[accent!70,line width=0.3pt] (1.8592,0) rectangle (2.1520,0.0604);
+\fill[accentpale] (2.1520,0) rectangle (2.4448,0.0358);\draw[accent!70,line width=0.3pt] (2.1520,0) rectangle (2.4448,0.0358);
+\fill[accentpale] (2.4448,0) rectangle (2.7375,0.0198);\draw[accent!70,line width=0.3pt] (2.4448,0) rectangle (2.7375,0.0198);
+\fill[accentpale] (2.7375,0) rectangle (3.0303,0.0102);\draw[accent!70,line width=0.3pt] (2.7375,0) rectangle (3.0303,0.0102);
+\fill[accentpale] (3.0303,0) rectangle (3.3231,0.0049);\draw[accent!70,line width=0.3pt] (3.0303,0) rectangle (3.3231,0.0049);
+\fill[accentpale] (3.3231,0) rectangle (3.6159,0.0021);\draw[accent!70,line width=0.3pt] (3.3231,0) rectangle (3.6159,0.0021);
+\draw[black!60,line width=0.8pt] plot[domain=-3.3:3.3,samples=70,smooth] (\x,{gauss(\x,0,1)});
+\draw[->,>=Stealth] (-3.5,0) -- (3.6,0);
+\foreach \t in {-2,0,2}{\node[below,font=\tiny] at (\t,0) {$\t$};}
+\node[font=\scriptsize] at (0,-0.2) {$n=5$};
+\end{scope}
+\begin{scope}[xshift=11.85cm,xscale=0.5,yscale=3.2]
+\fill[accentpale] (-3.6337,0) rectangle (-3.5141,0.0002);\draw[accent!70,line width=0.3pt] (-3.6337,0) rectangle (-3.5141,0.0002);
+\fill[accentpale] (-3.5141,0) rectangle (-3.3946,0.0004);\draw[accent!70,line width=0.3pt] (-3.5141,0) rectangle (-3.3946,0.0004);
+\fill[accentpale] (-3.3946,0) rectangle (-3.2751,0.0006);\draw[accent!70,line width=0.3pt] (-3.3946,0) rectangle (-3.2751,0.0006);
+\fill[accentpale] (-3.2751,0) rectangle (-3.1556,0.0010);\draw[accent!70,line width=0.3pt] (-3.2751,0) rectangle (-3.1556,0.0010);
+\fill[accentpale] (-3.1556,0) rectangle (-3.0360,0.0017);\draw[accent!70,line width=0.3pt] (-3.1556,0) rectangle (-3.0360,0.0017);
+\fill[accentpale] (-3.0360,0) rectangle (-2.9165,0.0028);\draw[accent!70,line width=0.3pt] (-3.0360,0) rectangle (-2.9165,0.0028);
+\fill[accentpale] (-2.9165,0) rectangle (-2.7970,0.0043);\draw[accent!70,line width=0.3pt] (-2.9165,0) rectangle (-2.7970,0.0043);
+\fill[accentpale] (-2.7970,0) rectangle (-2.6774,0.0066);\draw[accent!70,line width=0.3pt] (-2.7970,0) rectangle (-2.6774,0.0066);
+\fill[accentpale] (-2.6774,0) rectangle (-2.5579,0.0098);\draw[accent!70,line width=0.3pt] (-2.6774,0) rectangle (-2.5579,0.0098);
+\fill[accentpale] (-2.5579,0) rectangle (-2.4384,0.0141);\draw[accent!70,line width=0.3pt] (-2.5579,0) rectangle (-2.4384,0.0141);
+\fill[accentpale] (-2.4384,0) rectangle (-2.3189,0.0200);\draw[accent!70,line width=0.3pt] (-2.4384,0) rectangle (-2.3189,0.0200);
+\fill[accentpale] (-2.3189,0) rectangle (-2.1993,0.0276);\draw[accent!70,line width=0.3pt] (-2.3189,0) rectangle (-2.1993,0.0276);
+\fill[accentpale] (-2.1993,0) rectangle (-2.0798,0.0373);\draw[accent!70,line width=0.3pt] (-2.1993,0) rectangle (-2.0798,0.0373);
+\fill[accentpale] (-2.0798,0) rectangle (-1.9603,0.0495);\draw[accent!70,line width=0.3pt] (-2.0798,0) rectangle (-1.9603,0.0495);
+\fill[accentpale] (-1.9603,0) rectangle (-1.8407,0.0642);\draw[accent!70,line width=0.3pt] (-1.9603,0) rectangle (-1.8407,0.0642);
+\fill[accentpale] (-1.8407,0) rectangle (-1.7212,0.0818);\draw[accent!70,line width=0.3pt] (-1.8407,0) rectangle (-1.7212,0.0818);
+\fill[accentpale] (-1.7212,0) rectangle (-1.6017,0.1021);\draw[accent!70,line width=0.3pt] (-1.7212,0) rectangle (-1.6017,0.1021);
+\fill[accentpale] (-1.6017,0) rectangle (-1.4822,0.1252);\draw[accent!70,line width=0.3pt] (-1.6017,0) rectangle (-1.4822,0.1252);
+\fill[accentpale] (-1.4822,0) rectangle (-1.3626,0.1508);\draw[accent!70,line width=0.3pt] (-1.4822,0) rectangle (-1.3626,0.1508);
+\fill[accentpale] (-1.3626,0) rectangle (-1.2431,0.1785);\draw[accent!70,line width=0.3pt] (-1.3626,0) rectangle (-1.2431,0.1785);
+\fill[accentpale] (-1.2431,0) rectangle (-1.1236,0.2076);\draw[accent!70,line width=0.3pt] (-1.2431,0) rectangle (-1.1236,0.2076);
+\fill[accentpale] (-1.1236,0) rectangle (-1.0040,0.2375);\draw[accent!70,line width=0.3pt] (-1.1236,0) rectangle (-1.0040,0.2375);
+\fill[accentpale] (-1.0040,0) rectangle (-0.8845,0.2673);\draw[accent!70,line width=0.3pt] (-1.0040,0) rectangle (-0.8845,0.2673);
+\fill[accentpale] (-0.8845,0) rectangle (-0.7650,0.2961);\draw[accent!70,line width=0.3pt] (-0.8845,0) rectangle (-0.7650,0.2961);
+\fill[accentpale] (-0.7650,0) rectangle (-0.6455,0.3228);\draw[accent!70,line width=0.3pt] (-0.7650,0) rectangle (-0.6455,0.3228);
+\fill[accentpale] (-0.6455,0) rectangle (-0.5259,0.3466);\draw[accent!70,line width=0.3pt] (-0.6455,0) rectangle (-0.5259,0.3466);
+\fill[accentpale] (-0.5259,0) rectangle (-0.4064,0.3665);\draw[accent!70,line width=0.3pt] (-0.5259,0) rectangle (-0.4064,0.3665);
+\fill[accentpale] (-0.4064,0) rectangle (-0.2869,0.3819);\draw[accent!70,line width=0.3pt] (-0.4064,0) rectangle (-0.2869,0.3819);
+\fill[accentpale] (-0.2869,0) rectangle (-0.1673,0.3922);\draw[accent!70,line width=0.3pt] (-0.2869,0) rectangle (-0.1673,0.3922);
+\fill[accentpale] (-0.1673,0) rectangle (-0.0478,0.3971);\draw[accent!70,line width=0.3pt] (-0.1673,0) rectangle (-0.0478,0.3971);
+\fill[accentpale] (-0.0478,0) rectangle (0.0717,0.3963);\draw[accent!70,line width=0.3pt] (-0.0478,0) rectangle (0.0717,0.3963);
+\fill[accentpale] (0.0717,0) rectangle (0.1912,0.3901);\draw[accent!70,line width=0.3pt] (0.0717,0) rectangle (0.1912,0.3901);
+\fill[accentpale] (0.1912,0) rectangle (0.3108,0.3788);\draw[accent!70,line width=0.3pt] (0.1912,0) rectangle (0.3108,0.3788);
+\fill[accentpale] (0.3108,0) rectangle (0.4303,0.3629);\draw[accent!70,line width=0.3pt] (0.3108,0) rectangle (0.4303,0.3629);
+\fill[accentpale] (0.4303,0) rectangle (0.5498,0.3430);\draw[accent!70,line width=0.3pt] (0.4303,0) rectangle (0.5498,0.3430);
+\fill[accentpale] (0.5498,0) rectangle (0.6694,0.3199);\draw[accent!70,line width=0.3pt] (0.5498,0) rectangle (0.6694,0.3199);
+\fill[accentpale] (0.6694,0) rectangle (0.7889,0.2946);\draw[accent!70,line width=0.3pt] (0.6694,0) rectangle (0.7889,0.2946);
+\fill[accentpale] (0.7889,0) rectangle (0.9084,0.2677);\draw[accent!70,line width=0.3pt] (0.7889,0) rectangle (0.9084,0.2677);
+\fill[accentpale] (0.9084,0) rectangle (1.0279,0.2403);\draw[accent!70,line width=0.3pt] (0.9084,0) rectangle (1.0279,0.2403);
+\fill[accentpale] (1.0279,0) rectangle (1.1475,0.2129);\draw[accent!70,line width=0.3pt] (1.0279,0) rectangle (1.1475,0.2129);
+\fill[accentpale] (1.1475,0) rectangle (1.2670,0.1863);\draw[accent!70,line width=0.3pt] (1.1475,0) rectangle (1.2670,0.1863);
+\fill[accentpale] (1.2670,0) rectangle (1.3865,0.1610);\draw[accent!70,line width=0.3pt] (1.2670,0) rectangle (1.3865,0.1610);
+\fill[accentpale] (1.3865,0) rectangle (1.5061,0.1375);\draw[accent!70,line width=0.3pt] (1.3865,0) rectangle (1.5061,0.1375);
+\fill[accentpale] (1.5061,0) rectangle (1.6256,0.1159);\draw[accent!70,line width=0.3pt] (1.5061,0) rectangle (1.6256,0.1159);
+\fill[accentpale] (1.6256,0) rectangle (1.7451,0.0966);\draw[accent!70,line width=0.3pt] (1.6256,0) rectangle (1.7451,0.0966);
+\fill[accentpale] (1.7451,0) rectangle (1.8646,0.0795);\draw[accent!70,line width=0.3pt] (1.7451,0) rectangle (1.8646,0.0795);
+\fill[accentpale] (1.8646,0) rectangle (1.9842,0.0647);\draw[accent!70,line width=0.3pt] (1.8646,0) rectangle (1.9842,0.0647);
+\fill[accentpale] (1.9842,0) rectangle (2.1037,0.0520);\draw[accent!70,line width=0.3pt] (1.9842,0) rectangle (2.1037,0.0520);
+\fill[accentpale] (2.1037,0) rectangle (2.2232,0.0413);\draw[accent!70,line width=0.3pt] (2.1037,0) rectangle (2.2232,0.0413);
+\fill[accentpale] (2.2232,0) rectangle (2.3428,0.0324);\draw[accent!70,line width=0.3pt] (2.2232,0) rectangle (2.3428,0.0324);
+\fill[accentpale] (2.3428,0) rectangle (2.4623,0.0251);\draw[accent!70,line width=0.3pt] (2.3428,0) rectangle (2.4623,0.0251);
+\fill[accentpale] (2.4623,0) rectangle (2.5818,0.0193);\draw[accent!70,line width=0.3pt] (2.4623,0) rectangle (2.5818,0.0193);
+\fill[accentpale] (2.5818,0) rectangle (2.7014,0.0146);\draw[accent!70,line width=0.3pt] (2.5818,0) rectangle (2.7014,0.0146);
+\fill[accentpale] (2.7014,0) rectangle (2.8209,0.0109);\draw[accent!70,line width=0.3pt] (2.7014,0) rectangle (2.8209,0.0109);
+\fill[accentpale] (2.8209,0) rectangle (2.9404,0.0081);\draw[accent!70,line width=0.3pt] (2.8209,0) rectangle (2.9404,0.0081);
+\fill[accentpale] (2.9404,0) rectangle (3.0599,0.0059);\draw[accent!70,line width=0.3pt] (2.9404,0) rectangle (3.0599,0.0059);
+\fill[accentpale] (3.0599,0) rectangle (3.1795,0.0043);\draw[accent!70,line width=0.3pt] (3.0599,0) rectangle (3.1795,0.0043);
+\fill[accentpale] (3.1795,0) rectangle (3.2990,0.0031);\draw[accent!70,line width=0.3pt] (3.1795,0) rectangle (3.2990,0.0031);
+\fill[accentpale] (3.2990,0) rectangle (3.4185,0.0022);\draw[accent!70,line width=0.3pt] (3.2990,0) rectangle (3.4185,0.0022);
+\fill[accentpale] (3.4185,0) rectangle (3.5381,0.0015);\draw[accent!70,line width=0.3pt] (3.4185,0) rectangle (3.5381,0.0015);
+\fill[accentpale] (3.5381,0) rectangle (3.6576,0.0010);\draw[accent!70,line width=0.3pt] (3.5381,0) rectangle (3.6576,0.0010);
+\draw[black!60,line width=0.8pt] plot[domain=-3.3:3.3,samples=70,smooth] (\x,{gauss(\x,0,1)});
+\draw[->,>=Stealth] (-3.5,0) -- (3.6,0);
+\foreach \t in {-2,0,2}{\node[below,font=\tiny] at (\t,0) {$\t$};}
+\node[font=\scriptsize] at (0,-0.2) {$n=30$};
+\end{scope}
+\end{tikzpicture}
+\par\vspace{3pt}{\small\heiti 图 7.1\quad 偏斜骰子（各点概率依次为 $0.30,0.25,0.18,0.12,0.09,0.06$）的 $n$ 次点数和，标准化后与 $\varphi$（黑线）的比较；柱面积为概率}
+\end{center}
+
+\begin{theorem}[\term{中心极限定理}{Central limit theorem}（林德伯格--莱维）]
+设 $X_1,X_2,\dots$ 独立同分布，$\E X_i=\mu$，$0<\Var X_i=\sigma^2<\infty$。记 $S_n=\sum_{i=1}^nX_i$，则对任意实数 $a<b$，
+$$\lim_{n\to\infty}P\Big(a<\frac{S_n-n\mu}{\sigma\sqrt n}\le b\Big)=\int_a^b\frac{1}{\sqrt{2\pi}}e^{-x^2/2}\dd x=\Phi(b)-\Phi(a),$$
+即 $\dfrac{S_n-n\mu}{\sigma\sqrt n}\tod\Norm(0,1)$。等价地，$\dfrac{\Xbar_n-\mu}{\sigma/\sqrt n}\tod\Norm(0,1)$。
+\end{theorem}
+
+定理的非凡之处在于：极限分布只依赖于 $\mu$ 与 $\sigma$ 两个数，单次分布的其余一切细节，偏斜、多峰、离散，都在求和中被冲刷殆尽。实用上，当 $n$ 较大时有近似
+$$S_n\ \dot\sim\ \Norm(n\mu,\ n\sigma^2),\qquad \Xbar_n\ \dot\sim\ \Norm\Big(\mu,\ \frac{\sigma^2}n\Big),$$
+符号 $\dot\sim$ 表示「近似服从」。图 7.1 中，$n=2$ 时形状仍明显带有原分布的偏斜，$n=5$ 时已大致呈钟形，$n=30$ 时与正态曲线几乎重合。若单次分布本身较对称，收敛更快；若单次分布极度偏斜或集中在两端，则需要更大的 $n$，在 $n=10$ 左右还可能呈现锯齿状的钟形。
+
+\begin{example}[掷骰 $100$ 次之和的 $95\%$ 范围]
+均匀骰子独立掷 $100$ 次，求一个以约 $95\%$ 的概率包含点数和 $S$ 的最短区间。若改为考察平均点数，相应区间如何。
+\end{example}
+
+\begin{solbox}
+单次 $\mu=3.5$，$\sigma^2=\frac{35}{12}\approx2.92$，$\sigma\approx1.71$。由中心极限定理，$S\ \dot\sim\ \Norm(350,\ 17.1^2)$。正态分布关于均值对称且在均值附近最集中，故包含 $95\%$ 概率的最短区间是以均值为中心的对称区间。由 $P(|Z|\le1.96)=0.95$，
+$$350\pm1.96\times17.1\approx[316.5,\ 383.5].$$
+若采用「$2$ 个标准差约含 $95\%$」的经验法则，得 $[315.8,\ 384.2]$，即约 $[316,384]$。
+
+平均点数 $\Xbar=S/100$，区间各端点除以 $100$ 即得约 $[3.17,\ 3.83]$。$\Xbar$ 的标准差为 $\frac{\sigma}{\sqrt{100}}=0.171$；若掷 $10000$ 次，标准差降为 $0.0171$，$95\%$ 范围缩为约 $3.5\pm0.034$。精度每提高 $10$ 倍，样本量需增大 $100$ 倍，这是 $\frac{1}{\sqrt n}$ 规律的直接推论。
+\end{solbox}
+
+\subsection{中心极限定理的证明思路与适用条件}
+
+\begin{proofbox}[证明思路]
+在 $X_i$ 的矩母函数存在的附加条件下证明（一般情形以特征函数代替，步骤相同）。不妨设 $\mu=0$（否则以 $X_i-\mu$ 代替），记 $M(t)$ 为 $X_i$ 的矩母函数，则 $M(0)=1$，$M'(0)=\E X_i=0$，$M''(0)=\E X_i^2=\sigma^2$，由泰勒展开
+$$M(t)=1+\frac{\sigma^2t^2}{2}+o(t^2),\qquad t\to0.$$
+由独立性与线性变换性质，$Z_n=\frac{S_n}{\sigma\sqrt n}$ 的矩母函数为
+$$M_{Z_n}(t)=\Big[M\Big(\frac{t}{\sigma\sqrt n}\Big)\Big]^n=\Big[1+\frac{t^2}{2n}+o\Big(\frac1n\Big)\Big]^n.$$
+对数化：$\ln M_{Z_n}(t)=n\ln\big[1+\frac{t^2}{2n}+o(\frac1n)\big]=n\big[\frac{t^2}{2n}+o(\frac1n)\big]\to\frac{t^2}{2}$。故 $M_{Z_n}(t)\to e^{t^2/2}$，后者正是 $\Norm(0,1)$ 的矩母函数。由矩母函数的连续性定理，$Z_n\tod\Norm(0,1)$。\qedmark
+\end{proofbox}
+
+证明揭示了极限为何只依赖于前两阶矩：标准化之后，三阶及更高阶矩对 $\ln M_{Z_n}$ 的贡献带有因子 $n\cdot n^{-k/2}$（$k\ge3$），全部趋于零，只有二阶项存活下来。
+
+\begin{remark}[为什么极限是正态分布]
+证明给出了结论，却没有解释为何恰好是 $e^{-x^2/2}$。第五章提供了另一个视角。记 $\mathcal T$ 为「两个独立同分布副本相加，再除以 $\sqrt2$」的操作，把 $2n$ 项之和拆成前后两半即知，$Z_{2n}=\frac{Z_n+Z_n'}{\sqrt2}$，其中 $Z_n'$ 是由后 $n$ 项构成、与 $Z_n$ 独立同分布的副本，即 $Z_{2n}$ 恰由 $Z_n$ 的分布施行 $\mathcal T$ 得到。中心极限定理断言，从任何方差有限的分布出发反复施行 $\mathcal T$，都收敛到同一个分布；而第五章已用旋转对称性证明，标准正态分布在 $\mathcal T$ 下保持不变。若从标准正态出发，序列始终停在原地，于是那个共同的极限只能是标准正态分布本身。正态密度中的 $\pi$ 与正态分布作为极限的地位，都来自二维标准正态密度的旋转对称性。
+\end{remark}
+
+\begin{remark}[三个前提及其适用边界]
+定理的三个前提缺一不可，使用时须逐一检查。
+\begin{items}
+  \item \termzh{独立}：各项互不影响。真实钉板上，小球一次碰撞后的速度与方向会影响下一次碰撞，各层并不独立。若各项之间存在强相关（例如金融市场中的同向波动），和的波动可能远大于 $\sqrt n\sigma$，正态近似失效。
+  \item \termzh{同分布}：各项来自同一分布。真实钉板上，小球以不同角度擦过不同钉子，各层的偏移分布并不相同。这一条可以放宽：林德伯格条件与李雅普诺夫条件允许各项分布不同，只要没有少数几项的方差在总方差中占据主导，结论依然成立。真实钉板仍近似呈现钟形，原因之一即在于此。
+  \item \termzh{方差有限}：若单次分布的尾部过厚，方差无穷，则即使前两条成立，标准化和也可能不趋于正态。柯西分布即为一例：其样本均值仍服从柯西分布。
+\end{items}
+由于中心极限定理的广泛适用，人们常常不加验证地假定某个量服从正态分布。这种假定需要依据：数据是否可视为大量独立、量级相当的小因素之和，尾部是否足够轻。收入、城市规模、地震能级等量通常呈现厚尾，正态假定会严重低估极端事件的概率。
+\end{remark}
+
+\begin{remark}[收敛速度]
+贝里--埃森定理给出误差的上界：若 $\E|X_i|^3<\infty$，则
+$$\sup_x\Big|P\Big(\frac{S_n-n\mu}{\sigma\sqrt n}\le x\Big)-\Phi(x)\Big|\le\frac{C\,\E|X_i-\mu|^3}{\sigma^3\sqrt n},$$
+其中 $C$ 为不超过 $0.5$ 的绝对常数。误差按 $\frac1{\sqrt n}$ 递减，且单次分布越偏斜（三阶矩越大），收敛越慢。
+\end{remark}
+
+\subsection{棣莫弗--拉普拉斯定理与正态近似}
+
+\begin{theorem}[\term{棣莫弗--拉普拉斯定理}{De Moivre--Laplace theorem}]
+设 $X_n\sim\Bin(n,p)$，$0<p<1$，则对任意实数 $a<b$，
+$$\lim_{n\to\infty}P\Big(a<\frac{X_n-np}{\sqrt{np(1-p)}}\le b\Big)=\Phi(b)-\Phi(a).$$
+\end{theorem}
+
+\begin{proofbox}
+$X_n$ 与 $n$ 个独立两点分布之和同分布，单项均值 $p$、方差 $p(1-p)\in(0,\infty)$，由中心极限定理即得。\qedmark
+\end{proofbox}
+
+这是历史上第一个中心极限定理，也是第一章钉板模型的严格结论：$n$ 层钉板落点的分布是 $\Bin(n,\frac12)$ 平移所得，层数增加时趋于正态。
+
+\begin{remark}[连续性修正]
+用连续的正态分布近似取整数值的二项分布时，把整数 $k$ 看作区间 $[k-\frac12,k+\frac12]$ 的代表，精度更高：
+$$P(k_1\le X\le k_2)\approx\Phi\Big(\frac{k_2+\frac12-np}{\sqrt{np(1-p)}}\Big)-\Phi\Big(\frac{k_1-\frac12-np}{\sqrt{np(1-p)}}\Big).$$
+经验上，$np$ 与 $n(1-p)$ 都不小于 $5$ 时正态近似可用；$p$ 很小而 $np$ 适中时，应改用第三章的泊松近似。
+\end{remark}
+
+\begin{example}[掷硬币]
+均匀硬币掷 $100$ 次，求正面次数在 $45$ 到 $55$ 之间（含两端）的概率。
+\end{example}
+
+\begin{solbox}
+$X\sim\Bin(100,\frac12)$，$np=50$，$\sqrt{np(1-p)}=5$。带连续性修正：
+$$P(45\le X\le55)\approx\Phi\Big(\frac{55.5-50}{5}\Big)-\Phi\Big(\frac{44.5-50}{5}\Big)=2\Phi(1.1)-1\approx0.7287.$$
+精确值为 $\sum_{k=45}^{55}\binom{100}{k}2^{-100}\approx0.7287$，四位小数一致。不作修正时得 $2\Phi(1)-1\approx0.6827$，误差约 $0.046$。
+\end{solbox}
+
+\begin{example}[确定样本量]
+为估计某选项的支持率 $p$，随机调查 $n$ 人，以支持比例 $\hat p=\frac{X}{n}$ 作估计。要使
+$$P(|\hat p-p|<0.03)\ge0.95,$$
+$n$ 至少应取多少。
+\end{example}
+
+\begin{solbox}
+由中心极限定理，$\hat p\ \dot\sim\ \Norm\big(p,\frac{p(1-p)}{n}\big)$，于是
+$$P(|\hat p-p|<0.03)\approx2\Phi\Big(\frac{0.03\sqrt n}{\sqrt{p(1-p)}}\Big)-1\ge0.95\iff\frac{0.03\sqrt n}{\sqrt{p(1-p)}}\ge1.96.$$
+$p$ 未知，取 $p(1-p)$ 的最大值 $\frac14$ 以保证对一切 $p$ 成立：$\sqrt n\ge\frac{1.96}{2\times0.03}\approx32.7$，即 $n\ge1068$。常见民意调查样本量约一千人、误差约 $\pm3\%$，依据即此；值得注意的是，所需样本量与总人口规模无关。
+\end{solbox}

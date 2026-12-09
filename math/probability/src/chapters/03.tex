@@ -1,0 +1,183 @@
+
+%======================================================================
+\section{离散型随机变量}
+%======================================================================
+
+事件只回答「是否发生」，而许多试验的结果本身就是数值，或者可以用数值概括：掷骰的点数、$n$ 次试验中成功的次数、等待首次成功的次数。把每个试验结果对应到一个实数，就得到随机变量；此后对随机现象的研究即转化为对实数取值规律的研究。本章先给出随机变量与分布函数的一般定义，再讨论取值可以逐一列出的离散型随机变量及其常用分布。
+
+\subsection{随机变量与分布函数}
+
+\begin{definition}[\term{随机变量}{Random variable}]
+设 $(\Omega,\sigalg,P)$ 为概率空间。定义在 $\Omega$ 上的实值函数 $X=X(\omega)$，若对任意实数 $x$，集合 $\{\omega: X(\omega)\le x\}$ 都是事件，则称 $X$ 为随机变量。
+\end{definition}
+
+随机变量是一个确定的函数，「随机」来自自变量 $\omega$ 的随机性。可测性条件保证 $\{X\le x\}$ 一类集合都有概率可言。
+
+\begin{definition}[\term{分布函数}{Cumulative distribution function}]
+对随机变量 $X$，称函数
+$$F(x)=P(X\le x),\qquad x\in\mathbb R$$
+为 $X$ 的分布函数。
+\end{definition}
+
+\begin{property}[分布函数的特征性质]
+分布函数 $F$ 满足：
+\begin{items}
+  \item \termzh{单调不减}：$x_1<x_2$ 时 $F(x_1)\le F(x_2)$；
+  \item \termzh{有界与极限}：$0\le F(x)\le 1$，$\lim_{x\to-\infty}F(x)=0$，$\lim_{x\to+\infty}F(x)=1$；
+  \item \termzh{右连续}：$F(x+0)=F(x)$。
+\end{items}
+反之，满足这三条的函数必是某个随机变量的分布函数。并且 $P(a<X\le b)=F(b)-F(a)$，$P(X=a)=F(a)-F(a-0)$。
+\end{property}
+
+\begin{proofbox}
+(1) $x_1<x_2$ 时 $\{X\le x_1\}\subset\{X\le x_2\}$，由概率的单调性即得。
+
+(2) 取 $x_n\uparrow+\infty$，事件 $\{X\le x_n\}$ 单调递增且并为 $\Omega$，由概率的连续性 $F(x_n)\to P(\Omega)=1$；由单调性，沿任意趋于 $+\infty$ 的方式极限均为 $1$。$-\infty$ 处同理，事件递减而交为空集。
+
+(3) 取 $x_n\downarrow x$，事件 $\{X\le x_n\}$ 递减，交为 $\{X\le x\}$，由连续性 $F(x_n)\to F(x)$。
+
+最后两式：$\{a<X\le b\}=\{X\le b\}-\{X\le a\}$；$\{X=a\}=\bigcap_n\{a-\frac1n<X\le a\}$，再用连续性。充分性的证明需要测度论中的构造，此处从略。\qedmark
+\end{proofbox}
+
+\begin{definition}[\term{离散型随机变量}{Discrete random variable}与\term{分布律}{Probability mass function}]
+若随机变量 $X$ 只取有限个或可列个值 $x_1,x_2,\dots$，则称 $X$ 为离散型随机变量，称
+$$p_k=P(X=x_k),\qquad k=1,2,\dots$$
+为 $X$ 的分布律（概率质量函数），满足 $p_k\ge0$ 且 $\sum_kp_k=1$。其分布函数为阶梯函数 $F(x)=\sum_{x_k\le x}p_k$，在每个 $x_k$ 处跳跃 $p_k$。
+\end{definition}
+
+\subsection{伯努利试验与二项分布}
+
+\begin{definition}[\term{伯努利试验}{Bernoulli trial}与\term{两点分布}{Bernoulli distribution}]
+只有两个可能结果「成功」与「失败」的试验称为伯努利试验。记成功概率为 $p$，令 $X=1$ 表示成功、$X=0$ 表示失败，则
+$$P(X=1)=p,\qquad P(X=0)=1-p,$$
+称 $X$ 服从参数为 $p$ 的两点分布（伯努利分布）。将伯努利试验独立重复 $n$ 次，称为 $n$ 重伯努利试验。
+\end{definition}
+
+\begin{theorem}[\term{二项分布}{Binomial distribution}]
+在 $n$ 重伯努利试验中，设每次成功概率为 $p$，以 $X$ 表示成功次数，则
+$$P(X=k)=\binom{n}{k}p^k(1-p)^{n-k},\qquad k=0,1,\dots,n.$$
+称 $X$ 服从参数为 $n,p$ 的二项分布，记作 $X\sim\Bin(n,p)$。
+\end{theorem}
+
+\begin{proofbox}
+「恰好 $k$ 次成功」由所有成功恰出现在某 $k$ 个位置上的结果序列组成。对每个指定的位置集合，由试验的独立性，该序列的概率为 $p^k(1-p)^{n-k}$，与位置无关；位置集合共有 $\binom nk$ 种选法，这些序列两两互斥，相加即得。由二项式定理，$\sum_{k=0}^n\binom nkp^k(1-p)^{n-k}=(p+1-p)^n=1$。\qedmark
+\end{proofbox}
+
+\begin{property}[二项分布的最可能值]
+$X\sim\Bin(n,p)$ 的分布律相邻两项之比为
+$$\frac{P(X=k)}{P(X=k-1)}=\frac{(n-k+1)p}{k(1-p)}=1+\frac{(n+1)p-k}{k(1-p)}.$$
+故当 $k<(n+1)p$ 时分布律递增，$k>(n+1)p$ 时递减。最可能值为 $\lfloor(n+1)p\rfloor$；若 $(n+1)p$ 为整数，则 $(n+1)p$ 与 $(n+1)p-1$ 同为最可能值。
+\end{property}
+
+\begin{center}
+\begin{tikzpicture}[font=\scriptsize]
+  \begin{scope}[xscale=0.52,yscale=9]
+    \foreach \k/\p in {0/0.0282,1/0.1211,2/0.2335,3/0.2668,4/0.2001,5/0.1029,6/0.0368,7/0.009,8/0.0014,9/0.0001,10/0}{
+      \fill[accentpale] (\k-0.32,0) rectangle (\k+0.32,\p); \draw[accent] (\k-0.32,0) rectangle (\k+0.32,\p);
+      \node[below] at (\k,0) {\k};}
+    \draw[->,>=Stealth] (-0.8,0) -- (10.9,0) node[right] {$k$};
+    \draw[->,>=Stealth] (-0.8,0) -- (-0.8,0.32) node[above] {$P(X=k)$};
+    \foreach \y in {0.1,0.2,0.3}{\draw (-0.9,\y) -- (-0.7,\y) node[pos=0,left] {\y};}
+    \node at (5,-0.075) {(a) $\Bin(10,\,0.3)$};
+  \end{scope}
+  \begin{scope}[xshift=8.2cm,xscale=5.9,yscale=8.4]
+    \draw[->,>=Stealth] (0,0) -- (1.06,0) node[right] {$s$};
+    \draw[->,>=Stealth] (0,0) -- (0,0.33) node[above] {$P(48/50\mid s)$};
+    \draw[accent,line width=1pt] plot[domain=0.6:1,samples=150,smooth] (\x,{1225*(\x)^48*(1-\x)^2});
+    \draw[black!50,dashed] (0.95,0) -- (0.95,0.2611) node[above left=-1pt] {$0.261$};
+    \draw[black!50,dashed] (0.96,0) -- (0.96,{1225*0.96^48*0.04^2});
+    \foreach \x in {0,0.2,0.4,0.6,0.8,1}{\node[below] at (\x,0) {\x};}
+    \node at (0.5,-0.085) {(b) 似然函数：$s\mapsto P(\text{48 好评}\mid s)$};
+  \end{scope}
+\end{tikzpicture}
+\par\vspace{3pt}{\small\heiti 图 3.1\quad 二项分布的分布律，以及同一公式作为成功率 $s$ 的函数}
+\end{center}
+
+\begin{example}[好评数的概率]
+设某网店每位顾客独立地给出好评的概率为 $s=0.95$。求 $50$ 条评价中恰有 $48$ 条好评的概率，以及 $10$ 条评价全为好评的概率。
+\end{example}
+
+\begin{solbox}
+好评数 $X\sim\Bin(50,0.95)$，
+$$P(X=48)=\binom{50}{48}(0.95)^{48}(0.05)^2=1225\times0.08526\times0.0025\approx0.261.$$
+$10$ 条全为好评的概率为 $0.95^{10}\approx0.599$。可见即便好评率只有 $95\%$，出现「$10$ 条全好评」也相当常见；$100\%$ 的好评比例并不意味着真实好评率为 $100\%$。
+\end{solbox}
+
+\begin{remark}[同一公式的两种读法]
+$P(X=k)=\binom nks^k(1-s)^{n-k}$ 可作两种理解。固定 $s$、让 $k$ 变化，它是数据的分布律，如图 3.1(a)，各项之和为 $1$。固定观察到的 $k$、让 $s$ 在 $[0,1]$ 上变化，它衡量各个 $s$ 值对已观察数据的解释能力，称为\termzh{似然函数}，如图 3.1(b)，它对 $s$ 的积分一般不为 $1$，因而不是 $s$ 的概率分布。$48/50$ 的似然函数在 $s=0.96$ 处取最大，这是第九章最大似然估计的思想；若要得到关于未知的 $s$ 本身的概率判断，则须借助贝叶斯公式与先验，见第十章。
+\end{remark}
+
+\subsection{泊松分布与泊松定理}
+
+\begin{definition}[\term{泊松分布}{Poisson distribution}]
+若随机变量 $X$ 的分布律为
+$$P(X=k)=\frac{\lambda^k}{k!}e^{-\lambda},\qquad k=0,1,2,\dots,$$
+其中 $\lambda>0$ 为常数，则称 $X$ 服从参数为 $\lambda$ 的泊松分布，记作 $X\sim\Pois(\lambda)$。由 $\sum_{k\ge0}\frac{\lambda^k}{k!}=e^\lambda$ 知各项之和为 $1$。
+\end{definition}
+
+泊松分布刻画单位时间（或单位面积）内稀有事件发生的次数，例如一小时内到达的顾客数、一页书上的印刷错误数、一段时间内的放射性衰变次数。其来源是下述极限定理。
+
+\begin{theorem}[\term{泊松定理}{Poisson limit theorem}]
+设 $X_n\sim\Bin(n,p_n)$，且 $\lim_{n\to\infty}np_n=\lambda>0$，则对每个固定的 $k\ge0$，
+$$\lim_{n\to\infty}\binom{n}{k}p_n^k(1-p_n)^{n-k}=\frac{\lambda^k}{k!}e^{-\lambda}.$$
+\end{theorem}
+
+\begin{proofbox}
+记 $\lambda_n=np_n$，则 $p_n=\lambda_n/n$，
+$$\binom nkp_n^k(1-p_n)^{n-k}=\frac{\lambda_n^k}{k!}\cdot\underbrace{\frac{n(n-1)\cdots(n-k+1)}{n^k}}_{\text{(i)}}\cdot\underbrace{\Big(1-\frac{\lambda_n}{n}\Big)^{n}}_{\text{(ii)}}\cdot\underbrace{\Big(1-\frac{\lambda_n}{n}\Big)^{-k}}_{\text{(iii)}}.$$
+$k$ 固定时 (i) $=\prod_{j=0}^{k-1}(1-\frac jn)\to1$；(iii) $\to1$；对 (ii) 取对数，$n\ln(1-\frac{\lambda_n}{n})=-\lambda_n+O(\frac{\lambda_n^2}{n})\to-\lambda$，故 (ii) $\to e^{-\lambda}$。又 $\lambda_n^k\to\lambda^k$，相乘即得。\qedmark
+\end{proofbox}
+
+\begin{remark}[泊松近似的使用条件]
+定理表明，当 $n$ 很大而 $p$ 很小时，可用 $\Pois(np)$ 近似 $\Bin(n,p)$。经验上 $n\ge 20$ 且 $p\le0.05$ 时近似已较好。例如 $\Bin(100,0.03)$ 与 $\Pois(3)$ 在 $k=0,1,2,3$ 处的概率分别为 $0.0476,0.1471,0.2252,0.2275$ 与 $0.0498,0.1494,0.2240,0.2240$，误差均在 $0.004$ 以内。
+\end{remark}
+
+\begin{example}[次品数的近似计算]
+某产品的次品率为 $2\%$，任取 $100$ 件，求其中至少有 $2$ 件次品的概率。
+\end{example}
+
+\begin{solbox}
+次品数 $X\sim\Bin(100,0.02)$，用 $\Pois(2)$ 近似：
+$$P(X\ge2)=1-P(X=0)-P(X=1)\approx1-e^{-2}-2e^{-2}=1-3e^{-2}\approx0.594.$$
+精确值为 $1-0.98^{100}-100\times0.02\times0.98^{99}\approx0.597$，两者接近。
+\end{solbox}
+
+\subsection{几何分布与超几何分布}
+
+\begin{definition}[\term{几何分布}{Geometric distribution}]
+在独立重复的伯努利试验中，设每次成功概率为 $p$，以 $X$ 表示首次成功时的试验次数，则
+$$P(X=k)=(1-p)^{k-1}p,\qquad k=1,2,\dots,$$
+称 $X$ 服从参数为 $p$ 的几何分布，记作 $X\sim\Geo(p)$。
+\end{definition}
+
+\begin{theorem}[几何分布的\term{无记忆性}{Memorylessness}]
+设 $X\sim\Geo(p)$，则对任意正整数 $m,n$，
+$$P(X>m+n\mid X>m)=P(X>n).$$
+反之，取正整数值且具有无记忆性的随机变量必服从几何分布。
+\end{theorem}
+
+\begin{proofbox}
+$P(X>n)$ 即前 $n$ 次全部失败的概率 $(1-p)^n$。由 $\{X>m+n\}\subset\{X>m\}$，
+$$P(X>m+n\mid X>m)=\frac{P(X>m+n)}{P(X>m)}=\frac{(1-p)^{m+n}}{(1-p)^m}=(1-p)^n=P(X>n).$$
+反之，记 $q=P(X>1)$，由无记忆性 $P(X>n+1)=P(X>n)\,q$，归纳得 $P(X>n)=q^n$，于是 $P(X=k)=q^{k-1}-q^k=q^{k-1}(1-q)$，即 $X\sim\Geo(1-q)$。\qedmark
+\end{proofbox}
+
+无记忆性表明：已经失败了 $m$ 次，并不使此后的成功变得更容易或更难。「连续多次未中奖，下一次更可能中奖」的直觉，在独立试验中没有依据。
+
+\begin{definition}[\term{超几何分布}{Hypergeometric distribution}]
+设 $N$ 件产品中有 $M$ 件次品，不放回地任取 $n$ 件，以 $X$ 表示其中的次品数，则
+$$P(X=k)=\frac{\dbinom{M}{k}\dbinom{N-M}{n-k}}{\dbinom{N}{n}},\qquad \max(0,n-N+M)\le k\le\min(n,M),$$
+称 $X$ 服从超几何分布，记作 $X\sim\Hyp(n,M,N)$。
+\end{definition}
+
+\begin{remark}[超几何分布与二项分布]
+超几何分布对应不放回抽样，二项分布对应有放回抽样。当总体容量 $N$ 远大于样本量 $n$ 时，每次抽取对总体构成的影响可以忽略，有
+$$\Hyp(n,M,N)\approx\Bin\Big(n,\frac MN\Big).$$
+严格地，若 $N\to\infty$ 且 $M/N\to p$，则 $\Hyp(n,M,N)$ 的分布律逐项收敛于 $\Bin(n,p)$ 的分布律。抽样调查中常以二项分布处理不放回抽样，依据即此。
+\end{remark}
+
+\begin{example}[负二项分布]
+独立重复伯努利试验，成功概率为 $p$，以 $X$ 表示第 $r$ 次成功时的试验次数。第 $X=k$ 次试验恰为第 $r$ 次成功，等价于前 $k-1$ 次中恰有 $r-1$ 次成功且第 $k$ 次成功，故
+$$P(X=k)=\binom{k-1}{r-1}p^r(1-p)^{k-r},\qquad k=r,r+1,\dots.$$
+此即参数为 $r,p$ 的\termzh{负二项分布}（帕斯卡分布）；$r=1$ 时即几何分布。第 $r$ 次成功的等待次数等于 $r$ 段相互独立的「等待一次成功」之和，这一分解在第六章计算其期望与方差时十分有用。
+\end{example}

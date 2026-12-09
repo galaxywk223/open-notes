@@ -1,0 +1,31 @@
+# LaTeX build artifacts
+*.aux
+*.bbl
+*.bcf
+*.blg
+*.fdb_latexmk
+*.fls
+*.idx
+*.ilg
+*.ind
+*.log
+*.nav
+*.out
+*.pdfsync
+*.run.xml
+*.snm
+*.synctex.gz
+*.thm
+*.toc
+*.vrb
+*.xdv
+
+# Preview build output
+build/
+
+# Temporary and OS/editor files
+*.bak
+*.tmp
+.DS_Store
+Thumbs.db
+.vscode/

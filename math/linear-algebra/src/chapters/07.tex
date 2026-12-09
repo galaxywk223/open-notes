@@ -1,0 +1,172 @@
+
+%======================================================================
+\section{实对称矩阵谱定理、二次型与奇异值分解}
+%======================================================================
+
+\subsection{实对称矩阵与谱定理}
+
+协方差矩阵 $\frac{1}{N} X^T X$、正规方程系数矩阵 $A^T A$ 及多元光滑函数的 Hessian 矩阵 $\nabla^2 f$ 均为实对称矩阵（$A^T = A$）。实对称矩阵在特征结构上具有完整的实谱与正交性。
+
+\begin{theorem}[\term{实对称矩阵谱定理}{Spectral theorem}]
+设 $A$ 为 $n \times n$ 实对称矩阵（$A^T = A$），则：
+\begin{items}
+  \item $A$ 的全部特征值均为\textbf{实数}；
+  \item 对应于不同特征值的特征向量\textbf{两两正交}；
+  \item 存在 $n$ 阶正交矩阵 $Q = [\vb{q}_1, \dots, \vb{q}_n]$（$Q^{-1} = Q^T$）与实对角矩阵 $\Lambda = \diagop(\lambda_1, \dots, \lambda_n)$，使得
+        $$A = Q \Lambda Q^T = \sum_{i=1}^{n} \lambda_i \vb{q}_i \vb{q}_i^T.$$
+\end{items}
+\end{theorem}
+
+\begin{proofbox}[实特征值与正交性证明]
+\begin{psteps}
+  \item \textbf{证特征值为实数}：设 $A\vb{v} = \lambda \vb{v}$（$\vb{v} \in \mathbb{C}^n \setminus \{\vb{0}\}$）。对等式取复共轭，因 $A$ 为实矩阵故 $\overline{A} = A$，得 $A\overline{\vb{v}} = \overline{\lambda}\overline{\vb{v}}$。利用对称性 $A^T = A$ 计算标量 $\overline{\vb{v}}^T A \vb{v}$：
+        $$\lambda (\overline{\vb{v}}^T \vb{v}) = \overline{\vb{v}}^T A \vb{v} = (\overline{\vb{v}}^T A \vb{v})^T = \vb{v}^T A^T \overline{\vb{v}} = \vb{v}^T A \overline{\vb{v}} = \overline{\lambda}(\vb{v}^T \overline{\vb{v}}).$$
+        由于 $\overline{\vb{v}}^T \vb{v} = \sum_{k=1}^n |v_k|^2 > 0$，两边消去该正数即得 $\lambda = \overline{\lambda}$，故 $\lambda \in \mathbb{R}$。
+  \item \textbf{证异特征值对应特征向量正交}：设 $A\vb{v}_1 = \lambda_1 \vb{v}_1$，$A\vb{v}_2 = \lambda_2 \vb{v}_2$ 且 $\lambda_1 \neq \lambda_2$。由 $A^T = A$ 得
+        $$\lambda_1 (\vb{v}_1^T \vb{v}_2) = (A\vb{v}_1)^T \vb{v}_2 = \vb{v}_1^T A^T \vb{v}_2 = \vb{v}_1^T (A\vb{v}_2) = \lambda_2 (\vb{v}_1^T \vb{v}_2).$$
+        移项得 $(\lambda_1 - \lambda_2)(\vb{v}_1^T \vb{v}_2) = 0$。因 $\lambda_1 \neq \lambda_2$，必有 $\vb{v}_1^T \vb{v}_2 = 0$，即 $\vb{v}_1 \perp \vb{v}_2$。
+  \item 对重特征值对应的特征子空间内部施以 Gram--Schmidt 正交化，并结合关于维数 $n$ 的归纳法，可得 $\mathbb{R}^n$ 的标准正交特征基 $Q$ 满足 $A = Q\Lambda Q^T$；按秩一外积展开即得谱分解式 $A = \sum_{i=1}^n \lambda_i \vb{q}_i \vb{q}_i^T$（每项 $\vb{q}_i \vb{q}_i^T$ 为向 $\vb{q}_i$ 方向的正交投影矩阵）。\qedmark
+\end{psteps}
+\end{proofbox}
+
+\begin{remark}[实对称变换的几何结构]
+由 $A = Q\Lambda Q^T$ 可知，任意实对称线性变换均等价于三步复合：正交旋转至特征主轴坐标系（$Q^T$）、沿彼此正交的各主轴纯标量伸缩（$\Lambda$）、正交旋转回原坐标系（$Q$），不含旋转扭曲或剪切分量。
+\end{remark}
+
+\subsection{二次型与正定矩阵}
+
+\begin{definition}[\term{二次型}{Quadratic form}与\term{正定矩阵}{Positive definite matrix}]
+设 $A$ 为 $n$ 阶实对称矩阵。实值函数 $f(\vb{x}) = \vb{x}^T A \vb{x} = \sum_{i=1}^n \sum_{j=1}^n a_{ij} x_i x_j$ 称为与 $A$ 对应的\termzh{二次型}。
+\begin{items}
+  \item 若对任意 $\vb{x} \neq \vb{0}$ 均有 $\vb{x}^T A \vb{x} > 0$，称 $A$ 为\termzh{正定矩阵}（记作 $A \succ 0$）；
+  \item 若对任意 $\vb{x} \in \mathbb{R}^n$ 均有 $\vb{x}^T A \vb{x} \ge 0$，称 $A$ 为\termzh{半正定矩阵}（记作 $A \succeq 0$）。
+\end{items}
+\end{definition}
+
+代入谱分解 $A = Q\Lambda Q^T$ 并作正交坐标变换 $\vb{y} = Q^T \vb{x}$，二次型中的全部交叉项消去，化为标准平方和形式：
+$$\vb{x}^T A \vb{x} = \vb{x}^T Q \Lambda Q^T \vb{x} = \vb{y}^T \Lambda \vb{y} = \lambda_1 y_1^2 + \lambda_2 y_2^2 + \dots + \lambda_n y_n^2.$$
+
+\begin{theorem}[实对称矩阵正定性的等价判别准则]
+对 $n$ 阶实对称矩阵 $A$，以下条件互相等价：
+\begin{items}
+  \item $A$ 正定（$\forall\, \vb{x} \neq \vb{0},\ \vb{x}^T A \vb{x} > 0$，曲面 $z = \vb{x}^T A \vb{x}$ 为严格向上开口的椭圆抛物面，水平截线为同心椭圆）；
+  \item $A$ 的\textbf{全部特征值严格大于零}（$\lambda_1, \dots, \lambda_n > 0$）；
+  \item $A$ 的\textbf{各阶顺序主子式均严格大于零}（Sylvester 准则）；
+  \item 存在列满秩矩阵 $B$ 使 $A = B^T B$（一般地，对任意实矩阵 $M$，$M^T M$ 恒半正定；当且仅当 $M$ 列满秩时 $M^T M$ 正定）。
+\end{items}
+\end{theorem}
+
+\begin{remark}[与最优化的联系]
+二阶连续可微函数 $g(\vb{x})$ 在驻点 $\vb{x}^*$（$\nabla g(\vb{x}^*) = \vb{0}$）附近的二阶泰勒展开为 $g(\vb{x}^* + \Delta\vb{x}) \approx g(\vb{x}^*) + \frac{1}{2}\Delta\vb{x}^T H \Delta\vb{x}$，其中 $H = \nabla^2 g(\vb{x}^*)$ 为对称 Hessian 矩阵。$H \succ 0$ 保证 $\vb{x}^*$ 为严格局部极小点；若特征值异号则为鞍点；\term{条件数}{Condition number} $\kappa = \lambda_{\max}/\lambda_{\min}$ 较大时，等值面呈狭长椭圆，一阶梯度下降法的收敛速度显著降低。
+\end{remark}
+
+\subsection{奇异值分解（SVD）}
+
+对一般非方阵或不可对角化方阵 $A \in \mathbb{R}^{m \times n}$，输入空间 $\mathbb{R}^n$ 与输出空间 $\mathbb{R}^m$ 维度可不相同。奇异值分解在输入空间 $\mathbb{R}^n$ 中寻找一组标准正交基 $\{\vb{v}_1, \dots, \vb{v}_n\}$，使其在 $A$ 作用下的像 $\{A\vb{v}_1, \dots, A\vb{v}_n\}$ 在输出空间 $\mathbb{R}^m$ 中依然两两正交。
+
+\begin{theorem}[\term{奇异值分解}{Singular Value Decomposition, SVD}]
+任意实矩阵 $A \in \mathbb{R}^{m \times n}$（设 $\Rankop(A) = r$）均可分解为
+$$A = U \Sigma V^T,$$
+其中：
+\begin{items}
+  \item $V = [\vb{v}_1, \dots, \vb{v}_n] \in \mathbb{R}^{n \times n}$ 为正交矩阵，其列称为\termzh{右奇异向量}（输入空间标准正交基；前 $r$ 列张成 $\Rowop(A)$，后 $n-r$ 列张成 $\Nullop(A)$）；
+  \item $U = [\vb{u}_1, \dots, \vb{u}_m] \in \mathbb{R}^{m \times m}$ 为正交矩阵，其列称为\termzh{左奇异向量}（输出空间标准正交基；前 $r$ 列张成 $\Colop(A)$，后 $m-r$ 列张成 $\Nullop(A^T)$）；
+  \item $\Sigma \in \mathbb{R}^{m \times n}$ 为仅在主对角线上含非负实数 $\sigma_1 \ge \sigma_2 \ge \dots \ge \sigma_r > 0$（其余元素为 $0$）的对角形矩阵，$\sigma_i$ 称为 $A$ 的\term{奇异值}{Singular values}，满足
+        $$A\vb{v}_i = \sigma_i \vb{u}_i \quad (i = 1, \dots, r),\qquad A\vb{v}_i = \vb{0} \quad (i = r+1, \dots, n).$$
+\end{items}
+\end{theorem}
+
+% 图 7.1：SVD 的三步几何分解图（单位圆 -> V^T 旋转 -> Sigma 拉伸为椭圆 -> U 旋转）
+\begin{center}
+\begin{tikzpicture}[>=Stealth, scale=0.68, font=\scriptsize]
+  \begin{scope}[shift={(0,0)}]
+    \draw[->, black!45] (-1.6,0) -- (1.7,0);
+    \draw[->, black!45] (0,-1.6) -- (0,1.7);
+    \draw[line width=0.8pt] (0,0) circle (1.15);
+    \draw[->, line width=1.1pt] (0,0) -- (1.0, 0.575) node[above right=-2pt] {$\vb{v}_1$};
+    \draw[->, line width=1.1pt, dashed] (0,0) -- (-0.575, 1.0) node[above left=-2pt] {$\vb{v}_2$};
+    \node at (0,-2.05) {输入空间单位圆};
+  \end{scope}
+
+  \draw[->, line width=0.85pt] (2.0,0) -- (3.3,0) node[midway, above] {$V^T$} node[midway, below] {正交旋转};
+
+  \begin{scope}[shift={(5.3,0)}]
+    \draw[->, black!45] (-1.6,0) -- (1.7,0);
+    \draw[->, black!45] (0,-1.6) -- (0,1.7);
+    \draw[line width=0.8pt] (0,0) circle (1.15);
+    \draw[->, line width=1.1pt] (0,0) -- (1.15, 0) node[below right=-2pt] {$\ivec$};
+    \draw[->, line width=1.1pt, dashed] (0,0) -- (0, 1.15) node[above left=-2pt] {$\jvec$};
+    \node at (0,-2.05) {对齐坐标轴};
+  \end{scope}
+
+  \draw[->, line width=0.85pt] (7.3,0) -- (8.6,0) node[midway, above] {$\Sigma$} node[midway, below] {轴向拉伸};
+
+  \begin{scope}[shift={(11.0,0)}]
+    \draw[->, black!45] (-2.1,0) -- (2.2,0);
+    \draw[->, black!45] (0,-1.6) -- (0,1.7);
+    \draw[line width=0.8pt, pattern=north east lines, pattern color=black!10] (0,0) ellipse (1.75 and 0.72);
+    \draw[->, line width=1.1pt] (0,0) -- (1.75, 0);
+    \node[below, fill=white, inner sep=0.5pt] at (1.05, -0.05) {$\sigma_1$};
+    \draw[->, line width=1.1pt, dashed] (0,0) -- (0, 0.72) node[above left=-1pt] {$\sigma_2$};
+    \node at (0,-2.05) {半轴长 $\sigma_1, \sigma_2$};
+  \end{scope}
+
+  \draw[->, line width=0.85pt] (13.4,0) -- (14.7,0) node[midway, above] {$U$} node[midway, below] {正交旋转};
+
+  \begin{scope}[shift={(17.1,0)}]
+    \draw[->, black!45] (-1.8,0) -- (1.9,0);
+    \draw[->, black!45] (0,-1.6) -- (0,1.7);
+    \begin{scope}[rotate=35]
+      \draw[line width=0.8pt, pattern=north east lines, pattern color=black!12] (0,0) ellipse (1.75 and 0.72);
+      \draw[->, line width=1.1pt] (0,0) -- (1.75, 0) node[above right=-2pt] {$\sigma_1 \vb{u}_1$};
+      \draw[->, line width=1.1pt, dashed] (0,0) -- (0, 0.72) node[above left=-2pt] {$\sigma_2 \vb{u}_2$};
+    \end{scope}
+    \node at (0,-2.05) {输出空间像椭圆};
+  \end{scope}
+\end{tikzpicture}
+\par\vspace{3pt}{\small\heiti 图 7.1\quad SVD 几何分解：任意线性变换均可分解为「正交旋转 $V^T \to$ 轴向拉伸 $\Sigma \to$ 正交旋转 $U$」}
+\end{center}
+
+\begin{algorithm}[奇异值分解 $A = U\Sigma V^T$ 的构造方法]
+\begin{items}
+  \item \textbf{对对称半正定阵 $A^T A$ 作谱分解}：若 $A = U\Sigma V^T$，则 $A^T A = V (\Sigma^T \Sigma) V^T$。对 $n \times n$ 实对称半正定矩阵 $A^T A$ 应用谱定理，求得按降序排列的非负特征值 $\lambda_1 \ge \dots \ge \lambda_r > 0$（其余 $\lambda_{r+1} = \dots = \lambda_n = 0$）及对应标准正交特征向量 $\vb{v}_1, \dots, \vb{v}_n$，按列组成正交矩阵 $V$；
+  \item \textbf{确定奇异值}：令 $\sigma_i = \sqrt{\lambda_i} > 0$（$i = 1, \dots, r$）；
+  \item \textbf{构造左奇异向量}：对 $i = 1, \dots, r$，令 $\vb{u}_i = \dfrac{1}{\sigma_i} A\vb{v}_i$。验证标准正交性：
+        $$\vb{u}_i^T \vb{u}_j = \frac{1}{\sigma_i \sigma_j} \vb{v}_i^T (A^T A \vb{v}_j) = \frac{\sigma_j^2}{\sigma_i \sigma_j} \vb{v}_i^T \vb{v}_j = \delta_{ij}.$$
+        若 $r < m$，用 Gram--Schmidt 将 $\{\vb{u}_1, \dots, \vb{u}_r\}$ 扩充为 $\mathbb{R}^m$ 的标准正交基，得正交矩阵 $U$。
+\end{items}
+\end{algorithm}
+
+\begin{example}[非方阵的奇异值分解计算]
+求 $3 \times 2$ 非方阵 $A = \begin{bmatrix} 1 & 1 \\ 0 & 1 \\ -1 & 1 \end{bmatrix}$ 的奇异值分解 $A = U\Sigma V^T$。
+\end{example}
+
+\begin{solbox}
+\begin{psteps}
+  \item 计算对称半正定阵 $A^T A = \begin{bmatrix} 1 & 0 & -1 \\ 1 & 1 & 1 \end{bmatrix} \begin{bmatrix} 1 & 1 \\ 0 & 1 \\ -1 & 1 \end{bmatrix} = \begin{bmatrix} 2 & 0 \\ 0 & 3 \end{bmatrix}$，已为对角矩阵。
+  \item 按降序排列特征值：$\lambda_1 = 3$ 对应 $\vb{v}_1 = \begin{bmatrix} 0 \\ 1 \end{bmatrix}$，$\lambda_2 = 2$ 对应 $\vb{v}_2 = \begin{bmatrix} 1 \\ 0 \end{bmatrix}$。故奇异值 $\sigma_1 = \sqrt{3},\ \sigma_2 = \sqrt{2}$，正交阵 $V = \begin{bmatrix} 0 & 1 \\ 1 & 0 \end{bmatrix}$，$\Sigma = \begin{bmatrix} \sqrt{3} & 0 \\ 0 & \sqrt{2} \\ 0 & 0 \end{bmatrix}$。
+  \item 计算前两个左奇异向量：
+        $$\vb{u}_1 = \frac{1}{\sqrt{3}} A\vb{v}_1 = \frac{1}{\sqrt{3}}\begin{bmatrix} 1 \\ 1 \\ 1 \end{bmatrix},\qquad
+          \vb{u}_2 = \frac{1}{\sqrt{2}} A\vb{v}_2 = \frac{1}{\sqrt{2}}\begin{bmatrix} 1 \\ 0 \\ -1 \end{bmatrix}.$$
+  \item 求与 $\vb{u}_1, \vb{u}_2$ 正交的单位向量（$\Nullop(A^T)$ 的单位基向量）：取 $\vb{u}_1 \times \vb{u}_2$ 并单位化得 $\vb{u}_3 = \frac{1}{\sqrt{6}}\begin{bmatrix} 1 \\ -2 \\ 1 \end{bmatrix}$。验证 $U\Sigma V^T = A$ 成立。\qedmark
+\end{psteps}
+\end{solbox}
+
+\subsection{低秩近似、PCA 与广义逆}
+
+按秩一外积展开，秩为 $r$ 的矩阵的 SVD 写作 $r$ 个秩一矩阵的加权和：
+$$A = U\Sigma V^T = \sigma_1 \vb{u}_1 \vb{v}_1^T + \sigma_2 \vb{u}_2 \vb{v}_2^T + \dots + \sigma_r \vb{u}_r \vb{v}_r^T.$$
+由于奇异值按 $\sigma_1 \ge \sigma_2 \ge \dots \ge \sigma_r > 0$ 降序排列，靠前项在矩阵逼近中占主导权重。
+
+\begin{theorem}[Eckart--Young 最佳低秩逼近定理]
+对任意 $k < r$，截取 SVD 前 $k$ 项所得秩-$k$ 矩阵 $A_k = \sum_{i=1}^{k} \sigma_i \vb{u}_i \vb{v}_i^T$，在所有秩不超过 $k$ 的矩阵中，同时使谱范数误差与 Frobenius 范数误差达到\textbf{全局最小}：
+$$\|A - A_k\|_2 = \sigma_{k+1},\qquad \|A - A_k\|_F = \sqrt{\sum_{i=k+1}^{r} \sigma_i^2}.$$
+\end{theorem}
+
+\begin{remark}[SVD 在数据分析与深度学习中的典型应用]
+\begin{items}
+  \item \textbf{主成分分析（PCA）}：对中心化数据矩阵 $X \in \mathbb{R}^{N \times d}$ 作 SVD，其前 $k$ 个右奇异向量 $\vb{v}_1, \dots, \vb{v}_k$ 恰为样本协方差矩阵 $\frac{1}{N} X^T X$ 最大 $k$ 个特征值对应的正交主方向，投影至其张成子空间可保留最大样本方差。
+  \item \textbf{低秩自适应微调（LoRA）}：微调参数矩阵 $W \in \mathbb{R}^{d \times d}$ 时，将权重增量参数化为低秩乘积 $\Delta W = B A$（$B \in \mathbb{R}^{d \times r},\ A \in \mathbb{R}^{r \times d},\ r \ll d$），使可训练参数量由 $d^2$ 降至 $2dr$。
+  \item \textbf{Moore--Penrose 伪逆}：将 $\Sigma$ 非零奇异值取倒数并转置得 $\Sigma^+$，定义 $A^+ = V \Sigma^+ U^T$，可统一给出任意线性方程组 $A\vb{x}=\vb{b}$ 的最小范数最小二乘解 $\hat{\vb{x}} = A^+ \vb{b}$。
+\end{items}
+\end{remark}

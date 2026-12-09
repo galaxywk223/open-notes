@@ -1,0 +1,316 @@
+
+%======================================================================
+\section{多维随机变量与和的分布}
+%======================================================================
+
+一次试验往往同时产生多个数值：一个人的身高与体重，两枚骰子各自的点数，同一产品的若干项指标。研究它们需要同时描述多个随机变量的联合规律。本章以二维情形为主建立联合分布、边缘分布与条件分布的概念，给出独立性的刻画，然后集中讨论一个贯穿全书的问题：两个独立随机变量之和服从什么分布。答案是卷积，它在几何上对应联合分布沿对角线的切片；对正态分布而言，旋转对称性使这一计算变得一目了然。
+
+\subsection{联合分布与边缘分布}
+
+\begin{definition}[\term{联合分布函数}{Joint distribution function}]
+设 $X,Y$ 为同一概率空间上的随机变量，称 $(X,Y)$ 为二维随机变量，称
+$$F(x,y)=P(X\le x,\ Y\le y),\qquad (x,y)\in\mathbb R^2$$
+为其联合分布函数。$F_X(x)=F(x,+\infty)=\lim_{y\to+\infty}F(x,y)$ 与 $F_Y(y)=F(+\infty,y)$ 分别称为 $X$ 与 $Y$ 的\term{边缘分布函数}{Marginal distribution function}。
+\end{definition}
+
+由联合分布函数可以求出 $(X,Y)$ 落入任一矩形的概率：
+$$P(x_1<X\le x_2,\ y_1<Y\le y_2)=F(x_2,y_2)-F(x_1,y_2)-F(x_2,y_1)+F(x_1,y_1).$$
+
+\begin{definition}[二维离散型与连续型随机变量]
+\begin{items}
+  \item 若 $(X,Y)$ 只取有限或可列个值 $(x_i,y_j)$，则称其为二维离散型随机变量，$p_{ij}=P(X=x_i,Y=y_j)$ 称为\termzh{联合分布律}，满足 $p_{ij}\ge0$，$\sum_{i,j}p_{ij}=1$。边缘分布律为
+  $$p_{i\cdot}=P(X=x_i)=\sum_jp_{ij},\qquad p_{\cdot j}=P(Y=y_j)=\sum_ip_{ij}.$$
+  \item 若存在非负函数 $f(x,y)$，使 $F(x,y)=\int_{-\infty}^x\int_{-\infty}^yf(u,v)\dd v\dd u$，则称 $(X,Y)$ 为二维连续型随机变量，$f$ 称为\term{联合密度}{Joint density}。对平面上的区域 $D$，$P\big((X,Y)\in D\big)=\iint_Df(x,y)\dd x\dd y$。边缘密度为
+  $$f_X(x)=\int_{-\infty}^{+\infty}f(x,y)\dd y,\qquad f_Y(y)=\int_{-\infty}^{+\infty}f(x,y)\dd x.$$
+\end{items}
+\end{definition}
+
+联合密度的图形是一张曲面，曲面下方的体积为 $1$；落入区域 $D$ 的概率是 $D$ 上方曲面下的体积。边缘密度 $f_X(x)$ 是用平面 $X=x$ 截曲面所得截线下的面积，相当于将整张曲面沿 $y$ 方向投影压缩到 $x$ 轴上。
+
+\begin{example}[由联合密度求边缘密度]
+设 $(X,Y)$ 的联合密度为 $f(x,y)=e^{-y}$，$0<x<y$，其余处为 $0$。求边缘密度与 $P(X+Y\le1)$。
+\end{example}
+
+\begin{solbox}
+先验证 $\int_0^\infty\int_0^ye^{-y}\dd x\dd y=\int_0^\infty ye^{-y}\dd y=1$。边缘密度：
+$$f_X(x)=\int_x^{\infty}e^{-y}\dd y=e^{-x}\ (x>0),\qquad f_Y(y)=\int_0^ye^{-y}\dd x=ye^{-y}\ (y>0).$$
+即 $X\sim\Expo(1)$，$Y\sim\Gammadist(2,1)$。区域 $\{x+y\le1,\ 0<x<y\}$ 即 $0<x<\frac12$，$x<y\le1-x$，于是
+$$P(X+Y\le1)=\int_0^{1/2}\int_x^{1-x}e^{-y}\dd y\dd x=\int_0^{1/2}\big(e^{-x}-e^{x-1}\big)\dd x=1-2e^{-1/2}+e^{-1}\approx0.155.$$
+\end{solbox}
+
+\begin{definition}[\term{二维正态分布}{Bivariate normal distribution}]
+若 $(X,Y)$ 的联合密度为
+$$f(x,y)=\frac{1}{2\pi\sigma_1\sigma_2\sqrt{1-\rho^2}}\exp\Big\{-\frac{Q(x,y)}{2(1-\rho^2)}\Big\},$$
+$$Q(x,y)=\frac{(x-\mu_1)^2}{\sigma_1^2}-\frac{2\rho(x-\mu_1)(y-\mu_2)}{\sigma_1\sigma_2}+\frac{(y-\mu_2)^2}{\sigma_2^2},$$
+其中 $\sigma_1,\sigma_2>0$，$|\rho|<1$，则称 $(X,Y)$ 服从二维正态分布，记作 $(X,Y)\sim\Norm(\mu_1,\mu_2,\sigma_1^2,\sigma_2^2,\rho)$。
+\end{definition}
+
+\begin{property}[二维正态的边缘分布]
+若 $(X,Y)\sim\Norm(\mu_1,\mu_2,\sigma_1^2,\sigma_2^2,\rho)$，则 $X\sim\Norm(\mu_1,\sigma_1^2)$，$Y\sim\Norm(\mu_2,\sigma_2^2)$，与 $\rho$ 无关。
+\end{property}
+
+\begin{proofbox}
+令 $u=\frac{x-\mu_1}{\sigma_1}$，$v=\frac{y-\mu_2}{\sigma_2}$。则 $Q=u^2-2\rho uv+v^2=(v-\rho u)^2+(1-\rho^2)u^2$，故
+$$f(x,y)=\frac{1}{\sqrt{2\pi}\sigma_1}e^{-u^2/2}\cdot\frac{1}{\sqrt{2\pi}\sigma_2\sqrt{1-\rho^2}}\exp\Big(-\frac{(v-\rho u)^2}{2(1-\rho^2)}\Big).$$
+对 $y$ 积分时 $\dd y=\sigma_2\dd v$，第二个因子是 $v$ 的 $\Norm(\rho u,1-\rho^2)$ 密度（除以 $\sigma_2$），积分为 $1$，于是 $f_X(x)=\frac{1}{\sqrt{2\pi}\sigma_1}e^{-(x-\mu_1)^2/(2\sigma_1^2)}$。$Y$ 同理。\qedmark
+\end{proofbox}
+
+由此可见，边缘分布不能决定联合分布：参数 $\rho$ 不同的二维正态分布具有完全相同的边缘分布。第六章将说明 $\rho$ 正是 $X$ 与 $Y$ 的相关系数。
+
+\subsection{条件分布与独立性}
+
+\begin{definition}[\term{条件分布}{Conditional distribution}]
+\begin{items}
+  \item 离散型：若 $P(Y=y_j)>0$，在 $Y=y_j$ 条件下 $X$ 的条件分布律为 $P(X=x_i\mid Y=y_j)=\dfrac{p_{ij}}{p_{\cdot j}}$。
+  \item 连续型：若 $f_Y(y)>0$，在 $Y=y$ 条件下 $X$ 的\term{条件密度}{Conditional density}为
+  $$f_{X\mid Y}(x\mid y)=\frac{f(x,y)}{f_Y(y)}.$$
+\end{items}
+\end{definition}
+
+连续情形中 $P(Y=y)=0$，不能直接套用条件概率的定义。条件密度应理解为极限：$P(X\le x\mid y<Y\le y+\Delta y)$ 在 $\Delta y\to0$ 时的极限对 $x$ 求导所得。几何上，$f_{X\mid Y}(\cdot\mid y)$ 就是用平面 $Y=y$ 截联合密度曲面所得的截线，除以截线下面积 $f_Y(y)$ 加以归一化。
+
+\begin{example}[条件密度]
+续上例，$f(x,y)=e^{-y}$（$0<x<y$）。对 $y>0$，
+$$f_{X\mid Y}(x\mid y)=\frac{e^{-y}}{ye^{-y}}=\frac1y,\qquad 0<x<y,$$
+即已知 $Y=y$ 时 $X$ 在 $(0,y)$ 上均匀分布。对 $x>0$，$f_{Y\mid X}(y\mid x)=\frac{e^{-y}}{e^{-x}}=e^{-(y-x)}$（$y>x$），即已知 $X=x$ 时 $Y-x\sim\Expo(1)$。
+\end{example}
+
+\begin{definition}[随机变量的\term{独立性}{Independence}]
+若对一切 $x,y$，$F(x,y)=F_X(x)F_Y(y)$，则称 $X$ 与 $Y$ 相互独立。等价地：
+\begin{items}
+  \item 离散型：对一切 $i,j$，$p_{ij}=p_{i\cdot}\,p_{\cdot j}$；
+  \item 连续型：$f(x,y)=f_X(x)f_Y(y)$ 几乎处处成立。
+\end{items}
+$n$ 个随机变量的独立性同样定义为联合分布函数等于边缘分布函数之积。若 $X_1,\dots,X_n$ 相互独立且同分布，简记为 i.i.d.（independent and identically distributed）。
+\end{definition}
+
+\begin{property}
+\begin{items}
+  \item 若 $X,Y$ 独立，则对任意（可测）函数 $g,h$，$g(X)$ 与 $h(Y)$ 也独立。
+  \item 若 $(X,Y)$ 服从二维正态分布，则 $X,Y$ 独立的充要条件是 $\rho=0$。
+\end{items}
+\end{property}
+
+\begin{proofbox}
+(1) $P(g(X)\le a,h(Y)\le b)=P(X\in g^{-1}(-\infty,a],\ Y\in h^{-1}(-\infty,b])$，由独立性（推广到一般集合）分解为两概率之积。
+
+(2) $\rho=0$ 时联合密度显然分解为两个边缘正态密度之积。反之若独立，则对一切 $(x,y)$ 有 $f(x,y)=f_X(x)f_Y(y)$；取 $x=\mu_1$，$y=\mu_2$ 得 $\frac{1}{2\pi\sigma_1\sigma_2\sqrt{1-\rho^2}}=\frac{1}{2\pi\sigma_1\sigma_2}$，故 $\rho=0$。\qedmark
+\end{proofbox}
+
+\begin{example}[最大值与最小值的分布]
+设 $X_1,\dots,X_n$ 相互独立，分布函数分别为 $F_1,\dots,F_n$。则
+$$P(\max_iX_i\le x)=\prod_{i=1}^nF_i(x),\qquad P(\min_iX_i>x)=\prod_{i=1}^n\big(1-F_i(x)\big).$$
+因为「最大值不超过 $x$」等价于「每个都不超过 $x$」，「最小值大于 $x$」等价于「每个都大于 $x$」。例如 $n$ 个独立元件寿命 $X_i\sim\Expo(\lambda_i)$ 串联时，系统寿命 $\min_iX_i$ 的生存函数为 $\prod_ie^{-\lambda_ix}=e^{-(\sum_i\lambda_i)x}$，即 $\min_iX_i\sim\Expo(\lambda_1+\cdots+\lambda_n)$。
+\end{example}
+
+\subsection{离散卷积：和的分布}
+
+先看最简单的例子：同时掷一枚蓝色骰子与一枚红色骰子，两者独立，点数之和是多少。把两骰点数 $(i,j)$ 排成 $6\times6$ 的方阵，每格概率 $\frac1{36}$。点数之和为 $k$ 的格子恰好位于方阵的一条反对角线 $i+j=k$ 上。因此求和的分布，就是把方阵沿每条反对角线上的概率加起来：和为 $7$ 的对角线最长，有 $6$ 格，概率 $\frac{6}{36}$；和为 $2$ 或 $12$ 的只有 $1$ 格。
+
+若骰子不均匀，各格的概率不再相等，而是 $P(X=i)P(Y=j)$（独立性保证可以相乘），求和的分布仍是沿反对角线把各格概率相加。
+
+\begin{center}
+\begin{tikzpicture}[font=\scriptsize,scale=0.5]
+  \begin{scope}
+    \foreach \i in {1,...,6}{\foreach \j in {1,...,6}{
+      \pgfmathtruncatemacro{\s}{\i+\j}
+      \ifnum\s=7 \fill[accent!40] (\i-1,\j-1) rectangle (\i,\j); \fi
+      \ifnum\s=5 \fill[accentpale] (\i-1,\j-1) rectangle (\i,\j); \fi
+      \draw[black!40] (\i-1,\j-1) rectangle (\i,\j);
+      \node at (\i-0.5,\j-0.5) {\s};}}
+    \foreach \i in {1,...,6}{\node[below] at (\i-0.5,0) {\i}; \node[left] at (0,\i-0.5) {\i};}
+    \node[below] at (3,-0.8) {蓝骰点数 $i$}; \node[rotate=90,above] at (-0.9,3) {红骰点数 $j$};
+    \node at (3,-2.6) {(a) 同一反对角线上的格子点数之和相同};
+  \end{scope}
+  \begin{scope}[xshift=10.5cm]
+    \foreach \k/\c in {2/1,3/2,4/3,5/4,6/5,7/6,8/5,9/4,10/3,11/2,12/1}{
+      \fill[accentpale] ({0.8*(\k-2)},0) rectangle ({0.8*(\k-2)+0.6},{0.85*\c});
+      \draw[accent] ({0.8*(\k-2)},0) rectangle ({0.8*(\k-2)+0.6},{0.85*\c});
+      \node[below] at ({0.8*(\k-2)+0.3},0) {\k};
+      \node[above] at ({0.8*(\k-2)+0.3},{0.85*\c}) {\c};}
+    \draw (-0.2,0) -- (8.8,0);
+    \node at (4.3,-2.6) {(b) 和的分布律（纵轴为格子数，再除以 $36$）};
+  \end{scope}
+\end{tikzpicture}
+\par\vspace{3pt}{\small\heiti 图 5.1\quad 两骰点数和：沿反对角线累加即得卷积}
+\end{center}
+
+\begin{theorem}[离散卷积公式]
+设 $X,Y$ 相互独立，均取整数值，则 $Z=X+Y$ 的分布律为
+$$P(Z=k)=\sum_{i}P(X=i)\,P(Y=k-i).$$
+记 $p_X(i)=P(X=i)$ 等，上式写作 $p_Z=p_X*p_Y$，称为 $p_X$ 与 $p_Y$ 的\term{卷积}{Convolution}。
+\end{theorem}
+
+\begin{proofbox}
+事件 $\{Z=k\}=\bigcup_i\{X=i,\ Y=k-i\}$，右端各事件两两互斥，由可列可加性与独立性，$P(Z=k)=\sum_iP(X=i,Y=k-i)=\sum_iP(X=i)P(Y=k-i)$。\qedmark
+\end{proofbox}
+
+\begin{remark}[卷积的另一种图景：翻转、滑动、相乘、求和]
+固定 $k$，把 $p_Y$ 的序列左右翻转，使 $p_Y(k-i)$ 与 $p_X(i)$ 上下对齐；对齐的各项两两相乘再相加，即得 $p_Z(k)$；改变 $k$ 相当于把翻转后的序列左右滑动。这与方阵的反对角线求和是同一计算的两种排列方式。同样的运算出现在多项式乘法中：$\big(\sum_ia_ix^i\big)\big(\sum_jb_jx^j\big)$ 中 $x^k$ 的系数为 $\sum_ia_ib_{k-i}$。因此，若以 $g_X(s)=\sum_iP(X=i)s^i$ 表示分布律的生成多项式（母函数），则独立和的母函数等于母函数之积：$g_{X+Y}=g_Xg_Y$。这一观点在第六章推广为矩母函数。卷积还出现在信号处理的滑动平均、图像的模糊滤波等问题中，大规模计算可借助快速傅里叶变换完成。
+\end{remark}
+
+\begin{theorem}[二项分布与泊松分布的可加性]
+设 $X,Y$ 相互独立。
+\begin{items}
+  \item 若 $X\sim\Bin(m,p)$，$Y\sim\Bin(n,p)$，则 $X+Y\sim\Bin(m+n,p)$；
+  \item 若 $X\sim\Pois(\lambda_1)$，$Y\sim\Pois(\lambda_2)$，则 $X+Y\sim\Pois(\lambda_1+\lambda_2)$。
+\end{items}
+\end{theorem}
+
+\begin{proofbox}
+(1) 由卷积公式与范德蒙德恒等式 $\sum_i\binom mi\binom n{k-i}=\binom{m+n}{k}$，
+$$P(X+Y=k)=\sum_i\binom mip^i(1-p)^{m-i}\binom n{k-i}p^{k-i}(1-p)^{n-k+i}=\binom{m+n}{k}p^k(1-p)^{m+n-k}.$$
+也可直接理解：$m$ 次与 $n$ 次独立伯努利试验合起来是 $m+n$ 次。
+
+(2) $P(X+Y=k)=\sum_{i=0}^k\frac{\lambda_1^i}{i!}e^{-\lambda_1}\frac{\lambda_2^{k-i}}{(k-i)!}e^{-\lambda_2}=\frac{e^{-(\lambda_1+\lambda_2)}}{k!}\sum_{i=0}^k\binom ki\lambda_1^i\lambda_2^{k-i}=\frac{(\lambda_1+\lambda_2)^k}{k!}e^{-(\lambda_1+\lambda_2)}$。\qedmark
+\end{proofbox}
+
+\subsection{连续卷积与对角切片}
+
+\begin{theorem}[连续卷积公式]
+设 $X,Y$ 相互独立，密度分别为 $f,g$，则 $Z=X+Y$ 的密度为
+$$f_Z(s)=(f*g)(s)=\int_{-\infty}^{+\infty}f(x)\,g(s-x)\dd x.$$
+\end{theorem}
+
+\begin{proofbox}
+由独立性，$(X,Y)$ 的联合密度为 $f(x)g(y)$。$Z$ 的分布函数为
+$$F_Z(s)=\iint_{x+y\le s}f(x)g(y)\dd x\dd y=\int_{-\infty}^{+\infty}f(x)\Big(\int_{-\infty}^{s-x}g(y)\dd y\Big)\dd x.$$
+内层作代换 $y=t-x$，得 $F_Z(s)=\int_{-\infty}^{s}\Big(\int_{-\infty}^{+\infty}f(x)g(t-x)\dd x\Big)\dd t$，故被积函数即 $Z$ 的密度。\qedmark
+\end{proofbox}
+
+\begin{remark}[对角切片与因子 $\sqrt2$]
+与离散情形完全类比：在 $xy$ 平面上画出联合密度曲面 $f(x)g(y)$，满足 $x+y=s$ 的点构成一条斜率为 $-1$ 的直线。用竖直平面沿这条直线切开曲面，切口曲线下的面积度量了「和恰为 $s$」附近的概率；$s$ 变化时切片平行移动。卷积积分 $\int f(x)g(s-x)\dd x$ 正是沿这条直线把曲面高度累加，只是以 $x$ 为积分变量。直线上 $x$ 增加 $\dd x$ 时，沿直线走过的弧长为 $\sqrt2\dd x$，所以切片的面积等于 $\sqrt2\,(f*g)(s)$，卷积值是切片面积除以 $\sqrt2$。这一几何图景使卷积的对称性 $f*g=g*f$ 一目了然：交换 $x,y$ 只是把图形沿对角线翻转。
+\end{remark}
+
+\begin{example}[两个均匀分布之和]
+设 $X,Y$ 独立，均服从 $\Unif(-\frac12,\frac12)$，求 $Z=X+Y$ 的密度。
+\end{example}
+
+\begin{solbox}
+联合密度在正方形 $[-\frac12,\frac12]^2$ 上恒为 $1$。$f_Z(s)=\int f(x)f(s-x)\dd x$ 等于满足 $-\frac12<x<\frac12$ 且 $-\frac12<s-x<\frac12$ 的 $x$ 区间长度，即直线 $x+y=s$ 被正方形截得的弦在 $x$ 轴上的投影长度：
+$$f_Z(s)=\begin{cases}1+s,&-1<s\le0,\\1-s,&0<s<1,\\0,&\text{其他}.\end{cases}$$
+密度为以 $(0,1)$ 为顶点的三角形。正方形中心的对角线最长，两角的对角线最短，与两骰之和中间多、两端少的形状一致。
+\end{solbox}
+
+\begin{center}
+\begin{tikzpicture}[font=\scriptsize]
+  \begin{scope}[scale=2.0]
+    \fill[accentpale] (-0.5,-0.5) rectangle (0.5,0.5);
+    \draw (-0.5,-0.5) rectangle (0.5,0.5);
+    \foreach \s/\c in {-0.6/accent!50,0/accent,0.45/accent!50}{
+      \draw[\c,line width=0.9pt] ({max(-0.5,\s-0.5)},{\s-max(-0.5,\s-0.5)}) -- ({min(0.5,\s+0.5)},{\s-min(0.5,\s+0.5)});}
+    \draw[->,>=Stealth] (-0.8,0) -- (0.85,0) node[right] {$x$};
+    \draw[->,>=Stealth] (0,-0.8) -- (0,0.85) node[above] {$y$};
+    \node[accent] at (0.62,-0.62) {$x+y=0$};
+    \node at (0,-1.05) {(a) 联合密度为正方形上的常数};
+  \end{scope}
+  \begin{scope}[xshift=6.2cm,xscale=2.0,yscale=1.6]
+    \fill[accentpale] (-1,0) -- (0,1) -- (1,0) -- cycle;
+    \draw[accent,line width=1pt] (-1.3,0) -- (-1,0) -- (0,1) -- (1,0) -- (1.3,0);
+    \draw[->,>=Stealth] (-1.4,0) -- (1.5,0) node[right] {$s$};
+    \draw[->,>=Stealth] (0,0) -- (0,1.25) node[above] {$f_Z(s)$};
+    \node[below] at (-1,0) {$-1$}; \node[below] at (1,0) {$1$}; \node[left] at (0,1) {$1$};
+    \node at (0,-0.66) {(b) 两个之和：三角形};
+  \end{scope}
+  \begin{scope}[xshift=11.2cm,xscale=1.3,yscale=1.6]
+    \draw[accent,line width=1pt] plot[domain=-1.5:-0.5,samples=30] (\x,{0.5*(\x+1.5)^2})
+      -- plot[domain=-0.5:0.5,samples=30] (\x,{0.75-\x*\x}) -- plot[domain=0.5:1.5,samples=30] (\x,{0.5*(1.5-\x)^2});
+    \draw[black!55,dashed] plot[domain=-1.7:1.7,samples=60,smooth] (\x,{gauss(\x,0,0.5)});
+    \draw[->,>=Stealth] (-1.8,0) -- (1.9,0) node[right] {$s$};
+    \node[below] at (-1.5,0) {$-\frac32$}; \node[below] at (1.5,0) {$\frac32$};
+    \node at (0,-0.66) {(c) 三个之和与同方差正态（虚线）};
+  \end{scope}
+\end{tikzpicture}
+\par\vspace{3pt}{\small\heiti 图 5.2\quad 均匀分布的反复卷积：正方形对角切片得三角形，再卷积得分段二次的钟形}
+\end{center}
+
+\begin{remark}[反复卷积趋于钟形]
+再把三角形密度与 $\Unif(-\frac12,\frac12)$ 卷积，得到三个独立均匀变量之和的密度：
+$$f_3(s)=\begin{cases}\frac12(s+\frac32)^2,&-\frac32<s\le-\frac12,\\[2pt]\frac34-s^2,&-\frac12<s\le\frac12,\\[2pt]\frac12(\frac32-s)^2,&\frac12<s<\frac32,\end{cases}$$
+由三段抛物线拼成，已相当接近钟形，且与方差相同（均为 $\frac14$，见第六章）的正态密度几乎重合。与均匀密度卷积相当于做一次滑动平均，每做一次，函数就更光滑、更平坦。若每次都按标准差重新缩放横轴以抵消变平的效应，所得形状将趋于同一条钟形曲线。在「反复平滑」这一操作下，正态分布如同一个吸引一切的不动点。第七章的中心极限定理将精确表述这一现象。
+\end{remark}
+
+\begin{theorem}[指数分布之和为伽马分布]
+设 $X_1,\dots,X_n$ 独立同分布于 $\Expo(\lambda)$，则 $S_n=X_1+\cdots+X_n\sim\Gammadist(n,\lambda)$，密度为
+$$f_{S_n}(s)=\frac{\lambda^ns^{n-1}}{(n-1)!}e^{-\lambda s},\qquad s>0.$$
+\end{theorem}
+
+\begin{proofbox}
+对 $n$ 归纳。$n=1$ 时即指数密度。设对 $n$ 成立，则
+$$f_{S_{n+1}}(s)=\int_0^s\frac{\lambda^nx^{n-1}}{(n-1)!}e^{-\lambda x}\cdot\lambda e^{-\lambda(s-x)}\dd x=\frac{\lambda^{n+1}e^{-\lambda s}}{(n-1)!}\int_0^sx^{n-1}\dd x=\frac{\lambda^{n+1}s^n}{n!}e^{-\lambda s}.$$
+\qedmark
+\end{proofbox}
+
+由此，泊松过程中第 $n$ 个事件发生的时刻服从 $\Gammadist(n,\lambda)$，这是第三章负二项分布的连续版本。
+
+\subsection{正态分布的可加性}
+
+一般的卷积积分需要逐个计算，对角切片的形状也往往复杂。正态分布是一个例外：其联合密度的旋转对称性使切片面积可以不经积分直接得到。
+
+\begin{theorem}[两个独立正态之和]
+设 $X,Y$ 独立，均服从 $\Norm(0,1)$，则 $X+Y\sim\Norm(0,2)$。
+\end{theorem}
+
+\begin{proofbox}
+联合密度 $\varphi(x)\varphi(y)=\frac1{2\pi}e^{-(x^2+y^2)/2}$ 只依赖于到原点的距离，图形绕 $z$ 轴旋转对称。考察直线 $x+y=s$ 上方的切片：该直线与两坐标轴交于 $(s,0)$ 与 $(0,s)$，原点到它的距离为 $\frac{|s|}{\sqrt2}$。把整个图形绕 $z$ 轴旋转 $45^\circ$，由旋转对称性，曲面不变，而这条斜线被转到与 $y$ 轴平行、到原点距离同为 $\frac{s}{\sqrt2}$ 的直线 $x=\frac{s}{\sqrt2}$。后者上方的切片面积很容易计算：
+$$\int_{-\infty}^{+\infty}\varphi\Big(\frac{s}{\sqrt2}\Big)\varphi(y)\dd y=\varphi\Big(\frac{s}{\sqrt2}\Big)=\frac{1}{\sqrt{2\pi}}e^{-s^2/4}.$$
+由上节，卷积值等于斜切片面积除以 $\sqrt2$，故
+$$f_{X+Y}(s)=\frac{1}{\sqrt2}\cdot\frac1{\sqrt{2\pi}}e^{-s^2/4}=\frac{1}{\sqrt{2\pi}\cdot\sqrt2}\exp\Big(-\frac{s^2}{2\cdot2}\Big),$$
+正是 $\Norm(0,2)$ 的密度。\qedmark
+\end{proofbox}
+
+\begin{center}
+\begin{tikzpicture}[font=\scriptsize,scale=0.86]
+  \begin{scope}
+    \foreach \r/\o in {0.4/60,0.8/45,1.2/32,1.6/20,2.0/12}{\draw[accent!\o!white,line width=0.7pt] (0,0) circle (\r);}
+    \draw[->,>=Stealth,black!60] (-2.3,0) -- (2.4,0) node[right] {$x$};
+    \draw[->,>=Stealth,black!60] (0,-2.3) -- (0,2.4) node[above] {$y$};
+    \draw[accent,line width=1.1pt] (-0.5,2.3) -- (2.3,-0.5);
+    \draw[dashed] (0,0) -- (0.9,0.9) node[midway,above left=-1pt] {$\frac{s}{\sqrt2}$};
+    \node[accent,right] at (1.3,0.75) {$x+y=s$};
+    \node at (0,-2.75) {(a) 斜切片};
+  \end{scope}
+  \draw[->,>=Stealth,line width=0.8pt] (2.9,0) -- (4.1,0) node[midway,above] {旋转 $45^\circ$};
+  \begin{scope}[xshift=7cm]
+    \foreach \r/\o in {0.4/60,0.8/45,1.2/32,1.6/20,2.0/12}{\draw[accent!\o!white,line width=0.7pt] (0,0) circle (\r);}
+    \draw[->,>=Stealth,black!60] (-2.3,0) -- (2.4,0) node[right] {$x$};
+    \draw[->,>=Stealth,black!60] (0,-2.3) -- (0,2.4) node[above] {$y$};
+    \draw[accent,line width=1.1pt] (1.27,-2.3) -- (1.27,2.3);
+    \draw[dashed] (0,0) -- (1.27,0) node[midway,below] {$\frac{s}{\sqrt2}$};
+    \node[accent,right] at (1.3,1.6) {$x=\frac{s}{\sqrt2}$};
+    \node at (0,-2.75) {(b) 竖直切片，面积相同};
+  \end{scope}
+  \begin{scope}[xshift=12.0cm,yscale=0.85]
+    \draw[accent!50,line width=0.8pt] plot[domain=-2.3:2.3,samples=60,smooth] (\x,{4.2*gauss(\x,0,1)});
+    \draw[accent,line width=1.1pt] plot[domain=-2.3:2.3,samples=60,smooth] (\x,{4.2*gauss(\x,0,1)*exp(-0.8)});
+    \draw[->,>=Stealth,black!60] (-2.4,0) -- (2.5,0) node[right] {$y$};
+    \node[accent,align=center] at (0,2.25) {截线 $=\varphi(\frac{s}{\sqrt2})\varphi(y)$\\与 $\varphi(y)$ 同形};
+    \node at (0,-1.38) {(c) 截线只差一个常数倍};
+  \end{scope}
+\end{tikzpicture}
+\par\vspace{3pt}{\small\heiti 图 5.3\quad 旋转对称性把斜切片变为竖直切片（等高线为联合密度的同心圆）}
+\end{center}
+
+上述论证的关键在于：沿竖直方向切片时，切口曲线就是 $\varphi(y)$ 乘一个常数，面积等于该常数乘 $\int\varphi(y)\dd y$；而正是这个积分中的 $\sqrt{2\pi}$（来自第四章的 $\sqrt\pi$）在归一化时被约去。$\pi$ 出现在正态密度中，与正态分布在相加下保持形状不变，根源都是同一个旋转对称性。
+
+\begin{theorem}[正态分布的可加性]
+设 $X\sim\Norm(\mu_1,\sigma_1^2)$，$Y\sim\Norm(\mu_2,\sigma_2^2)$ 且相互独立，则
+$$X+Y\sim\Norm(\mu_1+\mu_2,\ \sigma_1^2+\sigma_2^2).$$
+更一般地，相互独立的正态随机变量的任意线性组合 $\sum_ia_iX_i+b$（$a_i$ 不全为零）仍服从正态分布。
+\end{theorem}
+
+\begin{proofbox}
+写 $X=\mu_1+\sigma_1U$，$Y=\mu_2+\sigma_2V$，其中 $U,V$ 独立，均服从 $\Norm(0,1)$。记 $\sigma=\sqrt{\sigma_1^2+\sigma_2^2}$，则对任意 $t$，
+$$P\big(\sigma_1U+\sigma_2V\le t\big)=P\big((U,V)\ \text{落在直线}\ \sigma_1u+\sigma_2v=t\ \text{的下侧}\big).$$
+该直线的单位法向量为 $(\frac{\sigma_1}{\sigma},\frac{\sigma_2}\sigma)$，原点到它的有向距离为 $\frac t\sigma$。将坐标系旋转，使新的第一坐标轴沿此法向量：新坐标 $U'=\frac{\sigma_1}{\sigma}U+\frac{\sigma_2}{\sigma}V$。由于 $(U,V)$ 的联合密度旋转对称，旋转后的 $(U',V')$ 仍具有同一联合密度，故 $U'\sim\Norm(0,1)$。于是
+$$P(\sigma_1U+\sigma_2V\le t)=P\Big(U'\le\frac t\sigma\Big)=\Phi\Big(\frac{t}{\sigma}\Big),$$
+即 $\sigma_1U+\sigma_2V\sim\Norm(0,\sigma^2)$，从而 $X+Y\sim\Norm(\mu_1+\mu_2,\sigma^2)$。线性组合的情形：由第四章，$a_iX_i$ 仍为正态，再对项数归纳。\qedmark
+\end{proofbox}
+
+\begin{remark}[正态分布是「相加再标准化」的不动点]
+设 $X,Y$ 独立同分布于 $\Norm(0,1)$，则由上述定理，
+$$\frac{X+Y}{\sqrt2}\sim\Norm(0,1).$$
+两个独立的标准正态变量相加，再除以 $\sqrt2$ 使方差恢复为 $1$，分布完全不变。换言之，在「独立相加再标准化」的操作下，标准正态分布是一个不动点。中心极限定理断言，从任何方差有限的分布出发，反复做这一操作，分布都会趋于某个固定形状；既然正态分布在该操作下保持不变，而它本身也属于这些出发点之一，那么这个共同的极限只能是正态分布。这把「为什么是正态」的问题，归结为本节的旋转对称性。
+\end{remark}
+
+\addtocontents{toc}{\protect\newpage\protect\thispagestyle{empty}\protect\vspace*{2.4cm}}

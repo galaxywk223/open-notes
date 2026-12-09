@@ -1,0 +1,148 @@
+
+%======================================================================
+\newpage
+\section{积分论}
+%======================================================================
+
+\subsection{Lebesgue 积分的定义与基本性质}
+
+\begin{definition}[\termzh{Lebesgue 积分}的三步构造]
+设 $E \subseteq \mathbb{R}^n$ 为可测集（约定 $0 \cdot (+\infty) = 0$）：
+\begin{items}
+  \item \textbf{非负简单函数}：设 $\varphi(x) = \sum_{k=1}^{m} c_k \chi_{E_k}(x)$（$c_k \ge 0$，$E_k$ 两两不相交可测，$E = \bigcup_{k=1}^{m} E_k$），定义
+        $$\int_E \varphi(x) \dd x = \sum_{k=1}^{m} c_k m(E_k) \in [0, +\infty].$$
+        若 $\varphi = 0 \aeq$ 于 $E$，则 $\int_E \varphi \dd x = 0$；对 $c \ge 0$ 有 $\int_E c\varphi \dd x = c \int_E \varphi \dd x$。
+  \item \textbf{非负可测函数}：设 $f(x) \ge 0$ 在 $E$ 上可测，定义
+        $$\int_E f(x) \dd x = \sup\left\{ \int_E \varphi(x) \dd x \;\middle|\; 0 \le \varphi \le f,\ \varphi \text{ 为 } E \text{ 上非负简单函数} \right\} \in [0, +\infty].$$
+  \item \textbf{一般可测函数}：设 $f(x)$ 在 $E$ 上可测，分解为 $f = f^+ - f^-$（其中 $f^+ = \max\{f, 0\} \ge 0$，$f^- = \max\{-f, 0\} \ge 0$）。当 $\int_E f^+ \dd x$ 与 $\int_E f^- \dd x$ \textbf{均有限}时，称 $f$ 在 $E$ 上\termzh{Lebesgue 可积}（简称 $L$ 可积，记作 $f \in L(E)$），并定义
+        $$\int_E f(x) \dd x = \int_E f^+(x) \dd x - \int_E f^-(x) \dd x.$$
+\end{items}
+\end{definition}
+
+\begin{remark}[$f$ 可积与 $|f|$ 可积的等价前提]
+因 $|f| = f^+ + f^-$，当 $f$ 为\textbf{可测函数}时，
+$$f \in L(E) \iff |f| \in L(E) \iff \int_E |f(x)| \dd x < +\infty,$$
+即 Lebesgue 可积蕴含绝对可积。但若题设\textbf{未假定 $f$ 可测}，则「$|f|$ 在 $[0, 1]$ 上 $L$ 可积」不能推出「$f$ 在 $[0, 1]$ 上 $L$ 可积」：取 $[0, 1]$ 的不可测子集 $A$，令 $f(x) = 1$（$x \in A$）及 $f(x) = -1$（$x \in [0, 1] \setminus A$），则 $|f(x)| \equiv 1$ 可积，但 $E[f > 0] = A$ 不可测，故 $f$ 不可测从而不可积。同样地，对 Riemann 积分取 $f(x) = 2D(x) - 1$，亦有 $|f| \equiv 1$ 在 $[0, 1]$ 上 $R$ 可积而 $f$ 不 $R$ 可积。
+\end{remark}
+
+\needspace{10\baselineskip}
+\subsection{积分与极限交换的三大定理及其推论}
+
+\begin{theorem}[\termzh{Levi 单调收敛定理}]
+设 $\{f_n\}_{n=1}^{\infty}$ 为可测集 $E$ 上的非负单调递增可测函数列（$0 \le f_1 \le f_2 \le \cdots$），且 $\lim_{n \to \infty} f_n(x) = f(x)$ 成立（或 $\aeq$ 成立），则
+$$\lim_{n \to \infty} \int_E f_n(x) \dd x = \int_E f(x) \dd x.$$
+特别地，对任意非负可测函数项级数 $\sum_{n=1}^{\infty} u_n(x)$，恒可逐项积分：
+$$\int_E \sum_{n=1}^{\infty} u_n(x) \dd x = \sum_{n=1}^{\infty} \int_E u_n(x) \dd x.$$
+\end{theorem}
+
+\begin{theorem}[\termzh{Fatou 引理}]
+设 $\{f_n\}_{n=1}^{\infty}$ 为可测集 $E$ 上的非负可测函数列，则
+$$\int_E \varliminf_{n \to \infty} f_n(x) \dd x \le \varliminf_{n \to \infty} \int_E f_n(x) \dd x.$$
+\end{theorem}
+
+\begin{theorem}[\termzh{Lebesgue 控制收敛定理}]
+设 $\{f_n\}_{n=1}^{\infty}$ 为可测集 $E$ 上的可测函数列，满足：
+\begin{items}
+  \item $f_n(x) \to f(x) \aeq$ 于 $E$；
+  \item 存在 $E$ 上的\textbf{可积}控制函数 $F \in L(E)$，使得对一切 $n \ge 1$ 均有 $|f_n(x)| \le F(x) \aeq$ 于 $E$。
+\end{items}
+则 $f \in L(E)$，且可交换极限与积分顺序：
+$$\lim_{n \to \infty} \int_E f_n(x) \dd x = \int_E f(x) \dd x.$$
+\end{theorem}
+
+\begin{remark}
+仅知 $f_n \to f \aeq$ 于 $E$（甚至非负可测）并不足以保证 $\lim \int_E f_n = \int_E f$，控制函数 $F$ 的可积性不可或缺。例如在 $[0, 1]$ 上取 $f_n(x) = n \chi_{(0, 1/n]}(x)$，有 $f_n \to 0$ 处处成立，但 $\int_0^1 f_n \dd x = 1 \neq 0 = \int_0^1 0 \dd x$。
+\end{remark}
+
+\begin{example}[控制收敛定理与单调收敛定理的典型计算]
+计算下列极限与级数：
+\begin{items}
+  \item $\displaystyle \lim_{n \to \infty} (R)\int_0^{+\infty} \frac{n \sin(x/n)}{x(1 + x^2)} \dd x$；
+  \item $\displaystyle \lim_{n \to \infty} (R)\int_0^1 \frac{nx}{1 + n^2 x^2} \cos^{2024}(nx + 2003) \dd x$；
+  \item $\displaystyle \sum_{n=1}^{\infty} (L)\int_0^1 \frac{x^2 e^x}{(1 + x^2)^n} \dd x$。
+\end{items}
+\end{example}
+
+\begin{solbox}
+\begin{psteps}
+  \item 记 $f_n(x) = \frac{n \sin(x/n)}{x(1 + x^2)}$（$x > 0$）。对每个 $x > 0$，有 $\lim_{n \to \infty} f_n(x) = \lim_{n \to \infty} \frac{\sin(x/n)}{x/n} \cdot \frac{1}{1 + x^2} = \frac{1}{1 + x^2}$。利用基本不等式 $|\sin u| \le |u|$（$u \in \mathbb{R}$），得控制估计
+        $$|f_n(x)| = \frac{|\sin(x/n)|}{x/n} \cdot \frac{1}{1 + x^2} \le \frac{1}{1 + x^2} =: F(x),$$
+        且 $\int_0^{+\infty} F(x) \dd x = \arctan x\Big|_0^{+\infty} = \frac{\pi}{2} < +\infty$，即 $F \in L([0, +\infty))$。由 $|f_n| \le F$ 及 $f_n$ 在每个有限区间上连续，广义 $R$ 积分 $(R)\int_0^{+\infty} f_n \dd x$ 绝对收敛，故 $(R)\int_0^{+\infty} f_n \dd x = (L)\int_{[0, +\infty)} f_n \dd x$。由定理 5.3（控制收敛定理），
+        $$\lim_{n \to \infty} \int_0^{+\infty} \frac{n \sin(x/n)}{x(1 + x^2)} \dd x = \int_0^{+\infty} \frac{1}{1 + x^2} \dd x = \frac{\pi}{2}.$$
+  \item 记 $g_n(x) = \frac{nx}{1 + n^2 x^2} \cos^{2024}(nx + 2003)$（$x \in [0, 1]$）。由均值不等式 $1 + n^2 x^2 \ge 2nx$，对一切 $x \in [0, 1]$ 均有
+        $$|g_n(x)| \le \frac{nx}{1 + n^2 x^2} \le \frac{1}{2} =: F(x),$$
+        显然 $F(x) \equiv \frac{1}{2} \in L([0, 1])$。对任意 $x \in (0, 1]$，有 $|g_n(x)| \le \frac{nx}{1 + n^2 x^2} \to 0$（$n \to \infty$），故 $g_n(x) \to 0 \aeq$ 于 $[0, 1]$。由控制收敛定理得极限为 $\int_0^1 0 \dd x = 0$。（注：若将分母改为 $a^2 + n^2 x^2$ 或将余弦换为 $\sin^k(x + n)$，控制函数为 $\frac{1}{2a}$，极限同样为 $0$。）
+  \item 被积函数列 $u_n(x) = \frac{x^2 e^x}{(1 + x^2)^n} \ge 0$ 在 $[0, 1]$ 上连续因而可测。由定理 5.1（非负项级数逐项积分），对任意 $x \in (0, 1]$，等比级数公比 $\frac{1}{1 + x^2} \in [\frac{1}{2}, 1)$，有
+        $$\sum_{n=1}^{\infty} \frac{x^2 e^x}{(1 + x^2)^n} = x^2 e^x \cdot \frac{\frac{1}{1 + x^2}}{1 - \frac{1}{1 + x^2}} = x^2 e^x \cdot \frac{1}{x^2} = e^x,$$
+        仅在单点 $x = 0$ 处和为 $0$（零测集不影响积分）。于是
+        $$\sum_{n=1}^{\infty} \int_0^1 \frac{x^2 e^x}{(1 + x^2)^n} \dd x = \int_0^1 \sum_{n=1}^{\infty} \frac{x^2 e^x}{(1 + x^2)^n} \dd x = \int_0^1 e^x \dd x = e - 1.$$
+        \qedmark
+\end{psteps}
+\end{solbox}
+
+\begin{theorem}[积分的绝对连续性]
+设 $f \in L(E)$，则对任意 $\varepsilon > 0$，存在 $\delta > 0$，使得对任意可测子集 $A \subseteq E$，只要 $m(A) < \delta$，就有
+$$\left|\int_A f(x) \dd x\right| \le \int_A |f(x)| \dd x < \varepsilon.$$
+\end{theorem}
+
+\begin{proofbox}
+构造截断函数列 $f_n(x) = \min\{|f(x)|, n\}$（$n = 1, 2, \dots$），则 $0 \le f_1 \le f_2 \le \cdots \le |f|$ 且 $f_n(x) \to |f(x)|$。由定理 5.1（Levi 单调收敛定理），$\lim_{n \to \infty} \int_E f_n(x) \dd x = \int_E |f(x)| \dd x < +\infty$。故对任意 $\varepsilon > 0$，存在正整数 $N$ 使得 $\int_E \bigl(|f(x)| - f_N(x)\bigr) \dd x < \frac{\varepsilon}{2}$。取 $\delta = \frac{\varepsilon}{2N} > 0$，对任意满足 $m(A) < \delta$ 的可测集 $A \subseteq E$，有
+\begin{align*}
+  \int_A |f(x)| \dd x &= \int_A \bigl(|f(x)| - f_N(x)\bigr) \dd x + \int_A f_N(x) \dd x \\
+                      &\le \int_E \bigl(|f(x)| - f_N(x)\bigr) \dd x + N \cdot m(A) < \frac{\varepsilon}{2} + N \cdot \frac{\varepsilon}{2N} = \varepsilon.
+\end{align*}
+结合 $\bigl|\int_A f \dd x\bigr| \le \int_A |f| \dd x$ 即得所证。\qedmark
+\end{proofbox}
+
+\begin{theorem}[Chebyshev 不等式及其推论链]
+设 $E \subseteq \mathbb{R}^n$ 为可测集：
+\begin{items}
+  \item \termzh{Chebyshev 不等式}：若 $f$ 在 $E$ 上可测，则对任意 $\sigma > 0$，有
+        $$m\bigl(E[|f| \ge \sigma]\bigr) \le \frac{1}{\sigma} \int_E |f(x)| \dd x.$$
+  \item \textbf{高阶尾估计}：若 $f \in L(E)$，则 $\lim_{n \to \infty} n \cdot m\bigl(E[|f| \ge n]\bigr) = 0$。
+  \item \textbf{非负积分为零的性质}：若 $f(x) \ge 0$ 在 $E$ 上可测且 $\int_E f(x) \dd x = 0$，则 $f(x) = 0 \aeq$ 于 $E$。
+  \item \textbf{$L^1$ 收敛推依测度收敛与 $\aeq$ 收敛子列}：若 $\{f_n\} \subset L(E),\ f \in L(E)$ 且满足
+        $$\lim_{n \to \infty} \int_E |f_n(x) - f(x)| \dd x = 0,$$
+        则 $f_n \Rightarrow f$ 于 $E$，从而存在子列 $\{f_{n_k}\}$ 使得 $f_{n_k} \to f \aeq$ 于 $E$。
+\end{items}
+\end{theorem}
+
+\begin{proofbox}
+\begin{psteps}
+  \item 记 $E_\sigma = E[|f| \ge \sigma]$。因 $f$ 可测，$E_\sigma \subseteq E$ 为可测集，且在 $E_\sigma$ 上 $|f(x)| \ge \sigma$。由积分的非负性与单调性得
+        $$\int_E |f(x)| \dd x \ge \int_{E_\sigma} |f(x)| \dd x \ge \int_{E_\sigma} \sigma \dd x = \sigma \cdot m(E_\sigma),$$
+        两边除以 $\sigma > 0$ 即得 $m\bigl(E[|f| \ge \sigma]\bigr) \le \frac{1}{\sigma} \int_E |f(x)| \dd x$。
+  \item 记 $E_n = E[|f| \ge n]$。由第 (1) 条知 $m(E_n) \le \frac{1}{n}\int_E |f| \dd x \to 0$（$n \to \infty$）。又
+        $$0 \le n \cdot m(E_n) = \int_{E_n} n \dd x \le \int_{E_n} |f(x)| \dd x,$$
+        由定理 5.4（积分绝对连续性），当 $m(E_n) \to 0$ 时 $\int_{E_n} |f(x)| \dd x \to 0$，由夹逼准则得 $\lim_{n \to \infty} n \cdot m(E_n) = 0$。
+  \item 令 $E_n = E[f \ge \frac{1}{n}]$（$n \ge 1$）。由命题 1.1 知 $E[f > 0] = \bigcup_{n=1}^{\infty} E_n$。对每个 $n \ge 1$，由第 (1) 条得
+        $$0 \le m(E_n) \le n \int_E f(x) \dd x = 0 \implies m(E_n) = 0.$$
+        可数个零测集之并仍为零测集，故 $m\bigl(E[f > 0]\bigr) = 0$，即 $f(x) = 0 \aeq$ 于 $E$。
+  \item 对任意 $\varepsilon > 0$，对函数 $|f_n - f| \in L(E)$ 应用第 (1) 条得
+        $$0 \le m\bigl(E[|f_n - f| \ge \varepsilon]\bigr) \le \frac{1}{\varepsilon} \int_E |f_n(x) - f(x)| \dd x \to 0\qquad (n \to \infty),$$
+        故 $f_n \Rightarrow f$ 于 $E$。再由定理 4.6(2)（Riesz 定理），即存在子列 $\{f_{n_k}\}$ 在 $E$ 上 $\aeq$ 收敛于 $f$。\qedmark
+\end{psteps}
+\end{proofbox}
+
+\needspace{8\baselineskip}
+\subsection{Riemann 积分与 Lebesgue 积分的关系}
+
+\begin{theorem}[有限闭区间上两大积分的关系]
+设 $f(x)$ 是有限闭区间 $[a, b]$ 上的实值函数，则：
+\begin{items}
+  \item \textbf{Riemann 可积的充要条件（Lebesgue 判别法）}：$f$ 在 $[a, b]$ 上 Riemann 可积，当且仅当 $f$ 在 $[a, b]$ 上有界且\textbf{几乎处处连续}（即不连续点集为零测集）。
+  \item \textbf{蕴涵与等值性}：若 $f$ 在 $[a, b]$ 上 Riemann 可积，则 $f$ 必在 $[a, b]$ 上 Lebesgue 可积，且两种积分值相等：$(R)\int_a^b f \dd x = (L)\int_a^b f \dd x$。
+  \item \textbf{逆命题不成立}：Lebesgue 可积未必 Riemann 可积（例如 Dirichlet 函数）。
+\end{items}
+\end{theorem}
+
+\needspace{22\baselineskip}% 本章末块整体排在一页
+\begin{example}[有限区间与无穷区间上 $R$ 积分与 $L$ 积分的全面辨析]
+\begin{items}
+  \item \textbf{有限区间 $[0, 1]$（$L$ 可积而 $R$ 不可积）}：取狄利克雷函数 $D(x) = \chi_{\mathbb{Q} \cap [0, 1]}(x)$。因 $\mathbb{Q} \cap [0, 1]$ 可数从而测度为 $0$，有 $D(x) = 0 \aeq$ 于 $[0, 1]$，故 $(L)\int_0^1 D(x) \dd x = 0$；但任一非退化子区间均含既有理点又无理点，故任一分割的达布上和恒为 $1$、下和恒为 $0$，$D(x)$ 在 $[0, 1]$ 上不 $R$ 可积。
+  \item \textbf{无穷区间 $[0, +\infty)$（广义 $R$ 可积而 $L$ 不可积）}：设 $f(x) = \frac{\sin x}{x}$（$x > 0$），$f(0) = 1$。作为广义 Riemann 积分，由 Dirichlet 判别法收敛（且 $(R)\int_0^{+\infty} \frac{\sin x}{x} \dd x = \frac{\pi}{2}$）。然而，对每个正整数 $k \ge 1$，有
+        $$\int_{k\pi}^{(k+1)\pi} \frac{|\sin x|}{x} \dd x \ge \frac{1}{(k+1)\pi} \int_{k\pi}^{(k+1)\pi} |\sin x| \dd x = \frac{2}{(k+1)\pi}.$$
+        对 $k$ 求和，因调和级数 $\sum_{k=1}^{\infty} \frac{2}{(k+1)\pi} = +\infty$，故 $\int_0^{+\infty} |f(x)| \dd x = +\infty$，从而 $f$ 在 $[0, +\infty)$ 上\textbf{不 Lebesgue 可积}。
+  \item \textbf{无穷区间 $[0, +\infty)$（相互独立性总结）}：在 $[0, +\infty)$ 上，$R$ 可积与 $L$ 可积互不蕴涵——条件收敛广义 $R$ 积分如 $\frac{\sin x}{x}$ 是 $R$ 可积但 $L$ 不可积；而 $e^{-x}D(x)$ 在 $[0, +\infty)$ 上 $L$ 可积（积分为 $0$）但因处处不连续而不 $R$ 可积。仅当广义 $R$ 积分\textbf{绝对收敛}时，才蕴涵 $L$ 可积且两积分值相等。
+\end{items}
+\end{example}

@@ -1,0 +1,178 @@
+
+%======================================================================
+\newpage
+\section{可测函数}
+%======================================================================
+
+\subsection{可测函数的定义与基本性质}
+
+\begin{definition}[\termzh{可测函数}]
+设 $E \subseteq \mathbb{R}^n$ 为可测集，$f(x)$ 是定义在 $E$ 上的实值函数（可取广义实值 $\pm\infty$）。若对任意实数 $a \in \mathbb{R}$，水平集
+$$E[f > a] = \{ x \in E \mid f(x) > a \}$$
+均为可测集，则称 $f(x)$ 为 $E$ 上的\termzh{可测函数}。
+\end{definition}
+
+\begin{theorem}[可测函数的等价刻画]
+设 $E$ 为可测集，$f$ 为 $E$ 上的实值函数，则下列条件彼此等价：
+\begin{items}
+  \item 对任意 $a \in \mathbb{R}$，$E[f > a]$ 可测；
+  \item 对任意 $a \in \mathbb{R}$，$E[f \ge a]$ 可测（等价地，$E[f < a]$ 或 $E[f \le a]$ 可测）；
+  \item 对任意\textbf{有理数} $r \in \mathbb{Q}$，$E[f > r]$ 可测。
+\end{items}
+\end{theorem}
+
+\begin{proofbox}
+仅证 (3) $\Rightarrow$ (1)（其余由补集与可数交并关系 $E[f \ge a] = \bigcap_{k=1}^{\infty} E[f > a - 1/k]$ 直接可得）。对任意实数 $a \in \mathbb{R}$，由有理数在实数中的稠密性，有
+$$E[f > a] = \bigcup_{\substack{r \in \mathbb{Q} \\ r > a}} E[f > r].$$
+因有理数集 $\mathbb{Q}$ 可数，右端为可数个可测集之并，故 $E[f > a]$ 可测。\qedmark
+\end{proofbox}
+
+\begin{proposition}[零测集上函数、连续函数与复合函数的可测性]
+\begin{items}
+  \item 在非空零测集 $E$（$m(E) = 0$）上定义的任何实值函数 $f$ 均在 $E$ 上可测；
+  \item 在 $\mathbb{R}$ 上定义的连续实值函数 $f$ 在 $\mathbb{R}$ 上可测；
+  \item 设 $f(x)$ 为 $(-\infty, +\infty)$ 上的连续函数，$g(x)$ 为可测集 $E$ 上处处有限的可测函数，则复合函数 $f\bigl(g(x)\bigr)$ 在 $E$ 上可测。
+\end{items}
+\end{proposition}
+
+\begin{proofbox}
+\begin{psteps}
+  \item 对任意 $a \in \mathbb{R}$，有 $E[f > a] \subseteq E$。由外测度单调性得 $0 \le m^*(E[f > a]) \le m^*(E) = 0$，故 $m^*(E[f > a]) = 0$。由定理 3.1（零测集均可测），$E[f > a]$ 可测，因此 $f$ 在 $E$ 上可测。
+  \item 对任意 $a \in \mathbb{R}$，考虑 $G = \{ x \in \mathbb{R} \mid f(x) > a \}$。若 $G = \varnothing$，则 $G$ 为开集；若 $G \neq \varnothing$，任取 $x_0 \in G$，则 $f(x_0) - a > 0$。由 $f$ 在 $x_0$ 处连续，对 $\varepsilon = f(x_0) - a > 0$ 存在 $\delta > 0$，当 $|x - x_0| < \delta$ 时有 $f(x) > f(x_0) - \varepsilon = a$，即 $U(x_0, \delta) \subseteq G$。故 $G$ 为开集，从而可测，即 $f$ 在 $\mathbb{R}$ 上可测。
+  \item 对任意 $a \in \mathbb{R}$，由第 (2) 条知 $G_a = \{ y \in \mathbb{R} \mid f(y) > a \}$ 是 $\mathbb{R}$ 中的开集。若 $G_a = \varnothing$，则 $E[f \circ g > a] = \varnothing$ 可测；若 $G_a \neq \varnothing$，由定理 2.1（直线上开集构造定理），$G_a = \bigcup_{k=1}^{\infty}(a_k, b_k)$ 为至多可数个互不相交开区间之并（构成区间允许 $a_k = -\infty$ 或 $b_k = +\infty$，此时约定 $E[g > -\infty] = E$，$E[g < +\infty] = E$）。于是
+        $$E\bigl[f(g(x)) > a\bigr] = \{ x \in E \mid g(x) \in G_a \} = \bigcup_{k=1}^{\infty} E[a_k < g < b_k] = \bigcup_{k=1}^{\infty}\bigl(E[g > a_k] \cap E[g < b_k]\bigr).$$
+        因 $g$ 在 $E$ 上可测，右端每个集合均可测，其可数并仍可测，故 $f(g(x))$ 在 $E$ 上可测。\qedmark
+\end{psteps}
+\end{proofbox}
+
+\begin{theorem}[可测函数的运算与极限封闭性]
+\begin{items}
+  \item 若 $f, g$ 为 $E$ 上几乎处处有限的可测函数，则 $cf$、$f \pm g$、$fg$、$|f|$、$f^+ = \max\{f, 0\}$、$f^- = \max\{-f, 0\}$ 均可测；当 $g \neq 0$ 时 $f / g$ 亦可测。
+  \item 若 $\{f_n\}_{n=1}^{\infty}$ 为 $E$ 上的可测函数列，则 $\sup_n f_n$、$\inf_n f_n$、$\varlimsup_{n \to \infty} f_n$、$\varliminf_{n \to \infty} f_n$ 均在 $E$ 上可测；特别地，若 $f_n \to f$ 处处（或几乎处处）于 $E$，则极限函数 $f$ 可测。
+\end{items}
+\end{theorem}
+
+\subsection{简单函数逼近、叶戈罗夫定理与鲁津定理}
+
+\begin{definition}[\termzh{特征函数}、\termzh{简单函数}与\termzh{几乎处处}]
+\begin{items}
+  \item 集合 $A \subseteq E$ 的\termzh{特征函数}定义为 $\chi_A(x) = 1$（$x \in A$），$\chi_A(x) = 0$（$x \notin A$）。
+  \item 取值仅有限个实数的可测函数称为\termzh{简单函数}，可表为有限个两两不相交可测集特征函数的线性组合 $\varphi(x) = \sum_{k=1}^{m} c_k \chi_{E_k}(x)$。简单函数未必连续（如 Dirichlet 函数 $D(x) = \chi_{\mathbb{Q}}(x)$）。
+  \item 若某性质在可测集 $E$ 上除去一个零测集 $N \subseteq E$（$m(N) = 0$）外处处成立，则称该性质在 $E$ 上\termzh{几乎处处}（记作 $\aeq$）成立。
+\end{items}
+\end{definition}
+
+\begin{theorem}[非负可测函数的简单函数逼近]
+设 $f(x)$ 是 $E$ 上的非负可测函数，则存在一列单调递增的非负简单函数 $\{\varphi_n(x)\}_{n=1}^{\infty}$，使得 $0 \le \varphi_1 \le \varphi_2 \le \cdots \le f$ 且在 $E$ 上处处有 $\lim_{n \to \infty} \varphi_n(x) = f(x)$。其标准构造为：对每个正整数 $n$，令
+$$\varphi_n(x) = \begin{cases}
+  \dfrac{k}{2^n}, & \dfrac{k}{2^n} \le f(x) < \dfrac{k+1}{2^n}\quad (k = 0, 1, \dots, n 2^n - 1), \\[6pt]
+  n, & f(x) \ge n.
+\end{cases}$$
+\end{theorem}
+
+\begin{theorem}[\termzh{叶戈罗夫（Egorov）定理}]
+设 $E$ 为\textbf{有限测度}可测集（$m(E) < +\infty$），$\{f_n\}$ 与 $f$ 均为 $E$ 上几乎处处有限的可测函数，且 $f_n \to f \aeq$ 于 $E$。则对任意 $\delta > 0$，存在可测子集 $E_\delta \subseteq E$，使得 $m(E \setminus E_\delta) < \delta$ 且 $\{f_n\}$ 在 $E_\delta$ 上一致收敛于 $f$（即\termzh{近一致收敛}）。
+\end{theorem}
+
+\begin{example}[叶戈罗夫定理中有限测度条件的必要性]
+在 $E = [0, +\infty)$（$m(E) = +\infty$）上，取函数列 $f_n(x) = \chi_{[n, n+1]}(x)$（$n = 1, 2, \dots$）。对每个 $x \ge 0$，当 $n > x$ 时均有 $f_n(x) = 0$，故 $f_n(x) \to 0$ 处处成立于 $E$。但若去掉任意测度小于 $1/2$ 的可测集 $A$，则对每个 $n$，集合 $[n, n+1] \setminus A$ 测度大于 $1/2$ 必非空，于是 $\sup_{x \in E \setminus A} |f_n(x) - 0| = 1 \not\to 0$，从而 $\{f_n\}$ 在 $E$ 上不近一致收敛。
+\end{example}
+
+\begin{theorem}[\termzh{鲁津（Lusin）定理}及其逆定理]
+设 $f(x)$ 是定义在可测集 $E \subseteq \mathbb{R}^n$ 上的广义实值函数。
+\begin{items}
+  \item \textbf{鲁津定理（必要性）}：若 $f$ 为 $E$ 上几乎处处有限的可测函数，则对任意 $\delta > 0$，存在闭子集 $F_\delta \subseteq E$，使得 $m(E \setminus F_\delta) < \delta$ 且 $f$ 限制在 $F_\delta$ 上连续。
+  \item \textbf{鲁津逆定理（充分性）}：若对任意 $\delta > 0$，存在闭子集 $F_\delta \subseteq E$，使得 $f$ 在 $F_\delta$ 上连续且 $m(E \setminus F_\delta) < \delta$，则 $f$ 是 $E$ 上几乎处处有限的可测函数。
+\end{items}
+\end{theorem}
+
+\begin{proofbox}
+证鲁津逆定理（第 (2) 条）：
+\begin{psteps}
+  \item 对每个正整数 $n \ge 1$，取 $\delta = \frac{1}{n}$，由题设存在闭子集 $F_n \subseteq E$，使 $f$ 在 $F_n$ 上连续且 $m(E \setminus F_n) < \frac{1}{n}$。
+  \item 令 $E_0 = \bigcup_{n=1}^{\infty} F_n \subseteq E$，则 $E \setminus E_0 = \bigcap_{n=1}^{\infty}(E \setminus F_n)$。对任意 $n \ge 1$，有 $m(E \setminus E_0) \le m(E \setminus F_n) < \frac{1}{n}$，令 $n \to \infty$ 得 $m(E \setminus E_0) = 0$。因 $f$ 在每个 $F_n$ 上连续必为有限实值，故 $f$ 在 $E_0$ 上处处有限，即 $f$ 在 $E$ 上几乎处处有限。
+  \item 证 $f$ 可测：任取 $a \in \mathbb{R}$，将水平集分解为
+        $$E[f > a] = (E \setminus E_0)[f > a] \cup \bigcup_{n=1}^{\infty} F_n[f > a].$$
+        首先，$(E \setminus E_0)[f > a] \subseteq E \setminus E_0$，其外测度为 $0$，由定理 3.1 知其可测。其次，因 $f$ 在闭集 $F_n$ 上连续，故 $F_n[f > a]$ 在 $F_n$ 中相对开，即存在 $\mathbb{R}^n$ 中的开集 $G_n$ 使 $F_n[f > a] = F_n \cap G_n$；而闭集 $F_n$ 与开集 $G_n$ 均可测，故其交 $F_n[f > a]$ 可测。
+  \item 综上，$E[f > a]$ 为可数个可测集之并，必可测，因此 $f$ 是 $E$ 上几乎处处有限的可测函数。\qedmark
+\end{psteps}
+\end{proofbox}
+
+\begin{remark}[狄利克雷函数与鲁津定理]
+设 $D(x)$ 为 $[0, 1]$ 上的狄利克雷函数（有理点取 $1$，无理点取 $0$）。因 $D(x)$ 在 $[0, 1]$ 上可测且有限，由鲁津定理，对任意 $\delta > 0$（例如 $\delta = 1/2024$），存在闭子集 $F \subset [0, 1]$ 使 $D(x)$ 在 $F$ 上连续且 $m([0, 1] \setminus F) < \delta$。直接构造亦极清晰：由外正则性取开集 $G \supset \mathbb{Q} \cap [0, 1]$ 使 $m(G) < \delta$，令 $F = [0, 1] \setminus G$，则 $F$ 为闭集、$m([0, 1] \setminus F) \le m(G) < \delta$，且 $D$ 在 $F$ 上恒等于 $0$，自然连续。
+\end{remark}
+
+\subsection{依测度收敛与收敛关系}
+
+\begin{definition}[\termzh{依测度收敛}]
+设 $\{f_n\}$ 与 $f$ 均为可测集 $E$ 上几乎处处有限的可测函数。若对任意 $\varepsilon > 0$，均有
+$$\lim_{n \to \infty} m\bigl(E[|f_n - f| \ge \varepsilon]\bigr) = 0,$$
+则称 $\{f_n\}$ 在 $E$ 上\termzh{依测度收敛}于 $f$，记作 $f_n \Rightarrow f$。
+\end{definition}
+
+\begin{theorem}[依测度收敛与几乎处处收敛的关系（含 Riesz 定理）]
+设 $\{f_n\}$ 与 $f$ 为 $E$ 上几乎处处有限的可测函数：
+\begin{items}
+  \item \textbf{有限测度下 a.e. 收敛推依测度收敛}：若 $m(E) < +\infty$ 且 $f_n \to f \aeq$ 于 $E$，则 $f_n \Rightarrow f$；
+  \item \termzh{Riesz 定理}：若 $f_n \Rightarrow f$ 于 $E$（无需 $m(E) < +\infty$），则存在子列 $\{f_{n_k}\}_{k=1}^{\infty}$ 使得 $f_{n_k} \to f \aeq$ 于 $E$；
+  \item 依测度收敛的极限在几乎处处意义下唯一。
+\end{items}
+\end{theorem}
+
+\begin{center}
+\begin{tikzpicture}[
+  >=Stealth,
+  nodebox/.style={draw=black, line width=0.6pt, rounded corners=2pt, align=center,
+                  inner sep=4pt, font=\footnotesize, minimum width=30mm, minimum height=8mm},
+  lbl/.style={font=\scriptsize, fill=white, inner sep=1.5pt}
+]
+  \node[nodebox] (u)  at (0, 2.3)  {{\heiti 一致收敛}};
+  \node[nodebox] (nu) at (4.8, 2.3) {{\heiti 近一致收敛}};
+  \node[nodebox] (ae) at (11.8, 2.3) {{\heiti 几乎处处收敛} ($\aeq$)};
+  \node[nodebox] (m)  at (4.8, 0.0) {{\heiti 依测度收敛} ($f_n \Rightarrow f$)};
+
+  \draw[->, line width=0.65pt] (u) -- (nu);
+  \draw[->, line width=0.65pt] (nu.east) ++(0, 1.5mm) -- node[lbl, above] {恒成立} ($(ae.west)+(0, 1.5mm)$);
+  \draw[->, line width=0.65pt, dashed] (ae.west) ++(0, -1.5mm) -- node[lbl, below] {$m(E) < +\infty$（叶戈罗夫）} ($(nu.east)+(0, -1.5mm)$);
+  \draw[->, line width=0.65pt] (nu.south) -- node[lbl] {恒成立} (m.north);
+  \draw[->, line width=0.65pt, dashed] (ae.south) to[bend left=18] node[lbl, right] {$m(E) < +\infty$} (m.east);
+  \draw[->, line width=0.65pt, dashed] (m.east) to[bend left=18] node[lbl, left] {存在子列（Riesz）} (ae.south);
+\end{tikzpicture}
+\par\vspace{4pt}{\small\heiti 图 2\quad 可测函数列四种收敛性的蕴涵关系（虚线表示需附加条件或取子列）}
+\end{center}
+
+\begin{example}[收敛关系的两大经典反例]
+\begin{items}
+  \item \textbf{处处收敛未必依测度收敛（缺有限测度条件）}：在 $[0, +\infty)$ 上取 $f_n(x) = \chi_{[n, n+1]}(x)$，则 $f_n \to 0$ 处处成立，但对 $\varepsilon = \frac{1}{2}$ 恒有
+        $$m\Bigl(E\Bigl[|f_n| \ge \frac{1}{2}\Bigr]\Bigr) = m\bigl([n, n+1]\bigr) = 1 \not\to 0,$$
+        故 $\{f_n\}$ 不依测度收敛于 $0$。
+  \item \textbf{依测度收敛未必几乎处处收敛（打字机函数列）}：将 $[0, 1]$ 依次二等分、四等分、八等分……对每个 $k \ge 0$ 与 $1 \le j \le 2^k$，令 $n = 2^k + j - 1$，取
+        $$f_n(x) = \chi_{\bigl[\frac{j-1}{2^k},\ \frac{j}{2^k}\bigr]}(x).$$
+        对任意 $\varepsilon \in (0, 1)$，有 $m\bigl([0, 1][|f_n| \ge \varepsilon]\bigr) = \frac{1}{2^k} \to 0$，故 $f_n \Rightarrow 0$；但对每个 $x \in [0, 1]$，数列 $\{f_n(x)\}$ 无穷次取 $1$ 且无穷次取 $0$，在 $[0, 1]$ 上\textbf{处处不收敛}。
+\end{items}
+\end{example}
+
+\begin{proposition}[依测度收敛的保序性]
+设 $\{f_n\}$ 为可测集 $E$ 上的可测函数列，$f_n \Rightarrow f$ 于 $E$，且对任意 $n \ge 1$ 均有 $f_n \le g \aeq$ 于 $E$，则 $f \le g \aeq$ 于 $E$。
+\end{proposition}
+
+\begin{proofbox}
+由定理 4.6(2)（Riesz 定理），存在子列 $\{f_{n_k}\}$ 使得 $f_{n_k} \to f \aeq$ 于 $E$。记 $N_0$ 为使 $f_{n_k}(x) \not\to f(x)$ 的零测集，$N_k$ 为使 $f_{n_k}(x) > g(x)$ 的零测集，令 $N = N_0 \cup \bigcup_{k=1}^{\infty} N_k$，则 $m(N) = 0$。对任意 $x \in E \setminus N$，均有 $f_{n_k}(x) \le g(x)$ 且 $\lim_{k \to \infty} f_{n_k}(x) = f(x)$，由数列极限保序性得 $f(x) \le g(x)$。故 $f \le g \aeq$ 于 $E$。\qedmark
+\end{proofbox}
+
+\begin{proposition}[有限测度集上依测度收敛的积分刻画]
+设 $E$ 为可测集且 $m(E) < +\infty$，$\{f_n\}$ 为 $E$ 上几乎处处有限的可测函数列，则 $f_n \Rightarrow 0$ 于 $E$ 的充分必要条件是
+$$\lim_{n \to \infty} \int_E \frac{f_n^2(x)}{1 + f_n^2(x)} \dd x = 0.$$
+\end{proposition}
+
+\begin{proofbox}
+注意函数 $\psi(t) = \frac{t^2}{1 + t^2}$ 在 $[0, +\infty)$ 上单调递增且 $0 \le \psi(t) < 1$。对任意 $\varepsilon > 0$，记 $A_n = E[|f_n| \ge \varepsilon]$，则 $E \setminus A_n = E[|f_n| < \varepsilon]$。
+\begin{psteps}
+  \item \textbf{必要性（$\Rightarrow$）}：设 $f_n \Rightarrow 0$。将积分拆分为 $A_n$ 与 $E \setminus A_n$ 两部分：
+        $$\int_E \frac{f_n^2}{1 + f_n^2} \dd x = \int_{A_n} \frac{f_n^2}{1 + f_n^2} \dd x + \int_{E \setminus A_n} \frac{f_n^2}{1 + f_n^2} \dd x \le m(A_n) + \frac{\varepsilon^2}{1 + \varepsilon^2} m(E).$$
+        令 $n \to \infty$，因 $m(A_n) \to 0$，得 $\varlimsup_{n \to \infty} \int_E \frac{f_n^2}{1 + f_n^2} \dd x \le \frac{\varepsilon^2}{1 + \varepsilon^2} m(E)$。由 $\varepsilon > 0$ 的任意性及 $m(E) < +\infty$，即得 $\lim_{n \to \infty} \int_E \frac{f_n^2}{1 + f_n^2} \dd x = 0$。
+  \item \textbf{充分性（$\Leftarrow$）}：设积分极限为 $0$。对任意 $\varepsilon > 0$，由非负性与 $\psi(t)$ 的单调性得
+        $$\int_E \frac{f_n^2}{1 + f_n^2} \dd x \ge \int_{A_n} \frac{f_n^2}{1 + f_n^2} \dd x \ge \frac{\varepsilon^2}{1 + \varepsilon^2} m(A_n).$$
+        从而 $0 \le m(A_n) \le \frac{1 + \varepsilon^2}{\varepsilon^2} \int_E \frac{f_n^2}{1 + f_n^2} \dd x \to 0$（$n \to \infty$），故 $f_n \Rightarrow 0$。\qedmark
+\end{psteps}
+\end{proofbox}

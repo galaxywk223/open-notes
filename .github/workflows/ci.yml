@@ -1,0 +1,99 @@
+name: LaTeX Build & Quality Check
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  lint-metadata:
+    name: Validate metadata & style rules
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Verify courses.json, files, and style red lines
+        shell: python3 {0}
+        run: |
+          import json
+          import pathlib
+          import re
+          import sys
+
+          root = pathlib.Path(".")
+          courses = json.loads((root / "courses.json").read_text(encoding="utf-8"))
+          if not isinstance(courses, dict) or not courses:
+              sys.exit("courses.json must be a non-empty object")
+
+          errors = []
+          for cid, pdf in courses.items():
+              course_dir = root / cid
+              main_tex = course_dir / "src" / "main.tex"
+              readme = course_dir / "README.md"
+              pdf_path = course_dir / pdf
+              for required in (main_tex, readme, pdf_path):
+                  if not required.is_file():
+                      errors.append(f"Missing required file: {required}")
+
+          # Check style red lines on chapter/appendix .tex sources
+          banned_patterns = [
+              ("Chinese exclamation mark", re.compile(r"！")),
+              ("First/second person or colloquial cue", re.compile(r"我们|咱们|你们|大家|读者|笔者|下面来看|不妨试想")),
+              ("Colloquial/hype phrasing", re.compile(r"压扁|拍扁|掰弯|掰离|秒求|一眼看出|盯着心算|奇妙的是|极其优雅|三明治|工具箱|说白了")),
+              ("Meta/exam tags", re.compile(r"（补全）|（3B1B|传统教材|原课程|本视频|历年真题|必考|押题")),
+          ]
+
+          skip_names = {"style.tex", "notation.tex", "cover-art.tex", "overview.tex", "main.tex"}
+          for tex_file in sorted((root / "math").rglob("*.tex")):
+              if tex_file.name in skip_names:
+                  continue
+              for idx, line in enumerate(tex_file.read_text(encoding="utf-8").splitlines(), start=1):
+                  if line.lstrip().startswith("%"):
+                      continue
+                  for label, pat in banned_patterns:
+                      if pat.search(line):
+                          errors.append(f"Style violation ({label}) at {tex_file}:{idx}: {line.strip()}")
+
+          if errors:
+              print("\n".join(errors))
+              sys.exit(1)
+          print(f"Metadata & style checks passed for {len(courses)} courses.")
+
+  build-latex:
+    name: Compile all courses (XeLaTeX / Fandol)
+    needs: lint-metadata
+    runs-on: ubuntu-latest
+    container:
+      image: texlive/texlive:latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Ensure make and python3 are available
+        shell: bash
+        run: |
+          if ! command -v make >/dev/null 2>&1 || ! command -v python3 >/dev/null 2>&1; then
+            apt-get update -qq
+            apt-get install -y -qq --no-install-recommends make python3
+          fi
+
+      - name: Compile every course in courses.json (2 passes)
+        shell: bash
+        run: |
+          set -euo pipefail
+          make all FONTSET=fandol
+          ls -lh build/*/*/*.pdf
+
+      - name: Upload CI preview PDFs
+        uses: actions/upload-artifact@v4
+        with:
+          name: ci-preview-pdfs
+          path: build/*/*/*.pdf
+          retention-days: 14

@@ -1,0 +1,297 @@
+
+%======================================================================
+\section{连续型随机变量与概率密度}
+%======================================================================
+
+身高、等待时间、测量误差可以取某个区间内的任意实数。对这类随机变量，逐点列出概率的做法失效：不可列多个取值不可能都具有正概率，否则总和必然超过 $1$；若都为零，又无从区分各取值的相对可能性。解决办法是把概率放进面积：以曲线下的面积表示落入区间的概率，曲线的高度则是单位长度上的概率，即概率密度。本章建立这一框架，讨论均匀、指数与正态三种基本分布，并说明正态密度中 $\pi$ 的来源。
+
+\subsection{概率密度：从直方图到密度曲线}
+
+把连续取值的范围切成宽为 $\Delta x$ 的小区间，作直方图。若令柱的\termzh{高度}表示落入区间的概率，则区间越细，每根柱越矮，取极限时整个图形塌缩为零，什么也不剩。若改令柱的\termzh{面积}表示概率，即高度为「概率 / 区间宽度」，则区间细分时，各柱高度趋于一条确定的曲线，分布的形状不但被保留，而且越来越精细。这条曲线就是概率密度。
+
+\begin{center}
+\begin{tikzpicture}[font=\scriptsize]
+  \foreach \n/\xs/\lab in {4/0/(a)\ 区间宽 $0.25$,8/5.4/(b)\ 区间宽 $0.125$,32/10.8/(c)\ 细分取极限}{
+    \begin{scope}[xshift=\xs cm,xscale=4.1,yscale=1.05]
+      \pgfmathsetmacro{\w}{1/\n}
+      \ifnum\n<32
+      \foreach \i in {1,...,\n}{
+        \pgfmathsetmacro{\a}{(\i-1)*\w} \pgfmathsetmacro{\b}{\i*\w}
+        \pgfmathsetmacro{\h}{(\b^4*(5-4*\b)-\a^4*(5-4*\a))*5/\w/5}
+        \fill[accentpale] (\a,0) rectangle (\b,\h); \draw[accent!70] (\a,0) rectangle (\b,\h);}
+      \fi
+      \draw[accent,line width=1pt] plot[domain=0:1,samples=80,smooth] (\x,{20*\x^3*(1-\x)});
+      \draw[->,>=Stealth] (0,0) -- (1.1,0) node[right] {$x$};
+      \draw[->,>=Stealth] (0,0) -- (0,2.35);
+      \node at (0.5,-0.32) {\lab};
+    \end{scope}}
+\end{tikzpicture}
+\par\vspace{3pt}{\small\heiti 图 4.1\quad 柱面积表示概率时，细分区间使直方图收敛于密度曲线}
+\end{center}
+
+\begin{definition}[\term{连续型随机变量}{Continuous random variable}与\term{概率密度}{Probability density function}]
+若存在非负可积函数 $f(x)$，使随机变量 $X$ 的分布函数可表示为
+$$F(x)=\int_{-\infty}^{x}f(t)\dd t,\qquad x\in\mathbb R,$$
+则称 $X$ 为连续型随机变量，$f$ 为 $X$ 的概率密度函数，简称密度。
+\end{definition}
+
+\begin{property}[密度的基本性质]
+\begin{items}
+  \item $f(x)\ge0$，且 $\int_{-\infty}^{+\infty}f(x)\dd x=1$；
+  \item 对任意 $a\le b$，$P(a<X\le b)=F(b)-F(a)=\int_a^bf(x)\dd x$；
+  \item $F$ 处处连续；在 $f$ 的连续点 $x$ 处 $F'(x)=f(x)$；
+  \item 对任意实数 $a$，$P(X=a)=0$。因而区间端点开闭不影响概率：$P(a<X<b)=P(a\le X\le b)$。
+\end{items}
+\end{property}
+
+\begin{proofbox}
+(1)(2) 由定义及 $F(+\infty)=1$ 即得。(3) 变上限积分在 $f$ 的连续点处可导且导数为 $f(x)$；变上限积分总是连续的。(4) 对任意 $\varepsilon>0$，$0\le P(X=a)\le P(a-\varepsilon<X\le a)=F(a)-F(a-\varepsilon)$，令 $\varepsilon\to0$，由 $F$ 的连续性得 $P(X=a)=0$。\qedmark
+\end{proofbox}
+
+\begin{remark}[概率为零不等于不可能]
+连续型随机变量取任一指定值的概率均为 $0$，但每次试验总有某个值出现，因而「概率为 $0$」并不意味着「不可能」，「概率为 $1$」也不意味着「必然」。这并不矛盾：可加性公理只要求对可列多个互斥事件成立，区间 $[0,1]$ 是不可列个单点的并，其概率不必等于各单点概率之和。
+
+在连续情形中，表示「可能性大小」的是密度而不是概率。$f(x_0)$ 大，意味着 $X$ 落在 $x_0$ 附近一个小区间内的概率相对大：$P(x_0<X\le x_0+\Delta x)\approx f(x_0)\Delta x$。密度本身不是概率，可以大于 $1$；其单位是「概率 / $X$ 的单位」。离散与连续两种情形在测度论中统一为同一框架：概率是赋给事件的测度，分布律与密度分别是它关于计数测度与长度测度的「密度」。
+\end{remark}
+
+\begin{example}[确定密度中的常数]
+设 $X$ 的密度为 $f(x)=cx^3(1-x)$，$0<x<1$，其余处为 $0$。求 $c$ 与 $P(X>\frac12)$。
+\end{example}
+
+\begin{solbox}
+由 $\int_0^1cx^3(1-x)\dd x=c\big(\frac14-\frac15\big)=\frac{c}{20}=1$ 得 $c=20$。于是
+$$P\Big(X>\frac12\Big)=\int_{1/2}^120x^3(1-x)\dd x=\big[5x^4-4x^5\big]_{1/2}^1=1-\Big(\frac{5}{16}-\frac{4}{32}\Big)=\frac{13}{16}.$$
+图 4.1 中的曲线即此密度。
+\end{solbox}
+
+\subsection{均匀分布、指数分布与伽马分布}
+
+\begin{definition}[\term{均匀分布}{Uniform distribution}]
+若 $X$ 的密度为
+$$f(x)=\begin{cases}\dfrac{1}{b-a},&a<x<b,\\[4pt]0,&\text{其他},\end{cases}$$
+则称 $X$ 在区间 $(a,b)$ 上服从均匀分布，记作 $X\sim\Unif(a,b)$。此时 $X$ 落入 $(a,b)$ 内任一子区间的概率只与子区间长度成正比，即第一章几何概型的一维情形。
+\end{definition}
+
+\begin{definition}[\term{指数分布}{Exponential distribution}]
+若 $X$ 的密度为
+$$f(x)=\begin{cases}\lambda e^{-\lambda x},&x>0,\\0,&x\le0,\end{cases}$$
+其中 $\lambda>0$，则称 $X$ 服从参数为 $\lambda$ 的指数分布，记作 $X\sim\Expo(\lambda)$。其分布函数为 $F(x)=1-e^{-\lambda x}$（$x>0$），\termzh{生存函数} $P(X>x)=e^{-\lambda x}$。
+\end{definition}
+
+\begin{theorem}[指数分布的无记忆性]
+设 $X\sim\Expo(\lambda)$，则对任意 $s,t>0$，$P(X>s+t\mid X>s)=P(X>t)$。反之，取正值、具有无记忆性的连续型随机变量必服从指数分布。
+\end{theorem}
+
+\begin{proofbox}
+必要性：$P(X>s+t\mid X>s)=\dfrac{e^{-\lambda(s+t)}}{e^{-\lambda s}}=e^{-\lambda t}=P(X>t)$。
+
+充分性：记 $G(t)=P(X>t)$，无记忆性即 $G(s+t)=G(s)G(t)$。$G$ 单调不增、右连续，且 $0<G(t)<1$ 对 $t>0$ 成立（若某 $G(t_0)=0$，由 $G(t_0)=G(t_0/n)^n$ 得 $G(t_0/n)=0$，令 $n\to\infty$ 与右连续 $G(0)=1$ 矛盾）。令 $g(t)=\ln G(t)$，则 $g(s+t)=g(s)+g(t)$ 且 $g$ 单调，由此 $g(t)=-\lambda t$，其中 $\lambda=-g(1)>0$。故 $G(t)=e^{-\lambda t}$，即 $X\sim\Expo(\lambda)$。\qedmark
+\end{proofbox}
+
+指数分布是几何分布的连续版本。把时间轴切成长为 $\Delta t$ 的小段，每段独立地以概率 $\lambda\Delta t$ 发生一次事件，则首次发生的时刻超过 $t$ 的概率为 $(1-\lambda\Delta t)^{t/\Delta t}\to e^{-\lambda t}$。同一图景下，长为 $t$ 的时间内事件发生的次数近似服从 $\Bin(t/\Delta t,\lambda\Delta t)$，由泊松定理趋于 $\Pois(\lambda t)$。因此「事件按泊松规律发生」与「相邻两次事件的间隔服从指数分布」是同一随机现象的两种描述。
+
+\begin{definition}[\term{伽马函数}{Gamma function}与\term{伽马分布}{Gamma distribution}]
+对 $\alpha>0$，伽马函数定义为 $\Gamma(\alpha)=\int_0^\infty x^{\alpha-1}e^{-x}\dd x$，满足 $\Gamma(\alpha+1)=\alpha\Gamma(\alpha)$，$\Gamma(n)=(n-1)!$，$\Gamma(\frac12)=\sqrt\pi$（见 4.4 节）。若 $X$ 的密度为
+$$f(x)=\frac{\lambda^\alpha}{\Gamma(\alpha)}x^{\alpha-1}e^{-\lambda x},\qquad x>0,$$
+则称 $X$ 服从伽马分布，记作 $X\sim\Gammadist(\alpha,\lambda)$。$\alpha=1$ 时即 $\Expo(\lambda)$；第五章将证明 $n$ 个独立 $\Expo(\lambda)$ 之和服从 $\Gammadist(n,\lambda)$，第八章的 $\chi^2$ 分布也是伽马分布的特例。
+\end{definition}
+
+\subsection{正态分布}
+
+正态分布在自然与社会现象中频繁出现：同类人群的身高、测量误差、大量独立因素的累积效应。第七章的中心极限定理将说明其普遍性的来源。这里先从函数形式出发，逐层搭建其密度。
+
+\begin{remark}[由 $e^{-x^2}$ 搭建正态密度]
+\begin{items}
+  \item 指数函数 $e^{x}$ 描述增长，$e^{-x}$ 描述衰减。要求曲线向两侧都衰减，可令指数恒为负且随 $|x|$ 增大：取 $e^{-|x|}$ 会在原点形成尖点，取 $e^{-x^2}$ 则得到光滑的钟形。
+  \item 在指数中引入常数 $c>0$，$e^{-cx^2}$ 可沿水平方向伸缩钟形。由 $e^{-cx^2}=(e^{c})^{-x^2}$ 知，改变 $c$ 等价于改变底数，因此底数取 $e$ 并无特殊之处，取任何大于 $1$ 的底数得到的是同一族曲线。取 $e$ 的好处在于可把常数写成可解释的形式 $e^{-\frac{x^2}{2\sigma^2}}$，此时 $\sigma$ 恰为分布的标准差（第六章）。
+  \item 要成为密度，曲线下总面积须为 $1$。4.4 节将证明 $\int_{-\infty}^{\infty}e^{-x^2}\dd x=\sqrt\pi$；把 $x$ 换成 $\frac{x}{\sqrt2\sigma}$ 使面积乘以 $\sqrt2\sigma$，故需除以 $\sigma\sqrt{2\pi}$。
+  \item 最后以 $x-\mu$ 代替 $x$，把曲线平移到以 $\mu$ 为中心。
+\end{items}
+\end{remark}
+
+\begin{definition}[\term{正态分布}{Normal distribution}]
+若 $X$ 的密度为
+$$f(x)=\frac{1}{\sqrt{2\pi}\,\sigma}\exp\Big(-\frac{(x-\mu)^2}{2\sigma^2}\Big),\qquad x\in\mathbb R,$$
+其中 $\mu\in\mathbb R$，$\sigma>0$，则称 $X$ 服从参数为 $\mu,\sigma^2$ 的正态分布（高斯分布），记作 $X\sim\Norm(\mu,\sigma^2)$。$\mu=0$，$\sigma=1$ 时称为\term{标准正态分布}{Standard normal distribution}，其密度与分布函数记作
+$$\varphi(x)=\frac{1}{\sqrt{2\pi}}e^{-x^2/2},\qquad \Phi(x)=\int_{-\infty}^x\varphi(t)\dd t.$$
+\end{definition}
+
+\begin{property}[正态分布的基本性质]
+\begin{items}
+  \item 密度关于 $x=\mu$ 对称，在 $x=\mu$ 处取最大值 $\frac{1}{\sqrt{2\pi}\sigma}$，在 $x=\mu\pm\sigma$ 处为拐点；$\mu$ 决定位置，$\sigma$ 越小曲线越高越窄。
+  \item $\Phi(-x)=1-\Phi(x)$，$\Phi(0)=\frac12$。
+  \item \termzh{标准化}：若 $X\sim\Norm(\mu,\sigma^2)$，则 $Z=\dfrac{X-\mu}{\sigma}\sim\Norm(0,1)$，从而 $P(a<X\le b)=\Phi\big(\frac{b-\mu}{\sigma}\big)-\Phi\big(\frac{a-\mu}{\sigma}\big)$。
+  \item \termzh{$3\sigma$ 法则}：$P(|X-\mu|<k\sigma)=2\Phi(k)-1$，$k=1,2,3$ 时分别约为 $68.27\%$、$95.45\%$、$99.73\%$。
+\end{items}
+\end{property}
+
+\begin{proofbox}
+(1) $f'(x)=-\frac{x-\mu}{\sigma^2}f(x)$，在 $x=\mu$ 处变号；$f''(x)=\frac{(x-\mu)^2-\sigma^2}{\sigma^4}f(x)$，在 $x=\mu\pm\sigma$ 处变号。
+
+(2) 由 $\varphi$ 为偶函数，$\Phi(-x)=\int_{-\infty}^{-x}\varphi(t)\dd t=\int_x^{\infty}\varphi(u)\dd u=1-\Phi(x)$。
+
+(3) $P(Z\le z)=P(X\le\mu+\sigma z)=\int_{-\infty}^{\mu+\sigma z}f(x)\dd x$，令 $t=\frac{x-\mu}{\sigma}$ 得 $\int_{-\infty}^z\varphi(t)\dd t=\Phi(z)$。
+
+(4) 由 (3)，$P(|X-\mu|<k\sigma)=P(|Z|<k)=\Phi(k)-\Phi(-k)=2\Phi(k)-1$，查表得数值。\qedmark
+\end{proofbox}
+
+\begin{center}
+\begin{tikzpicture}[font=\scriptsize,xscale=1.25,yscale=7.5]
+  \fill[accent!14] plot[domain=-2:2,samples=60] (\x,{gauss(\x,0,1)}) -- (2,0) -- (-2,0) -- cycle;
+  \fill[accent!38] plot[domain=-1:1,samples=40] (\x,{gauss(\x,0,1)}) -- (1,0) -- (-1,0) -- cycle;
+  \draw[accent,line width=1pt] plot[domain=-3.6:3.6,samples=120,smooth] (\x,{gauss(\x,0,1)});
+  \draw[black!60,dashed] plot[domain=-3.6:3.6,samples=120,smooth] (\x,{gauss(\x,0,0.6)});
+  \draw[->,>=Stealth] (-3.9,0) -- (4.0,0) node[right] {$x$};
+  \foreach \t/\l in {-3/$-3\sigma$,-2/$-2\sigma$,-1/$-\sigma$,0/$\mu$,1/$\sigma$,2/$2\sigma$,3/$3\sigma$}{\draw (\t,0) -- (\t,-0.008) node[below] {\l};}
+  \node at (0,0.17) {$68.27\%$};
+  \draw[<->] (-2,-0.075) -- (2,-0.075) node[midway,fill=white,inner sep=1pt] {$95.45\%$};
+  \node[black!60,anchor=west] at (0.62,0.6) {$\sigma$ 较小时更高更窄};
+\end{tikzpicture}
+\par\vspace{3pt}{\small\heiti 图 4.2\quad 正态密度曲线与 $3\sigma$ 法则（横轴标记为 $\mu+k\sigma$）}
+\end{center}
+
+\begin{definition}[\term{上 $\alpha$ 分位数}{Upper quantile}]
+对 $0<\alpha<1$，满足 $P(Z>z_\alpha)=\alpha$ 的数 $z_\alpha$ 称为标准正态分布的上 $\alpha$ 分位数，即 $\Phi(z_\alpha)=1-\alpha$。常用值：$z_{0.05}\approx1.645$，$z_{0.025}\approx1.960$，$z_{0.005}\approx2.576$。由对称性 $z_{1-\alpha}=-z_\alpha$。
+\end{definition}
+
+\begin{example}[正态概率计算]
+某次考试成绩 $X\sim\Norm(72,8^2)$。求 $P(X\ge 88)$，以及使 $P(X>c)=0.10$ 的分数线 $c$。
+\end{example}
+
+\begin{solbox}
+$P(X\ge88)=1-\Phi\big(\frac{88-72}{8}\big)=1-\Phi(2)\approx1-0.9772=0.0228$。由 $P(X>c)=1-\Phi\big(\frac{c-72}{8}\big)=0.10$ 得 $\frac{c-72}{8}=z_{0.10}\approx1.282$，故 $c\approx72+8\times1.282\approx82.3$。
+\end{solbox}
+
+\subsection{高斯积分与 \texorpdfstring{$\pi$}{π} 的来源}
+
+正态密度的归一化常数中含有 $\pi$，而 $\pi$ 通常与圆相联系。其来源在于：单变量的钟形曲线 $e^{-x^2}$ 本身看不出圆，升高一维后，$e^{-(x^2+y^2)}$ 的图形是一个绕 $z$ 轴旋转对称的「钟形曲面」，圆就出现了。
+
+\begin{theorem}[\term{高斯积分}{Gaussian integral}]
+反常积分 $\int_{-\infty}^{+\infty}e^{-x^2}\dd x$ 收敛，且其值为 $\sqrt\pi$。
+\end{theorem}
+
+\begin{proofbox}
+记 $I=\int_{-\infty}^{+\infty}e^{-x^2}\dd x$（被积函数正且衰减快，积分收敛）。以两种方式计算曲面 $z=e^{-(x^2+y^2)}$ 下方的体积 $V$。
+
+\textbf{方式一：同心圆柱壳。} 函数值只依赖于半径 $r=\sqrt{x^2+y^2}$，为 $e^{-r^2}$。半径为 $r$、厚度为 $\dd r$ 的薄圆柱壳，展开后近似为长 $2\pi r$、高 $e^{-r^2}$、厚 $\dd r$ 的薄板，体积约为 $2\pi re^{-r^2}\dd r$。累加得
+$$V=\int_0^{\infty}2\pi r\,e^{-r^2}\dd r=\pi\big[-e^{-r^2}\big]_0^{\infty}=\pi.$$
+这正是极坐标下二重积分 $\iint e^{-(x^2+y^2)}\dd x\dd y=\int_0^{2\pi}\!\!\int_0^\infty e^{-r^2}r\dd r\dd\theta$ 的几何含义。
+
+\textbf{方式二：平行切片。} 由 $e^{-(x^2+y^2)}=e^{-y^2}\cdot e^{-x^2}$，用平面 $y=y_0$ 截曲面，所得截线为 $e^{-y_0^2}\cdot e^{-x^2}$，是同一条钟形曲线 $e^{-x^2}$ 按常数 $e^{-y_0^2}$ 的竖直缩放，截面面积为 $e^{-y_0^2}I$。沿 $y$ 方向累加：
+$$V=\int_{-\infty}^{+\infty}e^{-y^2}I\dd y=I\cdot I=I^2.$$
+
+两种方式计算同一体积，故 $I^2=\pi$，又 $I>0$，所以 $I=\sqrt\pi$。\qedmark
+\end{proofbox}
+
+\begin{center}
+\begin{tikzpicture}[font=\scriptsize,x={(1cm,0cm)},y={(0.42cm,0.32cm)},z={(0cm,1cm)}]
+  \begin{scope}
+    \foreach \r in {0.3,0.6,...,2.1}{
+      \pgfmathsetmacro{\h}{2.6*exp(-\r*\r)}
+      \draw[accent!60,line width=0.5pt] plot[domain=0:360,samples=50] ({\r*cos(\x)},{\r*sin(\x)},\h);}
+    \draw[accent,line width=0.9pt] plot[domain=-2.3:2.3,samples=60,smooth] (\x,0,{2.6*exp(-\x*\x)});
+    \draw[black!60,->,>=Stealth] (-2.6,0,0) -- (2.8,0,0) node[right] {$x$};
+    \draw[black!60,->,>=Stealth] (0,-1.6,0) -- (0,2.8,0) node[right] {$y$};
+    \draw[black!60,->,>=Stealth] (0,0,0) -- (0,0,3.1) node[above] {$z$};
+    \draw[accent!80,dashed] plot[domain=0:360,samples=60] ({0.9*cos(\x)},{0.9*sin(\x)},0);
+    \node at (0.6,0,-1.25) {(a) 旋转对称：以圆柱壳累加，体积 $=\pi$};
+  \end{scope}
+  \begin{scope}[xshift=8.2cm]
+    \foreach \y in {-1.5,-1,-0.5,0,0.5,1,1.5}{
+      \pgfmathsetmacro{\s}{2.6*exp(-\y*\y)}
+      \fill[accentpale,opacity=0.8] plot[domain=-2.3:2.3,samples=40,smooth] (\x,\y,{\s*exp(-\x*\x)}) -- (2.3,\y,0) -- (-2.3,\y,0) -- cycle;
+      \draw[accent,line width=0.6pt] plot[domain=-2.3:2.3,samples=40,smooth] (\x,\y,{\s*exp(-\x*\x)});}
+    \draw[black!60,->,>=Stealth] (-2.6,0,0) -- (2.8,0,0) node[right] {$x$};
+    \draw[black!60,->,>=Stealth] (0,-1.6,0) -- (0,2.8,0) node[right] {$y$};
+    \node at (0.6,0,-1.25) {(b) 平行切片：每片面积 $e^{-y^2}I$，体积 $=I^2$};
+  \end{scope}
+\end{tikzpicture}
+\par\vspace{3pt}{\small\heiti 图 4.3\quad 同一体积的两种计算方式}
+\end{center}
+
+\begin{corollary}
+$\Gamma(\frac12)=\sqrt\pi$，且 $\int_{-\infty}^{+\infty}\varphi(x)\dd x=1$。
+\end{corollary}
+
+\begin{proofbox}
+$\Gamma(\frac12)=\int_0^\infty x^{-1/2}e^{-x}\dd x$，令 $x=u^2$ 得 $\int_0^\infty 2e^{-u^2}\dd u=\int_{-\infty}^\infty e^{-u^2}\dd u=\sqrt\pi$。又令 $x=\sqrt2\,u$，$\int_{-\infty}^\infty e^{-x^2/2}\dd x=\sqrt2\int_{-\infty}^\infty e^{-u^2}\dd u=\sqrt{2\pi}$，故 $\varphi$ 的积分为 $1$。\qedmark
+\end{proofbox}
+
+上述证明表明，$\pi$ 来自二维钟形曲面的旋转对称性，而这一对称性又来自恒等式
+$$e^{-x^2}\cdot e^{-y^2}=e^{-(x^2+y^2)},$$
+即两个坐标方向上的独立因子之积只依赖于到原点的距离。下面的定理说明，这一性质反过来唯一确定了正态分布的形状。
+
+\begin{theorem}[赫歇尔推导：旋转对称与独立性迫使正态]
+设二维随机点 $(X,Y)$ 具有连续的密度 $p(x,y)>0$，且满足：
+\begin{items}
+  \item \termzh{旋转对称}：$p(x,y)$ 只依赖于 $r=\sqrt{x^2+y^2}$；
+  \item \termzh{坐标独立}：$p(x,y)=g(x)g(y)$，其中 $g$ 为 $X$（亦即 $Y$）的密度。
+\end{items}
+则存在 $\sigma>0$，使 $g(x)=\dfrac{1}{\sqrt{2\pi}\sigma}e^{-x^2/(2\sigma^2)}$，即 $X,Y$ 都服从 $\Norm(0,\sigma^2)$。
+\end{theorem}
+
+\begin{proofbox}
+由 (1)，取点 $(x,y)$ 与 $(r,0)$，二者到原点的距离相同，故 $g(x)g(y)=g(r)g(0)$。令 $h(x)=\ln\frac{g(x)}{g(0)}$，则 $h(0)=0$，且
+$$h(x)+h(y)=h\big(\sqrt{x^2+y^2}\big).$$
+再令 $k(t)=h(\sqrt t)$（$t\ge0$），得 $k(x^2)+k(y^2)=k(x^2+y^2)$，即 $k(s)+k(t)=k(s+t)$ 对一切 $s,t\ge0$ 成立。$k$ 连续，由柯西函数方程得 $k(t)=-ct$，$c$ 为常数，从而 $h(x)=-cx^2$，$g(x)=g(0)e^{-cx^2}$。$g$ 可积要求 $c>0$；记 $c=\frac{1}{2\sigma^2}$，由归一化得 $g(0)=\frac{1}{\sqrt{2\pi}\sigma}$。\qedmark
+\end{proofbox}
+
+\begin{remark}
+定理的两个条件在物理上都很自然：向靶心投掷飞镖，若瞄准误差没有方向偏好，落点密度应只依赖于到靶心的距离；若水平误差与竖直误差互不影响，两坐标应当独立。这两条看似与正态分布无关的要求，却唯一地迫使分布为正态。第五章将利用同一旋转对称性证明「两个独立正态之和仍为正态」，第七章将说明这正是中心极限定理的极限只能是正态分布的原因。
+\end{remark}
+
+\subsection{随机变量函数的分布}
+
+\begin{example}[离散型随机变量的函数]
+设 $X$ 的分布律为 $P(X=-1)=0.2$，$P(X=0)=0.3$，$P(X=1)=0.5$，求 $Y=X^2$ 的分布律。
+\end{example}
+
+\begin{solbox}
+$Y$ 取值 $0,1$。$P(Y=0)=P(X=0)=0.3$，$P(Y=1)=P(X=-1)+P(X=1)=0.7$。一般地，把 $X$ 取值中映到同一 $y$ 的各项概率相加即得 $P(Y=y)$。
+\end{solbox}
+
+对连续型随机变量，基本方法是\termzh{分布函数法}：先把事件 $\{g(X)\le y\}$ 改写为关于 $X$ 的事件，由 $X$ 的分布求出 $F_Y(y)$，再求导得密度。当 $g$ 严格单调时有直接的公式。
+
+\begin{theorem}[单调变换的密度公式]
+设 $X$ 的密度为 $f_X(x)$，$y=g(x)$ 在 $X$ 的取值范围内严格单调且可导，其反函数为 $x=h(y)$，则 $Y=g(X)$ 的密度为
+$$f_Y(y)=f_X\big(h(y)\big)\,|h'(y)|,\qquad y\ \text{在}\ g\ \text{的值域内},$$
+其余处 $f_Y(y)=0$。
+\end{theorem}
+
+\begin{proofbox}
+设 $g$ 严格递增，则 $h$ 也递增，$F_Y(y)=P(g(X)\le y)=P(X\le h(y))=F_X(h(y))$，求导得 $f_Y(y)=f_X(h(y))h'(y)$。设 $g$ 严格递减，则 $F_Y(y)=P(X\ge h(y))=1-F_X(h(y))$，求导得 $f_Y(y)=-f_X(h(y))h'(y)$，此时 $h'(y)<0$。两种情形合写为 $f_X(h(y))|h'(y)|$。\qedmark
+\end{proofbox}
+
+公式中的因子 $|h'(y)|$ 是长度的伸缩比：概率 $f_X(x)\Delta x$ 在变换后不变，而区间长度由 $\Delta x$ 变为 $\Delta y\approx|g'(x)|\Delta x$，密度须相应地除以伸缩倍数。
+
+\begin{example}[正态分布的线性变换]
+设 $X\sim\Norm(\mu,\sigma^2)$，$Y=aX+b$（$a\ne0$），则 $Y\sim\Norm(a\mu+b,\,a^2\sigma^2)$。
+\end{example}
+
+\begin{solbox}
+$h(y)=\frac{y-b}{a}$，$|h'(y)|=\frac1{|a|}$，
+$$f_Y(y)=\frac{1}{\sqrt{2\pi}\sigma|a|}\exp\Big(-\frac{(\frac{y-b}{a}-\mu)^2}{2\sigma^2}\Big)=\frac{1}{\sqrt{2\pi}\,|a|\sigma}\exp\Big(-\frac{(y-a\mu-b)^2}{2a^2\sigma^2}\Big),$$
+正是 $\Norm(a\mu+b,a^2\sigma^2)$ 的密度。标准化 $Z=\frac{X-\mu}{\sigma}$ 是其特例。
+\end{solbox}
+
+\begin{example}[标准正态的平方]
+设 $X\sim\Norm(0,1)$，求 $Y=X^2$ 的密度。
+\end{example}
+
+\begin{solbox}
+$y=x^2$ 在 $\mathbb R$ 上不单调，用分布函数法。$y\le0$ 时 $F_Y(y)=0$；$y>0$ 时
+$$F_Y(y)=P(-\sqrt y\le X\le\sqrt y)=\Phi(\sqrt y)-\Phi(-\sqrt y)=2\Phi(\sqrt y)-1.$$
+求导得
+$$f_Y(y)=2\varphi(\sqrt y)\cdot\frac{1}{2\sqrt y}=\frac{1}{\sqrt{2\pi}}y^{-1/2}e^{-y/2},\qquad y>0.$$
+与伽马密度比较，$Y\sim\Gammadist(\frac12,\frac12)$，即第八章的自由度为 $1$ 的 $\chi^2$ 分布；归一化常数 $\frac{(1/2)^{1/2}}{\Gamma(1/2)}=\frac{1}{\sqrt{2\pi}}$ 再次印证 $\Gamma(\frac12)=\sqrt\pi$。
+\end{solbox}
+
+\begin{theorem}[概率积分变换]
+设 $X$ 的分布函数 $F$ 连续，则 $F(X)\sim\Unif(0,1)$。反之，若 $U\sim\Unif(0,1)$，$F$ 为任一分布函数，令 $F^{-1}(u)=\inf\{x:F(x)\ge u\}$，则 $F^{-1}(U)$ 的分布函数为 $F$。
+\end{theorem}
+
+\begin{proofbox}
+前半：设 $F$ 严格递增（一般情形用广义逆同理处理），对 $0<u<1$，$P(F(X)\le u)=P(X\le F^{-1}(u))=F(F^{-1}(u))=u$。后半：由 $F$ 右连续及广义逆的定义，$F^{-1}(u)\le x\iff u\le F(x)$，故 $P(F^{-1}(U)\le x)=P(U\le F(x))=F(x)$。\qedmark
+\end{proofbox}
+
+后半部分是计算机生成任意分布随机数的基本方法，称为\termzh{逆变换法}。例如 $U\sim\Unif(0,1)$ 时，$-\frac1\lambda\ln(1-U)\sim\Expo(\lambda)$。
